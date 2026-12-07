@@ -65,7 +65,7 @@ h1,h2,.kv{font-family:Sora,"Source Sans 3",system-ui,sans-serif}
 .sub a:hover{background:rgba(255,255,255,.12)}
 .sub a[aria-current=true]{background:var(--g2);color:#0b3a2b;border-color:transparent}
 .sub a:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
-.secw{scroll-margin-top:calc(var(--hdh,0px) + var(--fzh,0px) + 56px)}
+.secw{scroll-margin-top:calc(var(--hdh,0px) + var(--fzh,0px) + 14px)}
 #sec-ocorrencias{min-height:calc(100vh - 150px)}
 .st{display:block;text-align:left;font-size:1.05rem;margin:20px 0 12px;padding:7px 22px;border-radius:12px;background:var(--rb);color:#fff;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
 .ph{color:var(--muted)}
@@ -86,7 +86,7 @@ select,input,textarea{font:inherit;color:var(--ink);background:var(--field);bord
 .muted{color:var(--muted)}
 .info{margin:10px 2px 14px;color:var(--muted)}
 .fz{position:sticky;top:var(--hdh,0px);z-index:30;background:var(--bg)}.fz:has(.bar:not([hidden])){padding:8px 0 0;box-shadow:0 6px 10px -8px rgba(0,0,0,.5)}.fz .info{margin:8px 2px 8px}
-#pg-producao .psub{top:calc(var(--hdh,0px) + var(--fzh,0px));z-index:25}
+.bar .psub{position:static;margin:0 0 0 auto;padding:0;background:none;gap:8px;flex-wrap:wrap;justify-content:flex-end}.psub[hidden]{display:none}
 .info b{color:var(--ink)}
 .empty{text-align:center;padding:48px 16px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
@@ -214,7 +214,7 @@ summary{cursor:pointer;font-weight:600}
 .okc .of{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:7px;color:var(--muted);font-size:.82rem}
 .okc .of b{color:var(--ink)}
 .och2{display:inline-block;border-radius:6px;padding:1px 9px;font-size:.8rem;font-weight:700;background:color-mix(in srgb,var(--ocr) 14%,var(--card));color:var(--ocr);border:1px solid color-mix(in srgb,var(--ocr) 35%,var(--card))}
-.ocsec{margin-bottom:12px}
+.ocsec{margin-bottom:12px}.octr{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}.octt{font-size:.9rem;margin-bottom:8px}.ocrw{display:grid;grid-template-columns:minmax(150px,260px) 1fr 170px;gap:10px;align-items:center;margin-bottom:6px;font-size:.85rem}.ocbr{height:10px;background:var(--chip);border-radius:5px;overflow:hidden;display:block}.ocbr i{display:block;height:100%;background:#f08a00}.ocn{text-align:right;color:var(--muted)}@media (max-width:700px){.ocrw{grid-template-columns:1fr}.ocn{text-align:left}}
 .och{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
 .och h3{margin:0;font-family:Sora,"Source Sans 3",system-ui,sans-serif;font-size:1.02rem}
 .och p{margin:2px 0 0;font-size:.85rem}
@@ -234,9 +234,14 @@ summary{cursor:pointer;font-weight:600}
 .btn:disabled{opacity:.45;cursor:default}
 #ocSearch{min-width:220px}
 @media (max-width:860px){.ockpis{grid-template-columns:minmax(0,1fr)}.occtx{margin-left:0}}
-.ksec{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 2px 10px;font-weight:700}
+.ksec{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--g1);margin:24px 0 12px;padding:8px 14px;border-radius:10px;font-weight:700}
 .kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-#kEf{grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch}#kEf .fm{display:none}#kEf .kw,#kEf .kcd{height:100%}#kEf .kcd{box-sizing:border-box;display:flex;flex-direction:column}#kEf .kp{min-height:2.7em}#kEf .mm.one,#kQl .mm.one{grid-template-columns:1fr}#kEf .mm{margin-top:auto;align-items:start;min-height:5.2em}#kEf .ml{white-space:nowrap;font-size:.66rem;letter-spacing:0}#kEf .mm>div{display:flex;flex-direction:column;justify-content:flex-start}@media (max-width:1250px){#kEf{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
+#kEf .kcd .kl{font-size:.64rem!important;letter-spacing:.01em!important}#kEf{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;margin-bottom:26px}#kEf .kcd .fm{margin:9px 0 0;padding-top:8px;border-top:1px solid var(--line)}#kEf .fm{display:block;text-align:center;font-family:inherit;font-size:.56rem;color:var(--muted);margin:7px 2px 0;line-height:1.3}.fx{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px 5px}.fr{display:inline-flex;flex-direction:column;align-items:center}.fr i{font-style:normal;padding:0 4px;white-space:nowrap}.fr i:first-child{border-bottom:1px solid currentColor;padding-bottom:1px}.fr i:last-child{padding-top:1px}#kEf .kw{height:100%;display:flex;flex-direction:column}#kEf .kcd{flex:1 1 auto}#kEf .kcd{box-sizing:border-box;display:flex;flex-direction:column}#kEf .kp{min-height:2.7em}#kEf .mm.one,#kQl .mm.one{grid-template-columns:1fr}#kEf .mm{margin-top:auto;align-items:start;min-height:0}#kEf .ml{white-space:nowrap;font-size:.66rem;letter-spacing:0}#kEf .mm>div{display:flex;flex-flow:row wrap;justify-content:center;align-items:baseline;gap:0 5px}#kEf .mm>div .ml{flex:0 0 100%;text-align:center}#kEf .mm>div .d{font-size:.6rem;white-space:nowrap}#kEf .mm:not(.one)>div{gap:0 3px}#kEf .mm:not(.one)>div .d{font-size:.54rem;letter-spacing:-.01em}#kEf .mm:not(.one)>div b{font-size:.92em}@media (max-width:700px){#kEf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#kEf .kcd,#kQl .kcd{padding:0 12px 10px;overflow:hidden;border-top:4px solid var(--g1);text-align:center}
+#kEf .kcd .kl,#kQl .kcd .kl{background:var(--g1);color:#fff;width:calc(100% + 24px);margin:0 -12px 8px;padding:7px 6px;font-size:1.02rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.2;box-sizing:border-box}
+#kEf .kcd .kv,#kQl .kcd .kv{font-size:clamp(1.3rem,2vw,1.75rem)}
+#kEf .kcd .kp,#kQl .kcd .kp{font-size:.78rem}
+#kEf .kcd .mm,#kQl .kcd .mm{text-align:center}#kEf .kcd .mm b{font-size:.98rem}
 .kc2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px}
 .kc2 h3{font-family:Sora,"Source Sans 3",system-ui,sans-serif;font-size:.98rem;margin:0 0 6px}
 .kcd .kl{font-size:.8rem;color:var(--muted)}
@@ -244,17 +249,25 @@ summary{cursor:pointer;font-weight:600}
 .kcd .kp{font-size:.8rem;color:var(--muted)}
 .kcd .d{font-weight:700}
 .kcd .up{color:var(--good)}.kcd .dn{color:var(--bad)}
+#kEf .kcd .kp,#kQl .kcd .kp{display:none}
 .kcd .mm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 .kcd .mm .ml{display:block;font-size:.72rem;color:var(--muted)}
 .kcd .mm b{font-size:1.05rem}
 .kcd .mm .d{font-size:.75rem}
 .kw .fm{font-size:.72rem;color:var(--muted);margin:5px 4px 0;font-family:ui-monospace,Menlo,Consolas,monospace;line-height:1.35}
-.knote{margin:4px 0 0;font-size:.8rem}
+.dga{display:flex;align-items:center;gap:14px;margin:12px 0 0;padding:8px 14px;border-radius:10px;font-size:.8rem;font-weight:700;line-height:1.4}
+.dga.al{background:rgba(229,25,44,.10);color:#c0392b}.dga.ok{background:rgba(18,166,107,.10);color:var(--g1)}.dga[hidden]{display:none}
+.giro{position:relative;flex:none;width:24px;height:24px;border-radius:50%;isolation:isolate;margin:4px 6px 4px 4px;background:radial-gradient(circle at 50% 38%,#ff8a8a,#e5192c 58%,#8f0f1c);animation:giroP 1.2s ease-in-out infinite}
+.giro::before{content:'';position:absolute;inset:-11px;border-radius:50%;z-index:-1;background:conic-gradient(from 0deg,rgba(255,50,50,0) 0 55%,rgba(255,50,50,.75) 78%,rgba(255,50,50,0) 82% 100%);animation:giroR 1s linear infinite}
+.giro.ok{background:radial-gradient(circle at 50% 38%,#b6f5a8,#12a66b 60%,#0b5a44);animation:none}.giro.ok::before{display:none}
+@keyframes giroR{to{transform:rotate(360deg)}}@keyframes giroP{0%,100%{box-shadow:0 0 0 2px rgba(229,25,44,.25)}50%{box-shadow:0 0 14px 5px rgba(229,25,44,.6)}}
+@media (prefers-reduced-motion:reduce){.giro,.giro::before{animation:none}}
+.knote{margin:10px 0 0;font-size:.78rem;font-weight:700;text-align:left;line-height:1.4}
 
 :root{--rb:#0b5a44}
 :root[data-theme="navy"]{--rb:#14509b}
 :root[data-theme="black"]{--rb:#0a6a4f}
-.shell{display:flex;align-items:flex-start}
+.shell{display:flex;align-items:flex-start;position:relative;padding-bottom:36px}.shell>#tema{position:absolute;left:0;right:0;bottom:0}
 .content{flex:1 1 0;min-width:0}
 .menu{position:sticky;top:0;align-self:flex-start;flex:0 0 244px;width:244px;max-height:100vh;overflow:auto;padding:16px 12px 16px 14px;background:var(--card);border-right:1px solid var(--line);min-height:calc(100vh - 78px)}
 .menu a{display:block;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:10px;font-weight:600;border:1.5px solid transparent;margin-top:4px}
@@ -295,6 +308,23 @@ summary{cursor:pointer;font-weight:600}
 .lg-err{min-height:1.2em;color:var(--bad,#e5484d);font-size:.85rem}.lg-a{display:flex;gap:8px;justify-content:flex-end}
 .kmb .mbr{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:12px}.kmb .mbr>div{display:flex;flex-direction:column;gap:2px}.kmb .mbr b{font-size:1.35rem}.kmb .mbr small{color:var(--muted)}.mbb{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--line)}.mbb i{display:block;height:100%}.mbl{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0;font-size:.82rem;color:var(--muted)}.mbl i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
 .ockpis{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))!important}
+.stk{display:flex;flex-direction:column;gap:12px;min-width:0}.stk .card{flex:1;display:flex;flex-direction:column;min-height:0}.stk .ch{flex:1;min-height:180px;height:auto}.lgd{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px}#gg{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:10px;min-height:0;padding:4px 8px 6px}#gg .gsv{width:100%;max-height:185px;padding:2px 0 0;box-sizing:border-box}#gg .gtt{background:var(--g1);color:#fff;font-weight:700;font-size:clamp(.7rem,1.02vw,.9rem);letter-spacing:.04em;text-transform:uppercase;text-align:center;line-height:1.2;padding:7px 6px;border-radius:6px;margin:0 0 10px}.cegrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}@media (max-width:900px){.cegrid{grid-template-columns:minmax(0,1fr)!important}}
+.ockpis{grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:stretch}
+/* padrão BIOMETANO: tarja, fonte e cor iguais em todos os cartões */
+#kp .kpi2 .kl,#kEf .kcd .kl,#kQl .kcd .kl,.okc .ol{background:var(--g1)!important;color:#fff!important;font-family:inherit;font-size:clamp(.66rem,1.02vw,.9rem)!important;font-weight:700;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;line-height:1.2;min-height:0!important;padding:8px 4px;display:block;text-align:center;overflow:hidden}
+#kp .kpi2.bio{background:var(--card);border-top-color:var(--g1)}
+#kp .kpi2.bio .kb,#kp .kpi2.bio .kb small{color:inherit}#kp .kpi2.bio .kb small{color:var(--muted)}
+.okc .ov>span:first-child,.okc.gr .ov>span:first-child,.okc.am .ov>span:first-child{color:var(--ink)}
+@media (max-width:760px){.ockpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.okc{padding:0 12px 10px;border-top:4px solid var(--g1);text-align:center;display:flex;flex-direction:column}.okc::before{display:none}.okc .ol{background:var(--g1);color:#fff;width:calc(100% + 24px);margin:0 -12px 8px;padding:7px 6px;font-size:.92rem;font-weight:700;letter-spacing:.04em;line-height:1.2;box-sizing:border-box;max-height:none;overflow:visible;display:flex;align-items:center;justify-content:center;min-height:2.6em}.okc .ov{justify-content:center;margin:2px 0 8px}.okc .ov>span:first-child{font-size:clamp(1.2rem,1.8vw,1.55rem)}.okc .of{justify-content:center;text-align:center;margin-top:auto;font-size:.78rem;flex-direction:column;align-items:center}
+/* tarja verde em todos os títulos de gráficos */
+.card:has(canvas)>h2,.card:has(canvas)>h3,.card:has(#gg)>h2,.och h3{background:var(--g1);color:#fff;padding:8px 14px;border-radius:8px;font-size:.86rem!important;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1.25;margin:0 0 10px!important}
+/* temas escuros: texto das tarjas escuro e rótulos mais claros (contraste) */
+:root[data-theme="navy"] #kp .kpi2 .kl,:root[data-theme="navy"] #kEf .kcd .kl,:root[data-theme="navy"] #kQl .kcd .kl,:root[data-theme="navy"] .okc .ol,:root[data-theme="navy"] .ksec,:root[data-theme="navy"] .gtt,:root[data-theme="navy"] .card:has(canvas)>h2,:root[data-theme="navy"] .card:has(canvas)>h3,:root[data-theme="navy"] .card:has(#gg)>h2,:root[data-theme="navy"] .och h3{color:#04121f!important}
+:root[data-theme="black"] #kp .kpi2 .kl,:root[data-theme="black"] #kEf .kcd .kl,:root[data-theme="black"] #kQl .kcd .kl,:root[data-theme="black"] .okc .ol,:root[data-theme="black"] .ksec,:root[data-theme="black"] .gtt,:root[data-theme="black"] .card:has(canvas)>h2,:root[data-theme="black"] .card:has(canvas)>h3,:root[data-theme="black"] .card:has(#gg)>h2,:root[data-theme="black"] .och h3{color:#04121f!important}
+:root[data-theme="dark"] #kp .kpi2 .kl,:root[data-theme="dark"] #kEf .kcd .kl,:root[data-theme="dark"] #kQl .kcd .kl,:root[data-theme="dark"] .okc .ol,:root[data-theme="dark"] .ksec,:root[data-theme="dark"] .gtt,:root[data-theme="dark"] .card:has(canvas)>h2,:root[data-theme="dark"] .card:has(canvas)>h3,:root[data-theme="dark"] .card:has(#gg)>h2,:root[data-theme="dark"] .och h3{color:#04121f!important}
+:root[data-theme="navy"]{--muted:#b4c6e6}:root[data-theme="black"]{--muted:#bcbcc6}:root[data-theme="dark"]{--muted:#b8ccc0}
+:root[data-theme="light"] span.dl.pos{color:#096b4f}
 .kq{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 8px}.kq label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.9rem;color:var(--ink)}.kq input{accent-color:var(--g1);width:16px;height:16px}
 .hub-t{margin:6px 0 14px}.hub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1200px}@media (max-width:900px){.hub{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
 .hub a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-top:5px solid var(--g1);border-radius:14px;padding:16px 14px;min-height:118px}
@@ -305,7 +335,7 @@ summary{cursor:pointer;font-weight:600}
 .psub a[aria-current=true]{background:var(--g2);color:#0b3a2b}
 #home{text-decoration:none;display:inline-block}
 .pjbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:8px 0}.pjkpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0}.pjtw table{font-size:.74rem}.pjtw th,.pjtw td{padding:4px 7px!important}.pjtw td:first-child,.pjtw th:first-child{min-width:150px;max-width:190px;white-space:normal}.pjtw th.r{font-size:.72rem}.pjtw td.r,.pjtw th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.pjtw tr.sec td{font-weight:700;background:var(--bgc,rgba(127,127,127,.12))}.pjtw tr.tot td{font-weight:700;border-top:1px solid var(--line)}.pjtw td.neg{color:var(--bad)}.pjtw td:first-child,.pjtw th:first-child{position:sticky;left:0;background:var(--card,#fff)}.pjtw tr.sec td:first-child{background:var(--bgc,rgba(127,127,127,.12))}.pjtw{overflow:auto;max-height:70vh}.pjtw td.n{text-align:right;font-variant-numeric:tabular-nums}.pjtw th{position:sticky;top:0;background:var(--card,#fff)}
-.kpis.k2.wsp{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}.kpis.k2.wsp>.card{display:flex;flex-direction:column;align-items:center}.kpis.k2.wsp>.card .kr span{white-space:nowrap}@media (max-width:1000px){.kpis.k2.wsp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpis.k2.wsp{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}.kpis.k2.wsp.w6.n5{grid-template-columns:repeat(5,minmax(0,1fr))}.kpis.k2.wsp.w6.n6{grid-template-columns:repeat(6,minmax(0,1fr))}@media (max-width:760px){.kpis.k2.wsp.w6{grid-template-columns:repeat(2,minmax(0,1fr))!important}}#kp .kpi2{padding:0 10px 8px;overflow:hidden}#kp .kpi2 .kl{background:var(--g1);color:#fff;width:calc(100% + 20px);margin:0 -10px 6px;padding:7px 6px;font-size:1.02rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.2;box-sizing:border-box}#kp .kpi2.bio{border-top-color:var(--g1)}#kp .kpi2.bio .kl{background:var(--g1);color:#fff}#kp .kpi2 .kb{font-size:clamp(1.15rem,1.8vw,1.55rem)}#kp .kpi2 .kb small{font-size:.68rem}.kpis.k2.wsp>.card{display:flex;flex-direction:column;align-items:center}.kpis.k2.wsp>.card .kr span{white-space:nowrap}@media (max-width:1000px){.kpis.k2.wsp{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .qdd .qr b{font-size:1.02rem}
 </style>
 </head>
@@ -337,6 +367,7 @@ summary{cursor:pointer;font-weight:600}
     </div>
     <label>Ano <select id="sy"></select></label>
     <label id="lm">Mês <select id="sm"></select></label>
+    <nav class="psub" id="psub" aria-label="Seções da Produção"><a href="#producao-avanco" data-s="avanco">Avanço Físico</a><a href="#producao-kpis" data-s="kpis">KPI’s</a><a href="#producao-ocorrencias" data-s="ocorrencias">Fatos Relevantes</a></nav>
   </section>
   <div class="info" id="info" aria-live="polite"></div>
   </div>
@@ -376,17 +407,19 @@ summary{cursor:pointer;font-weight:600}
   </section>
 
   <section id="pg-producao" hidden>
-    <nav class="psub" id="psub" aria-label="Seções da Produção"><a href="#producao-avanco" data-s="avanco">Avanço Físico</a><a href="#producao-kpis" data-s="kpis">KPI’s</a><a href="#producao-ocorrencias" data-s="ocorrencias">Fatos Relevantes</a></nav>
     <div class="secw" id="sec-avanco"><h2 class="st">Avanço Físico</h2>
     <div class="kpis" id="kp"></div>
     <div class="grid">
-      <div class="card w3"><h2>BIOMETANO (m³): Real x Projeção</h2><div class="ch"><canvas id="c1"></canvas></div></div>
+      <div class="card w2"><h2>BIOMETANO (m³): Real x Projeção</h2><div class="ch" style="height:420px"><canvas id="c1"></canvas></div></div>
+      <div class="stk">
+        <div class="card"><h2>GNV x Industrial</h2><p class="muted" style="margin:0 0 6px;font-size:.85rem"><span class="lgd" style="background:#f5b800"></span> Planejado acumulado &nbsp; <span class="lgd" style="background:#12a66b"></span> Real acumulado</p><p class="muted" id="ggSub" style="margin:0 0 6px;font-size:.78rem"></p><div id="gg"></div></div>
+      </div>
     </div>
-    <section id="rp" hidden>
-      <h2 class="sh">Real x Projetado</h2>
-      <div class="grid">
-        <div class="card w2"><h2>BIOMETANO: Volume Real x Volume Projetado</h2><div class="ch"><canvas id="rp1"></canvas></div></div>
-        <div class="card"><h2>Por segmento</h2><div class="tw" id="rpt"></div></div>
+    <section id="ce" hidden>
+      <h2 class="sh">CO₂ e Energia gerada</h2>
+      <div class="grid cegrid">
+        <div class="card"><h2 id="ceT1">CO₂ (Ton)</h2><div class="ch" style="height:340px"><canvas id="ce1"></canvas></div></div>
+        <div class="card"><h2 id="ceT2">Energia gerada (MWh)</h2><div class="ch" style="height:340px"><canvas id="ce2"></canvas></div></div>
       </div>
     </section>
     </div>
@@ -394,47 +427,53 @@ summary{cursor:pointer;font-weight:600}
       <p class="muted" id="kSub"></p>
       <div class="ksec" id="kH1"></div>
       <div class="kg" id="kEf"></div>
-      <div class="ksec">Evolução mensal de eficiência</div>
       <div class="kc2">
-        <div class="card"><h3 id="kg1t">Eficiência vs. sem perdas</h3>
+        <div class="card"><h3 id="kg1t">EVOLUÇÃO MENSAL</h3>
           <div class="kq" id="ke" role="radiogroup" aria-label="Visão do gráfico de eficiência" data-noexp>
-            <label><input type="radio" name="ke" value="ef" checked> Eficiência vs. sem perdas</label>
+            <label><input type="radio" name="ke" value="ef" checked> Eficiência</label>
+            <label><input type="radio" name="ke" value="pp"> Perda de processo</label>
             <label><input type="radio" name="ke" value="rd"> Rendimento volumétrico</label>
             <label><input type="radio" name="ke" value="cs"> Consumo específico</label>
-            <label><input type="radio" name="ke" value="pp"> Perda de processo</label>
           </div><div class="ch"><canvas id="kg1"></canvas></div><p class="muted knote" id="kg1n" hidden>Menor é melhor.</p></div>
       </div>
       <div class="ksec" id="kH2"></div>
       <div class="kg" id="kQl"></div>
-      <div class="ksec">Evolução mensal de qualidade</div>
       <div class="kc2">
-        <div class="card"><h3 id="kg4t">Pureza média de CH₄ — GNV (%)</h3>
+        <div class="card"><h3 id="kg4t">EVOLUÇÃO MENSAL</h3>
           <div class="kq" id="kq" role="radiogroup" aria-label="Visão do gráfico de qualidade" data-noexp>
             <label><input type="radio" name="kq" value="pu" checked> Pureza CH₄ média (GNV)</label>
             <label><input type="radio" name="kq" value="cf"> Conformidade CH₄ ≥ 95%</label>
             <label><input type="radio" name="kq" value="n2"> Teor médio N₂ no biogás</label>
-          </div><div class="ch"><canvas id="kg4"></canvas></div></div>
+          </div><div class="ch"><canvas id="kg4"></canvas></div><p class="muted knote" id="kg4n"></p></div>
+      </div>
+      <div class="ksec" id="kH3">Diagnóstico</div>
+      <div class="kc2">
+        <div class="card"><h3 id="kg5t">EVOLUÇÃO MENSAL</h3>
+          <div class="kq" id="kd" role="radiogroup" aria-label="Visão do diagnóstico" data-noexp>
+            <label><input type="radio" name="kd" value="d1" checked> Eficiência × Rendimento</label>
+            <label><input type="radio" name="kd" value="d2"> Eficiência × Teor de CH₄ no biogás</label>
+            <label><input type="radio" name="kd" value="d3"> Pureza GNV × Teor de N₂</label>
+            <label><input type="radio" name="kd" value="d4"> Perda de processo × Horas paradas</label>
+          </div><div class="ch"><canvas id="kgD"></canvas></div><div class="dga" id="kgDa" hidden></div><p class="muted knote" id="kgDn"></p></div>
       </div>
     </div>
     <div class="secw" id="sec-ocorrencias"><h2 class="st">Fatos Relevantes</h2>
       <div class="ockpis" id="ocK"></div>
       <div class="card ocsec">
         <div class="och">
-          <div><h3>Produção Diária de Biometano (m³) vs. Horas Paradas por Ocorrência (h)</h3><p class="muted">Correlação temporal entre o volume produzido (eixo esquerdo) e o impacto de paradas operacionais (eixo direito)</p></div>
+          <div><h3>Produção Diária de Biometano (m³) vs. Horas Paradas por Ocorrência (h)</h3><p class="muted" id="ocCbSub">Correlação temporal entre o volume produzido (eixo esquerdo) e o impacto de paradas operacionais (eixo direito)</p></div><div class="occtl"><label class="oclb" id="ocMesL" hidden>Mês <select id="ocMes"></select></label></div>
         </div>
         <div class="oclg"><span><i class="g"></i><b>Produção Biometano (m³)</b> — Eixo Y esquerdo</span><span><i class="r"></i><b>Horas Paradas (h)</b> — Eixo Y direito</span><span><i class="a"></i><b>Projeção Biometano (m³)</b> — tracejado</span></div>
         <div class="ch tall"><canvas id="ocCombo"></canvas></div>
       </div>
       <div class="card ocsec">
         <div class="och">
-          <div><h3>Distribuição Percentual dos KPIs de Ocorrência</h3><p class="muted">Ranking Pareto das categorias de parada, ordenado do maior para o menor impacto percentual</p></div>
-          <div class="occtl">
-            <label class="oclb">Dimensão <select id="ocDim"><option value="causa">Causa Macro</option><option value="tipo">Tipo de Ocorrência</option><option value="impacto">Impacto</option></select></label>
-            <label class="oclb">Métrica <select id="ocMetric"><option value="hours">% sobre Horas Paradas</option><option value="count">% sobre Qtd. de Ocorrências</option></select></label>
-            <label class="oclb"><input type="checkbox" id="ocHide"> Ocultar “Não informado”</label>
-          </div>
+          <div><h3>Horários das Paradas por Dia</h3><p class="muted" id="ocTlSub">Cada coluna é um dia de 24 h: verde = em operação, laranja = período exato da parada. As linhas tracejadas marcam a faixa de horário com mais paradas.</p></div>
         </div>
-        <div class="ch" id="ocBarW"><canvas id="ocBar"></canvas></div>
+        <div class="oclg"><span><i style="background:#12a66b"></i><b>Em operação</b></span><span><i style="background:#f08a00"></i><b>Parado (período exato)</b></span><span><i style="background:var(--bad)"></i><b>Faixa de pico</b> — tracejado</span></div>
+        <div class="ch tall" id="ocTlW"><canvas id="ocTl"></canvas></div>
+        <div id="ocTlRod" class="octr"></div>
+      </div>
       </div>
             <p class="muted" id="ocNote">Ocorrências: base do modelo (jun/2025 a nov/2026), substituída pela planilha carregada em “Carregar Planilha Ocorrência”. Produção média por hora = média diária ÷ 24 (regime 24:00/dia); perda = horas paradas × produção média por hora.</p>
     </div>
@@ -511,11 +550,12 @@ function parseSheet(rows){
   if(!cD)return null;
   const cRG=col(/^volume_biometano_real_gnv$/);
   if(cRG){
-    const cT2=col(/^volume_biometano_real$/),cI2=col(/^volume_biometano_real_ind$/),cBg=col(/^volume_diario_biogas_real$/),cC2=col(/^qualidade ch4 media gnv/),cGvB=keys.find(k=>{const s=norm(k);return s.includes('biogas')&&(s.includes('gas verde')||/(^|[ _])gv($|[ _])/.test(s))}),cC4b=keys.find(k=>{const s=norm(k);return s.includes('ch4')&&s.includes('biogas')}),cPr=keys.find(k=>{const s=norm(k);return s.includes('progress')&&s.includes('perda')}),cN2=keys.find(k=>{const s=norm(k);return s.includes('n2')&&s.includes('biogas')&&s.includes('medi')})||keys.find(k=>{const s=norm(k);return s.includes('n2')&&s.includes('biogas')&&!/min|max/.test(s)}),m=new Map(),bm=new Map();
+    const cCO=keys.find(k=>/co2 produzido|co2.*\(?kg/.test(norm(k))),cEN=keys.find(k=>/energia gerada/.test(norm(k)));
+    const cT2=col(/^volume_biometano_real$/),cI2=col(/^volume_biometano_real_ind$/),cBg=col(/^volume_diario_biogas_real$/),cC2=col(/^qualidade ch4 media gnv/),cGvB=keys.find(k=>{const s=norm(k);return s.includes('biogas')&&(s.includes('gas verde')||/(^|[ _])gv($|[ _])/.test(s))})||keys.find(k=>/^(qdd )?biogas$/.test(norm(k).trim())),cC4b=keys.find(k=>{const s=norm(k);return s.includes('ch4')&&s.includes('biogas')}),cPr=keys.find(k=>{const s=norm(k);return s.includes('progress')&&s.includes('perda')}),cN2=keys.find(k=>{const s=norm(k);return s.includes('n2')&&s.includes('biogas')&&s.includes('medi')})||keys.find(k=>{const s=norm(k);return s.includes('n2')&&s.includes('biogas')&&!/min|max/.test(s)}),m=new Map(),bm=new Map();
     for(const r of rows){
       const iso=toISO(r[cD]);if(!iso)continue;const n=i2n(iso);
       const vei=num(r[cRG])||0,ind=num(r[cI2])||0;let tot=num(r[cT2]);if(tot==null)tot=vei+ind;
-      const c2=num(r[cC2]);m.set(n,{tot,vei,ind,ch4:c2>0?c2:0,oc:[]});
+      const c2=num(r[cC2]);m.set(n,{tot,vei,ind,ch4:c2>0?c2:0,oc:[],co2:cCO?(num(r[cCO])||0):0,en:cEN?(num(r[cEN])||0):0});
       const bg=num(r[cBg]),gvv=cGvB?num(r[cGvB]):null,c4=cC4b?num(r[cC4b]):null;if(bg!=null)bm.set(n,{a:null,b:bg,gv:gvv>0?gvv:null,pr:(()=>{const v=cPr?num(r[cPr]):null;return v>0?v:null})(),n2:(()=>{const v=cN2?num(r[cN2]):null;return v>0?(v<=1.5?v*100:v):null})()});
     }
     return{k:'p',m,b:bm};
@@ -557,21 +597,21 @@ function parseSheet(rows){
 let dbd=null;
 const META={p:null,l:null,j:null,k:null,o:null},ID={p:'producao',l:'logistica',b:'biogas',j:'projecao',o:'ocorrencias',k:'kpis',q:'qdd'};
 const enc={
-  p:m=>[...m].map(([n,o])=>[n,o.tot,o.vei,o.ind,o.ch4,o.oc.map(x=>[x.u,x.t])]),
+  p:m=>[...m].map(([n,o])=>[n,o.tot,o.vei,o.ind,o.ch4,o.oc.map(x=>[x.u,x.t]),o.co2||0,o.en||0]),
   l:m=>[...m].map(([n,o])=>[n,o.t,Object.fromEntries(Object.entries(o.c).filter(e=>e[1]))]),
   b:m=>[...m].map(([n,o])=>[n,o.a,o.b,o.gv==null?null:o.gv,o.ch4==null?null:o.ch4,o.n2==null?null:o.n2,o.pr==null?null:o.pr]),
   j:m=>[...m].map(([n,o])=>[n,o.vei,o.ind,o.tot,o.bio]),
   o:m=>m,
   q:m=>[...m].map(([n,o])=>[n,o.rg,o.gv,o.ch4,o.n2==null?null:o.n2,o.pr==null?null:o.pr]),
-  k:m=>[...m].map(([n,o])=>[n,o.bg,o.bm,o.cb,o.cm,o.n2,o.ef,o.rdv==null?null:o.rdv,o.csv==null?null:o.csv])};
+  k:m=>[...m].map(([n,o])=>[n,o.bg,o.bm,o.cb,o.cm,o.n2,o.ef,o.rdv==null?null:o.rdv,o.csv==null?null:o.csv,o.pd==null?null:o.pd,o.tc==null?null:o.tc,o.hp==null?null:o.hp])};
 const dec={
-  p:a=>new Map(a.map(([n,tot,vei,ind,ch4,oc])=>[n,{tot,vei,ind,ch4,oc:oc.map(([u,t])=>({u,t,g:tag(t)}))}])),
+  p:a=>new Map(a.map(([n,tot,vei,ind,ch4,oc,co2,en])=>[n,{tot,vei,ind,ch4,oc:oc.map(([u,t])=>({u,t,g:tag(t)})),co2:co2||0,en:en||0}])),
   l:a=>new Map(a.map(([n,t,c])=>[n,{t,c}])),
   b:a=>new Map(a.map(([n,x,y,g,c,n2,pr])=>[n,{a:x,b:y,gv:g,ch4:c,n2:n2==null?null:n2,pr:pr==null?null:pr}])),
   j:a=>{if(a.length&&typeof a[0][0]==='string')return toDaily(new Map(a.map(([k,vei,ind,tot])=>[k,{vei,ind,tot}])));return new Map(a.map(([n,vei,ind,tot,bio])=>[n,{vei,ind,tot,bio}]))},
   o:a=>a,
   q:a=>new Map(a.map(([n,rg,gv,ch4,n2,pr])=>[n,{rg,gv,ch4,n2:n2==null?null:n2,pr:pr==null?null:pr}])),
-  k:a=>(a.length&&typeof a[0][0]==='string')?null:new Map(a.map(([n,bg,bm,cb,cm,n2,ef,rdv,csv])=>[n,{bg,bm,cb,cm,n2,ef,rdv:rdv==null?null:rdv,csv:csv==null?null:csv}]))};
+  k:a=>(a.length&&typeof a[0][0]==='string')?null:new Map(a.map(([n,bg,bm,cb,cm,n2,ef,rdv,csv,pd,tc,hp])=>[n,{bg,bm,cb,cm,n2,ef,pd:pd==null?null:pd,tc:tc==null?null:tc,hp:hp==null?null:hp,rdv:rdv==null?null:rdv,csv:csv==null?null:csv}]))};
 const fd=iso=>{const t=new Date(iso);return pad(t.getDate())+'/'+pad(t.getMonth()+1)+'/'+String(t.getFullYear()).slice(2)+' às '+pad(t.getHours())+':'+pad(t.getMinutes())};
 function showMeta(){
   [['p','#stp','#upd-p'],['k','#stk','#upd-k'],['o','#sto','#upd-o'],['l','#stl','#upd-l'],['j','#stj','#upd-j']].forEach(([k,st,u])=>{
@@ -655,7 +695,7 @@ function parseQdd(ws,nm){
     if(hr>=0)return;
     const ns=row.map(c=>norm(c)),r=ns.findIndex(s=>s.includes('regenera'));
     if(r<0)return;
-    const g=ns.findIndex((s,j)=>j!==r&&(s.includes('verde')||/(^|[ _])gv($|[ _])/.test(s))),c=ns.findIndex(s=>s.includes('ch4')&&!s.includes('gnv')&&!s.includes('biometano')&&!/(^|[^a-z])ind([^a-z]|$)/.test(s)),pr=ns.findIndex(s=>s.includes('progress')&&s.includes('perda'));
+    let g=ns.findIndex((s,j)=>j!==r&&(s.includes('verde')||/(^|[ _])gv($|[ _])/.test(s))&&!s.includes('progress')&&!s.includes('perda')&&!s.includes('biometano'));if(g<0)g=ns.findIndex((s,j)=>j!==r&&/^(qdd )?biogas( entrada)?$/.test(s.trim()));const c=ns.findIndex(s=>s.includes('ch4')&&!s.includes('gnv')&&!s.includes('biometano')&&!/(^|[^a-z])ind([^a-z]|$)/.test(s)),pr0=ns.findIndex(s=>s.includes('progress')&&s.includes('perda')),pr1=pr0>=0?pr0:ns.findIndex(s=>/(sem|s\/) ?perda/.test(s)||(s.includes('progress')&&s.includes('biometano'))||/biometano.*(teor|ideal|sem)/.test(s)&&!s.includes('%')),pr=pr1>=0?pr1:ns.findIndex(s=>s.includes('perda')&&!s.includes('%'));
     const nn=ns.findIndex(s=>/(^|[^a-z0-9])n2($|[^a-z0-9])/.test(s)&&!s.includes('gnv')&&!s.includes('biometano')&&!/min|max/.test(s));hr=i;cR=r;cG=g;cC=c;cN=nn;cP=pr;const d=ns.findIndex(s=>s.startsWith('data')||s.includes('dia'));cD=d>=0?d:0;
   });
   if(hr<0){
@@ -686,7 +726,8 @@ function parseOcc(ws){
     if(h==null&&cI&&cF){const a=tm(r[cI]),b=tm(r[cF]);if(a!=null&&b!=null)h=((b-a)%24+24)%24}
     if(!(h>0))continue;
     const g=(c,d)=>{const v=c?String(r[c]??'').trim():'';return v||d};
-    out.push([iso,+h.toFixed(4),g(cC,'Não informado'),g(cT,'Não informado'),g(cP,'Não informado'),g(cS,'')]);
+    const ta=cI?tm(r[cI]):null,tb=cF?tm(r[cF]):null,ok=ta!=null&&tb!=null&&!isNaN(ta)&&!isNaN(tb)&&ta>=0&&ta<24.0001;
+    out.push([iso,+h.toFixed(4),g(cC,'Não informado'),g(cT,'Não informado'),g(cP,'Não informado'),g(cS,''),ok?+ta.toFixed(4):null,ok?+tb.toFixed(4):null]);
   }
   return out.length?out:null;
 }
@@ -712,7 +753,9 @@ function carregar(file,alvo){
       });
       if(alvo==='j'&&acc.size)PJ=acc;
       if(alvo==='o'&&occ)OCU=occ.sort(ocCmp);
-      if(alvo==='k'&&kpiMap)KP=kpiMap;
+      if(alvo==='k'&&kpiMap){let ap=null;wb.SheetNames.forEach(nm=>{if(!ap){try{ap=parseAporte(wb.Sheets[nm])}catch(e){}}});
+        if(ap){kpiMap.forEach((o,n)=>{const a=ap.get(n);if(a){o.tc=a.tc;o.hp=a.hp}});found.push('Teor CH₄ e horas paradas')}
+        KP=kpiMap}
       if(alvo==='p'&&qd){QDD=qd;found.push('QDD '+qd.size+' dias')}
       if(!found.length)throw new Error('sem dados');
       fileName=file.name;
@@ -809,12 +852,13 @@ function kpis2(el,list){
   $(el).innerHTML=list.map(([l,u,c,p,o,y,j])=>{
     o=o||{};
     if(o.mm){const q=v=>v==null?null:v/1e6;c=q(c);p=q(p);y=q(y);if(j)j=Object.assign({},j,{v:q(j.v),full:q(j.full)});o=Object.assign({},o,{d:2});u='Mm³'}
+    const ft=o.foot?`<div class="kh kfull">${o.foot}</div>`:'';
     const big=o.txt!=null?esc(o.txt):fmt(c,o.d||0);
     const one=ano&&!o.two,cols=[];
     if(!one)cols.push(cell('Ano '+(S.y-1),y,c,o));
     cols.push(cell(one?'Ano '+(S.y-1):'Anterior',p,c,o));
     if(j&&j.v!=null)cols.push(cell('Projetado',j.v,c,o));
-    const cmp=o.nodelta?`<div class="kn">${esc(o.sub||'')}</div>`:`<div class="kc n${cols.length}">${cols.join('')}</div>${j&&j.v!=null&&j.full!=null?`<div class="kh kfull">${j.fl}: ${fmt(j.full,o.d||0)}</div>`:''}`;
+    const cmp=o.nodelta?`<div class="kn">${esc(o.sub||'')}</div>`:`<div class="kc n${cols.length}">${cols.join('')}</div>${ft}`;
     return`<div class="card kpi2${o.cls?' '+o.cls:''}"><div class="kl">${l}</div><div class="kb">${big} <small>${u}</small></div><div class="kp">${o.pn||pn}</div>${cmp}</div>`;
   }).join('');
 }
@@ -831,6 +875,14 @@ if(typeof Chart!=='undefined'&&Chart.register)Chart.register({id:'neon',
     if(Array.isArray(col))col=col[0];if(typeof col!=='string')return;
     const g=c.ctx;g.save();c.$n=true;g.shadowColor=col;g.shadowBlur=document.documentElement.dataset.theme==='light'?6:14},
   afterDatasetDraw(c){const g=c.ctx;if(c.$n){g.restore();c.$n=false}g.shadowBlur=0;g.shadowColor='rgba(0,0,0,0)'}});
+const _fxc=document.createElement('canvas').getContext('2d'),_fxm=new Map();
+function fxLbl(col){if(!col||typeof col!=='string')return col;const card=cv('--card'),k=col+'|'+card;if(_fxm.has(k))return _fxm.get(k);
+  const rgb=c=>{_fxc.fillStyle='#000';_fxc.fillStyle=c;const v=_fxc.fillStyle;if(v[0]==='#')return[1,3,5].map(i=>parseInt(v.slice(i,i+2),16));const m=v.match(/[\d.]+/g);return m.slice(0,3).map(Number)};
+  const L=a=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(a[0])+.7152*f(a[1])+.0722*f(a[2])};
+  const cr=(a,b)=>{const x=L(a),y=L(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+  let fg=rgb(col);const bg=rgb(card),dark=L(bg)<.4;
+  for(let i=0;i<14&&cr(fg,bg)<4.5;i++)fg=fg.map(v=>dark?v+(255-v)*.18:v*.86);
+  const out='rgb('+fg.map(v=>Math.round(v)).join(',')+')';_fxm.set(k,out);return out}
 if(typeof Chart!=='undefined'&&Chart.register)Chart.register({id:'vlabels',afterDatasetsDraw(c){
   const ls=c.data.datasets.map((d,i)=>({d,i})).filter(x=>x.d.lbl),g=c.ctx;
   g.save();const fs0='600 11px Sora,"Source Sans 3",sans-serif';g.font=fs0;g.textAlign='center';
@@ -838,9 +890,11 @@ if(typeof Chart!=='undefined'&&Chart.register)Chart.register({id:'vlabels',after
     const mt=c.getDatasetMeta(i);if(d.lblSize)g.font='600 '+d.lblSize+'px Sora,"Source Sans 3",sans-serif';
     mt.data.forEach((el,j)=>{
       const v=d.data[j];if(v==null||el.skip||(d.hide0&&!v))return;
+      if(d.lblAbove){const t3=d.lblText?d.lblText[j]:(d.lblFmt?d.lblFmt(v):cp(v));if(t3==null)return;g.save();g.translate(el.x,el.y-9);g.rotate(-Math.PI/2);g.textBaseline='middle';g.textAlign='left';g.lineJoin='round';g.lineWidth=3.5;g.strokeStyle=cv('--card');g.strokeText(t3,0,0);g.fillStyle=fxLbl(d.lblColor);g.fillText(t3,0,0);g.restore();return}
+      if(d.lblRot){const t2=d.lblText?d.lblText[j]:(d.lblFmt?d.lblFmt(v):cp(v));if(t2==null)return;g.save();g.translate(el.x,el.y-6);g.rotate(-Math.PI/2);g.textAlign='left';g.textBaseline='middle';g.fillStyle=fxLbl(d.lblColor||cv('--ink'));g.fillText(t2,0,0);g.restore();return}
       const oth=ls.filter(x=>x.i!==i&&x.d.data[j]!=null),mx=oth.length?Math.max(...oth.map(x=>x.d.data[j])):null;
       const up=mx==null||v>mx||(v===mx&&i<Math.min(...oth.map(x=>x.i)));
-      g.fillStyle=d.lblColor||cv('--ink');g.textBaseline=up?'bottom':'top';
+      g.fillStyle=fxLbl(d.lblColor||cv('--ink'));g.textBaseline=up?'bottom':'top';
       const tx=d.lblText?d.lblText[j]:(d.lblFmt?d.lblFmt(v):cp(v));if(tx==null)return;g.fillText(tx,el.x,el.y+(up?-10:10));
     });
   });
@@ -851,6 +905,7 @@ function mk(id,cfg){
   const mut=cv('--muted'),ln=cv('--line');
   cfg.options=Object.assign({responsive:true,maintainAspectRatio:false,animation:false,
     plugins:{legend:{position:'bottom',labels:{color:mut,boxWidth:10,boxHeight:10,usePointStyle:true,pointStyle:'rectRounded'}}}},cfg.options||{});
+  {const pl=cfg.options.plugins=cfg.options.plugins||{};pl.legend=pl.legend||{};pl.legend.labels=Object.assign({color:mut},pl.legend.labels||{});if(Chart.defaults)Chart.defaults.color=mut}
   if(cfg.options.scales){const sc={};for(const k in cfg.options.scales){const s=cfg.options.scales[k];sc[k]=Object.assign({},s,{ticks:Object.assign({},s.ticks,{color:mut}),grid:Object.assign({},s.grid,{color:ln})})}cfg.options.scales=sc}
   CH[id]=new Chart($('#'+id),cfg);
 }
@@ -903,6 +958,7 @@ function drawPj(){
 function render(){
   const pj=S.page==='projecao',hub=S.page==='hub',home=S.page==='inicio'||pj||hub;
   $('#home').hidden=hub;
+  {const ps=$('#psub');if(ps)ps.hidden=S.page!=='producao'}
   ['.bar','#info'].forEach(s=>{$(s).hidden=home});
   $('#pg-inicio').hidden=S.page!=='inicio';$('#pg-hub').hidden=!hub;$('#pg-projecao').hidden=!pj;if(pj)drawPj();
   $('#tema').hidden=S.page==='inicio';
@@ -965,7 +1021,7 @@ function drawOc(){
   if(!P)return;
   const all=ocAll(),days=ocDays(all),ms=[...new Set(days.map(r=>r[0].slice(0,7)))].sort();
   OCS.dr=ocFilter(days);OCS.or=ocFilter(all);
-  ocKpis();ocCombo();ocBar();
+  ocKpis();ocCombo();ocTl();
 }
 function ocKpis(){
   const dr=OCS.dr,or=OCS.or,h=or.reduce((a,r)=>a+r[1],0),pr=dr.filter(r=>r[1]!=null),prod=pr.reduce((a,r)=>a+r[1],0);
@@ -986,7 +1042,11 @@ const ocLbl={id:'ocLbl',afterDatasetsDraw(c){
   g.restore();
 }};
 function ocCombo(){
-  const rows=OCS.dr,lb=[],pv=[],hv=[],cv2=[],jv=[];
+  const dd=OCS.dr,ms=[...new Set(dd.map(r=>r[0].slice(0,7)))].sort(),ano=S.per==='ano';
+  let ym=ano?(OCS.cm&&ms.includes(OCS.cm)?OCS.cm:ms[ms.length-1]):S.y+'-'+pad(S.m);
+  const sel=$('#ocMes');if($('#ocMesL')){$('#ocMesL').hidden=!ano||ms.length<2;if(ano){sel.innerHTML=ms.map(m=>`<option value="${m}"${m===ym?' selected':''}>${mlab(m)}</option>`).join('');sel.onchange=e=>{OCS.cm=e.target.value;ocCombo()}}}
+  if($('#ocCbSub'))$('#ocCbSub').textContent='Mês '+(ym?mlab(ym):'—')+' · volume produzido (eixo esquerdo) e horas paradas por ocorrência (eixo direito)';
+  const rows=dd.filter(r=>ym&&r[0].startsWith(ym)),lb=[],pv=[],hv=[],cv2=[],jv=[];
   rows.forEach(r=>{lb.push(isoBR(r[0]));pv.push(r[1]);hv.push(+r[2].toFixed(3));cv2.push(r[3]);jv.push(PJ?pday(i2n(r[0]),'tot'):null)});
   const col=cv('--g1'),red=cv('--ocr'),amb=cv('--warn'),many=rows.length>62,hasJ=jv.some(v=>v!=null);
   const grad=c=>{const a=c.chart.chartArea;if(!a)return col+'00';const g=c.chart.ctx.createLinearGradient(0,a.top,0,a.bottom);g.addColorStop(0,col+'44');g.addColorStop(1,col+'05');return g};
@@ -1000,33 +1060,41 @@ function ocCombo(){
         yP:{type:'linear',position:'left',beginAtZero:true,grace:'10%',title:{display:true,text:'Produção Diária (m³)',color:col},ticks:{callback:v=>fmt(v)}},
         yS:{type:'linear',position:'right',beginAtZero:true,suggestedMax:24,title:{display:true,text:'Horas Paradas (h)',color:red},grid:{drawOnChartArea:false},ticks:{callback:v=>fmt(v,1)+' h'}}}}});
 }
-const ocBarLbl={id:'ocBarLbl',afterDatasetsDraw(c){
-  const g=c.ctx,o=c.config.options.plugins,ab=o.abs||[];
-  g.save();g.font='600 11px "Source Sans 3",sans-serif';g.fillStyle=cv('--ink');g.textBaseline='middle';
-  c.getDatasetMeta(0).data.forEach((b,i)=>{const p=c.data.datasets[0].data[i],v=ab[i]||0;g.fillText(fmt(p,1)+'% ('+(o.mty==='hours'?fmt(v,2)+' h':fmt(v)+' ocorr.')+')',b.x+8,b.y)});
-  g.restore();
-}};
-function ocBar(){
-  const ix={causa:2,tipo:3,impacto:4}[OCS.dim],agg=new Map();
-  OCS.or.forEach(r=>{
-    const k=(r[ix]||'Não informado').trim();
-    if(OCS.hide&&k.toLowerCase()==='não informado')return;
-    let o=agg.get(k);if(!o){o={h:0,n:0};agg.set(k,o)}o.h+=r[1];o.n++;
-  });
-  const it=[...agg.entries()].map(([l,o])=>({l,h:o.h,n:o.n,v:OCS.metric==='hours'?o.h:o.n})).sort((a,b)=>b.v-a.v),tot=it.reduce((a,x)=>a+x.v,0)||1;
-  const lb=it.map(x=>x.l),pc=it.map(x=>+(x.v/tot*100).toFixed(2)),ab=it.map(x=>x.v);
-  $('#ocBarW').style.height=Math.max(260,it.length*38+60)+'px';
-  const am=cv('--warn'),gr=cv('--cp');
-  mk('ocBar',{type:'bar',plugins:[ocBarLbl],data:{labels:lb,datasets:[{label:OCS.metric==='hours'?'% das Horas Paradas':'% das Ocorrências',data:pc,backgroundColor:lb.map(l=>l.toLowerCase()==='não informado'?gr:am),borderRadius:6,barThickness:22}]},
-    options:{indexAxis:'y',layout:{padding:{right:125}},plugins:{legend:{display:false},abs:ab,mty:OCS.metric,tooltip:{callbacks:{label:q=>{const x=it[q.dataIndex];return[' Participação: '+fmt(pc[q.dataIndex],2)+'%',' Horas Paradas: '+fmt(x.h,2)+' h ('+hhmm(x.h)+')',' Quantidade: '+fmt(x.n)+' ocorrências']}}}},
-      scales:{x:{beginAtZero:true,max:Math.min(100,Math.ceil((Math.max(...pc,10)+12)/10)*10),ticks:{callback:v=>v+'%'}},y:{grid:{display:false},ticks:{autoSkip:false}}}}});
+function ocTl(){
+  const rows=OCS.or.filter(r=>r[6]!=null&&r[7]!=null),W=$('#ocTlW'),R=$('#ocTlRod');
+  if(!rows.length){W.style.display='none';R.innerHTML='<p class="muted">Sem horário de início e fim nas ocorrências carregadas. Carregue a planilha de ocorrências com as colunas “Hora início” e “Hora fim” para ver em que horários as paradas acontecem.</p>';if(CH.ocTl){CH.ocTl.destroy();delete CH.ocTl}return}
+  W.style.display='';
+  const mo=S.per!=='ano',Y=S.y,M=S.m-1,n0=mo?Date.UTC(Y,M,1)/D:Date.UTC(Y,0,1)/D,n1=mo?Date.UTC(Y,M+1,0)/D:Date.UTC(Y,11,31)/D,lastP=P?Math.max(...P.keys()):n1;
+  const ND=n1-n0+1,days=[...Array(ND)].map((_,i)=>n0+i),lb=days.map(n=>{const d=new Date(n*D);return mo?String(d.getUTCDate()):pad(d.getUTCDate())+'/'+pad(d.getUTCMonth()+1)});
+  const ev=[];
+  rows.forEach(r=>{const n=i2n(r[0]),a=r[6],b=r[7],c=(r[2]||'Não informado').trim();
+    if(b>a){ev.push([n,a,b,c])}else if(b<a){ev.push([n,a,24,c]);ev.push([n+1,0,b,c])}});
+  const evp=ev.filter(e=>e[0]>=n0&&e[0]<=n1&&e[2]>e[1]);
+  const hm=h=>{const m=Math.round(h*60);return pad(Math.floor(m/60))+':'+pad(m%60)};
+  const NS=96,cov=Array(NS).fill(0),ds={};
+  evp.forEach(e=>{const st=ds[e[0]]=ds[e[0]]||new Set();for(let i=0;i<NS;i++)if(e[1]<(i+1)/4&&e[2]>i/4)st.add(i)});
+  Object.values(ds).forEach(st=>st.forEach(i=>cov[i]++));
+  const mx=Math.max(0,...cov);let t0=null,t1=null;
+  if(mx>0){const th=Math.max(mx>1?2:1,Math.ceil(mx*.6));let pk=cov.indexOf(mx),lo=pk,hi=pk;while(lo>0&&cov[lo-1]>=th)lo--;while(hi<NS-1&&cov[hi+1]>=th)hi++;t0=lo/4;t1=(hi+1)/4}
+  const seg={};evp.forEach(e=>{(seg[e[0]]=seg[e[0]]||[]).push(e)});
+  Object.values(seg).forEach(l=>l.sort((a,b)=>a[1]-b[1]));
+  const K=Math.min(10,Math.max(1,...Object.values(seg).map(l=>l.length))),GV='#12a66b',OR='#f08a00',RD=cv('--bad')||'#c0392b';
+  const dsets=[{label:'Em operação',data:days.map(n=>n<=lastP?[0,24]:null),backgroundColor:GV,grouped:false,order:2,barPercentage:mo?.8:.95,categoryPercentage:1,noglow:true}];
+  for(let k=0;k<K;k++)dsets.push({label:'Parado',data:days.map(n=>seg[n]&&seg[n][k]?[seg[n][k][1],seg[n][k][2]]:null),backgroundColor:OR,grouped:false,order:1,barPercentage:mo?.8:.95,categoryPercentage:1,noglow:true});
+  const band={id:'ocBand',beforeDatasetsDraw(c){if(t0==null)return;const{ctx:g,chartArea:a,scales:{y}}=c,p0=y.getPixelForValue(t0),p1=y.getPixelForValue(t1);g.save();g.fillStyle=RD+'1a';g.fillRect(a.left,p1,a.right-a.left,p0-p1);g.restore()},
+    afterDatasetsDraw(c){if(t0==null)return;const{ctx:g,chartArea:a,scales:{y}}=c;g.save();g.strokeStyle=RD;g.lineWidth=1.6;g.setLineDash([6,4]);[t0,t1].forEach(t=>{const p=y.getPixelForValue(t);g.beginPath();g.moveTo(a.left,p);g.lineTo(a.right,p);g.stroke()});g.setLineDash([]);g.font='700 11px "Source Sans 3",sans-serif';g.fillStyle=RD;g.textAlign='right';g.fillText(hm(t1),a.right-2,y.getPixelForValue(t1)-4);g.fillText(hm(t0),a.right-2,y.getPixelForValue(t0)+13);g.restore()}};
+  mk('ocTl',{type:'bar',data:{labels:lb,datasets:dsets},plugins:[band],
+    options:{plugins:{legend:{display:false},tooltip:{callbacks:{title:i=>mo?'Dia '+i[0].label+'/'+pad(S.m):i[0].label,label:q=>{if(q.datasetIndex===0)return ' 24 h no dia';const e=seg[days[q.dataIndex]][q.datasetIndex-1];return ' Parado das '+hm(e[1])+' às '+hm(e[2])+' · '+e[3]}}}},
+      scales:{y:{min:0,max:24,ticks:{stepSize:2,callback:v=>pad(v)+'h'},grid:{color:cv('--line')}},x:{grid:{display:false},ticks:{autoSkip:!mo,maxRotation:0,font:{size:10},maxTicksLimit:mo?40:16}}}}});
+  if(t0==null){R.innerHTML='<p class="muted">Nenhuma parada com horário no período selecionado.</p>';return}
+  const cs={};let tot=0;
+  evp.forEach(e=>{const o=Math.min(e[2],t1)-Math.max(e[1],t0);if(o>0){const x=cs[e[3]]=cs[e[3]]||{h:0,d:new Set()};x.h+=o;x.d.add(e[0]);tot+=o}});
+  const rk=Object.entries(cs).sort((a,b)=>b[1].h-a[1].h).slice(0,6);
+  let h='<div class="octt">Principais causas (macro) na faixa de pico <b>'+hm(t0)+' às '+hm(t1)+'</b> · '+fmt(tot,1)+' h paradas · até '+mx+' dia'+(mx>1?'s':'')+' parados ao mesmo tempo</div>';
+  rk.forEach(([c,o],i)=>{const p=tot?o.h/tot*100:0;h+='<div class="ocrw"><span>'+(i+1)+'. '+c+'</span><span class="ocbr"><i style="width:'+p+'%"></i></span><span class="ocn">'+fmt(o.h,1)+' h · '+fmt(p,1)+'% · '+o.d.size+' dia'+(o.d.size>1?'s':'')+'</span></div>'});
+  R.innerHTML=h;
 }
-function ocBind(){
-  if($('#ocReset'))$('#ocReset').onclick=()=>{Object.assign(OCS,{dim:'causa',metric:'hours',hide:false});$('#ocDim').value='causa';$('#ocMetric').value='hours';$('#ocHide').checked=false;drawOc()};
-  $('#ocDim').onchange=e=>{OCS.dim=e.target.value;ocBar()};
-  $('#ocMetric').onchange=e=>{OCS.metric=e.target.value;ocBar()};
-  $('#ocHide').onchange=e=>{OCS.hide=e.target.checked;ocBar()};
-}
+function ocBind(){}
 /* ---------- KPI’s de Eficiência e Qualidade (padrão do modelo) ---------- */
 const KD_M={
   ef:[[.624,.592,.626,.549,.587,.716,.715,.614,.661,.587,.662,.632],[.630,.673,.577,.525,.581,.687,.655,.655,.727,.704,.820]],
@@ -1069,15 +1137,24 @@ function parseKpiBase(ws){
   const M=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});let hr=-1,H=null;
   for(let i=0;i<Math.min(M.length,12)&&hr<0;i++){const ns=M[i].map(c=>norm(c));if(ns.some(x=>x.includes('eficien'))&&ns.some(x=>x.includes('rendimento'))&&ns.some(x=>x.startsWith('data'))){hr=i;H=ns}}
   if(hr<0)return null;
-  const ix=(...t)=>H.findIndex(x=>t.every(y=>x.includes(y))),cD=H.findIndex(x=>x.startsWith('data')),cPu=ix('pureza'),cN=ix('n2'),cEf=ix('eficien'),cRd=ix('rendimento'),cCs=ix('consumo');
+  const ix=(...t)=>H.findIndex(x=>t.every(y=>x.includes(y))),cD=H.findIndex(x=>x.startsWith('data')),cPu=ix('pureza'),cN=ix('n2'),cEf=ix('eficien'),cRd=ix('rendimento'),cCs=ix('consumo'),cPd=H.findIndex(x=>x.includes('perda')&&!x.includes('sem perda')||/^perda/.test(x));
   const sc=(v,k)=>v==null?null:(v<=1.5?v*100:v),map=new Map();
   for(let i=hr+1;i<M.length;i++){
     const r=M[i],iso=toISO(r[cD]);if(!iso)continue;
-    const pu=num(r[cPu]),n2=num(r[cN]),ef=num(r[cEf]),rd=num(r[cRd]),cs=num(r[cCs]);
+    const pu=num(r[cPu]),n2=num(r[cN]),ef=num(r[cEf]),rd=num(r[cRd]),cs=num(r[cCs]),pd=cPd>=0?num(r[cPd]):null;
     if(!(ef>0)&&!(rd>0)&&!(pu>0))continue;
-    map.set(i2n(iso),{bg:0,bm:0,cb:null,cm:pu>0?sc(pu):null,n2:n2>0?sc(n2):null,ef:ef>0?sc(ef):null,rdv:rd>0?(rd<=1.5?rd:rd/100):null,csv:cs>0?cs:null});
+    map.set(i2n(iso),{bg:0,bm:0,cb:null,cm:pu>0?sc(pu):null,n2:n2>0?sc(n2):null,ef:ef>0?sc(ef):null,pd:pd>0?sc(pd):(pd===0&&ef>0?0:null),rdv:rd>0?(rd<=1.5?rd:rd/100):null,csv:cs>0?cs:null});
   }
   return map.size?{map,cols:['Data','Eficiência','Rendimento','Consumo específico','Pureza CH₄','Teor N₂ biogás']}:null;
+}
+function parseAporte(ws){
+  const M=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});let hr=-1,H=null;
+  for(let i=0;i<Math.min(M.length,12)&&hr<0;i++){const ns=M[i].map(c=>norm(c));if(ns.some(x=>x.startsWith('data'))&&ns.some(x=>x.includes('parada'))&&ns.some(x=>x.includes('tch4')||x.includes('metano entrada'))){hr=i;H=ns}}
+  if(hr<0)return null;
+  const cD=H.findIndex(x=>x.startsWith('data')),cT=H.findIndex(x=>x.includes('tch4')||x.includes('metano entrada')),cP=H.findIndex(x=>x.includes('parada')),map=new Map();
+  for(let i=hr+1;i<M.length;i++){const r=M[i],iso=toISO(r[cD]);if(!iso)continue;const tc=num(r[cT]),hp=num(r[cP]);
+    map.set(i2n(iso),{tc:tc>0?(tc<=1.5?tc*100:tc):null,hp:hp!=null&&hp>=0?hp:null})}
+  return map.size?map:null;
 }
 function parseKpi(ws,nm){
   {const b=parseKpiBase(ws);if(b)return b}
@@ -1105,71 +1182,138 @@ function parseKpi(ws,nm){
 }
 function kpiCompute(map,Y){
   const days=[...map.keys()].sort((a,b)=>a-b),dy=days.filter(n=>new Date(n*D).getUTCFullYear()===Y),lastAll=days[days.length-1],last=dy.length?dy[dy.length-1]:lastAll,tl=new Date(last*D),ly=Y,lm=dy.length?tl.getUTCMonth():0,ld=dy.length?tl.getUTCDate():31,yrs=[Y-1,Y];
-  const acc=()=>({rs:0,rn:0,cs2:0,cn2:0,rb:0,rm:0,th:0,tb:0,pb:0,pn:0,ok:0,ns:0,nn:0,es:0,en:0});
-  const mo=yrs.map(()=>Array.from({length:12},acc)),yr=yrs.map(acc);
+  const acc=()=>({rs:0,rn:0,cs2:0,cn2:0,rb:0,rm:0,th:0,tb:0,pb:0,pn:0,ok:0,ns:0,nn:0,es:0,en:0,qs:0,qn:0});
+  const mo=yrs.map(()=>Array.from({length:12},acc)),mo2=yrs.map(()=>Array.from({length:12},acc)),yr=yrs.map(acc);
   days.forEach(n=>{
     const o=map.get(n),t=new Date(n*D),y=t.getUTCFullYear(),m=t.getUTCMonth(),yi=yrs.indexOf(y);if(yi<0)return;
-    const same=yi===1||m<lm||(m===lm&&t.getUTCDate()<=ld),list=same?[mo[yi][m],yr[yi]]:[mo[yi][m]];
+    const same=yi===1||m<lm||(m===lm&&t.getUTCDate()<=ld),list=same?[mo[yi][m],yr[yi]]:[mo[yi][m]];if(yi===1||m!==lm||t.getUTCDate()<=ld)list.push(mo2[yi][m]);
     list.forEach(a=>{
       if(o.rdv>0){a.rs+=o.rdv;a.rn++}if(o.csv>0){a.cs2+=o.csv;a.cn2++}
       if(o.bg>0&&o.bm>0){a.rb+=o.bg;a.rm+=o.bm}
       if(o.bg>0&&o.bm>0&&o.cb>0&&o.cm>0){a.tb+=o.bm;a.th+=o.bg*o.cb/o.cm}
       if(o.cm>0){a.pb+=o.cm;a.pn++;if(o.cm>=95)a.ok++}
       if(o.n2>0){a.ns+=o.n2;a.nn++}
-      if(o.ef>0){a.es+=o.ef;a.en++}
+      if(o.ef>0){a.es+=o.ef;a.en++}if(o.pd!=null&&o.pd>=0){a.qs+=o.pd;a.qn++}
     });
   });
-  const f=a=>({ef:a.en?a.es/a.en/100:(a.th?a.tb/a.th:null),rd:a.rn?a.rs/a.rn:(a.rb?a.rm/a.rb:null),cs:a.cn2?a.cs2/a.cn2:(a.rm?a.rb/a.rm:null),pu:a.pn?a.pb/a.pn:null,cf:a.pn?a.ok/a.pn:null,n2:a.nn?a.ns/a.nn/100:null});
-  return{yrs,m:mo.map(r=>r.map(f)),y:yr.map(f),cur:lm,partial:dy.length?last<Date.UTC(ly,lm+1,0)/D:false,n:days.length,first:days[0],last:lastAll,src:(KP&&KP.size?(META.k&&META.k.f)||'planilha de KPI’s':'planilha de Produção (aba Real)')};
+  const f=a=>({ef:a.en?a.es/a.en/100:(a.th?a.tb/a.th:null),pd:a.qn?a.qs/a.qn/100:null,rd:a.rn?a.rs/a.rn:(a.rb?a.rm/a.rb:null),cs:a.cn2?a.cs2/a.cn2:(a.rm?a.rb/a.rm:null),pu:a.pn?a.pb/a.pn:null,cf:a.pn?a.ok/a.pn:null,n2:a.nn?a.ns/a.nn/100:null});
+  return{yrs,m:mo.map(r=>r.map(f)),mc:mo2.map(r=>r.map(f)),y:yr.map(f),cur:lm,partial:dy.length?last<Date.UTC(ly,lm+1,0)/D:false,n:days.length,first:days[0],last:lastAll,src:(KP&&KP.size?(META.k&&META.k.f)||'planilha de KPI’s':'planilha de Produção (aba Real)')};
 }
-let KQ='pu',KE='ef';
+let KQ='pu',KE='ef',KD='d1';
 function mbCalc(a,b){
   const Q=qddMap();if(!Q||!P||a==null||b==null)return null;let n=0,e=0,pg=0,re=0;
   for(let d=a;d<=b;d++){const q=Q.get(d),r=P.get(d);if(q&&r&&q.rg>1000&&q.pr>0&&r.tot>0){n++;e+=q.rg;pg+=q.pr;re+=r.tot}}
   return n?{n,e,pg,re,loss:pg-re,rest:e-pg}:null;
 }
-document.addEventListener('change',e=>{if(e.target.name==='kq'){KQ=e.target.value;drawKpi()}else if(e.target.name==='ke'){KE=e.target.value;drawKpi()}});
+document.addEventListener('change',e=>{if(e.target.name==='kq'){KQ=e.target.value;drawKpi()}else if(e.target.name==='ke'){KE=e.target.value;drawKpi()}else if(e.target.name==='kd'){KD=e.target.value;drawKpi()}});
+
+function drawDiag(K,pmo,cur,pc){
+  const KM=kpMap(),yr=K.yrs[1],y2=cur,mlen=m=>new Date(Date.UTC(yr,m+1,0)).getUTCDate();
+  $('#kg5t').textContent=pmo?'EVOLUÇÃO DIÁRIA':'EVOLUÇÃO MENSAL';
+  const dv=(o,k)=>{if(!o)return null;if(k==='ef')return o.ef>0?o.ef/100:null;if(k==='rd')return o.rdv>0?o.rdv:(o.bg>0&&o.bm>0?o.bm/o.bg:null);if(k==='pu')return o.cm>0?o.cm:null;if(k==='n2')return o.n2>0?o.n2/100:null;if(k==='pd')return o.pd!=null&&o.ef>0?o.pd/100:null;if(k==='tc')return o.tc>0?o.tc/100:null;if(k==='hp')return o.hp!=null&&o.hp>=0&&(o.ef>0||o.rdv>0||o.cm>0)?o.hp:null;return null};
+  const pct=(d)=>v=>fmt(v*100,d)+'%',hh=v=>fmt(v,1)+' h',pu=v=>fmt(v,1)+'%';
+  const G=cv('--g1'),Y='#f5b800';
+  const CFG={
+    d1:{L:{k:'ef',lb:'Eficiência (eixo esq.)',f:pct(0),min:.3,max:.85},R:{k:'rd',lb:'Rendimento volumétrico (eixo dir.)',f:pct(0),min:.1,max:.8},
+        n:'O que mede: Se a eficiência cai e o rendimento não, o problema é operacional. Se os dois caem, pode ser o biogás chegando mais pobre.'},
+    d2:{L:{k:'ef',lb:'Eficiência (eixo esq.)',f:pct(0),min:.3,max:.85},R:{k:'tc',lb:'Teor de CH₄ no biogás (eixo dir.)',f:pct(1),min:.49,max:.70,hard:1},
+        n:'O que mede: Se a eficiência cai junto com o teor de CH₄ do biogás de entrada, a causa é o biogás mais pobre. Se o teor se mantém e a eficiência cai, o problema é operacional.'},
+    d3:{L:{k:'pu',lb:'Pureza CH₄ GNV (eixo esq.)',f:pu,min:94,max:98,hard:1},R:{k:'n2',lb:'Teor de N₂ no biogás (eixo dir.)',f:pct(1),min:0,max:.1,hard:1},ref:95,
+        n:'O que mede: Se o N₂ no biogás sobe e a pureza do GNV cai, o N₂ é a causa. A pureza deve permanecer acima do limite de 95%.'},
+    d4:{L:{k:'pd',lb:'Perda de processo (eixo esq.)',f:pct(0),min:0,max:.6},R:{k:'hp',lb:pmo?'Horas paradas no dia (eixo dir.)':'Horas paradas no mês (eixo dir.)',f:hh,min:0},
+        n:'O que mede: Se a perda sobe junto com as horas paradas, a perda vem das paradas. Se sobe sem paradas, o problema está no processo em operação.'}
+  };
+  const C=CFG[KD]||CFG.d1;
+  document.querySelectorAll('#kd input').forEach(i=>i.checked=i.value===KD);
+  const lbl=pmo?Array.from({length:cur===K.cur?Math.min(new Date(K.last*D).getUTCDate(),mlen(cur)):mlen(cur)},(_,i)=>String(i+1)):MS;
+  const ser=k=>{
+    if(!KM)return lbl.map(()=>null);
+    if(pmo)return lbl.map((_,i)=>dv(KM.get(Date.UTC(yr,cur,i+1)/D),k));
+    return MS.map((_,m)=>{if(m>K.cur)return null;const a=[];for(let d=1;d<=mlen(m);d++){const v=dv(KM.get(Date.UTC(yr,m,d)/D),k);if(v!=null)a.push(v)}
+      if(!a.length)return null;const sm=a.reduce((x,y)=>x+y,0);return k==='hp'?sm:sm/a.length});
+  };
+  const mkd=(X,ax,cl)=>({label:X.lb,data:ser(X.k),yAxisID:ax,borderColor:cl,backgroundColor:cl,pointBackgroundColor:cl,borderWidth:2.4,pointRadius:3.2,tension:0,spanGaps:false,noglow:true,lbl:true,lblSize:pmo?9:10,lblFmt:X.f,lblColor:cl});
+  const ds=[mkd(C.L,'y',G),mkd(C.R,'y1',Y)];
+  const has=ds.every(d=>d.data.some(v=>v!=null));
+  if(C.ref)ds.push({label:'Limite '+C.ref+'%',data:lbl.map(()=>C.ref),yAxisID:'y',borderColor:cv('--bad'),borderDash:[5,4],borderWidth:1.6,pointRadius:0,noglow:true});
+  
+  /* ---- Giroflex: pontos que comprometem ---- */
+  const A=[],yy=String(yr).slice(2),lab=i=>pmo?String(i+1).padStart(2,'0')+'/'+String(cur+1).padStart(2,'0'):MS[i]+'/'+yy;
+  if(has){
+    const a0=ds[0].data,a1=ds[1].data,base=(arr,i)=>{const v=[];for(let j=i-1;j>=0&&v.length<(pmo?3:1);j--)if(arr[j]!=null)v.push(arr[j]);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null};
+    const drop=pmo?.08:.05,pp=x=>fmt(x*100,1)+' p.p.';
+    for(let i=0;i<a0.length;i++){
+      if(a0[i]==null)continue;
+      if(KD==='d1'||KD==='d2'){const b=base(a0,i);if(b==null||b-a0[i]<drop)continue;const b1=base(a1,i),caiu=a1[i]!=null&&b1!=null&&(KD==='d1'?a1[i]<b1-.01:a1[i]<b1-.005);
+        A.push({i,sev:2,v:'-'+fmt((b-a0[i])*100,1)+' pp',t:lab(i)+' (−'+pp(b-a0[i])+', '+(caiu?(KD==='d1'?'biogás mais pobre':'biogás mais pobre'):'operacional')+')'})}
+      else if(KD==='d3'){if(a0[i]<95)A.push({i,sev:2,v:fmt(a0[i]-95,1)+' pp',t:lab(i)+' ('+fmt(a0[i],1)+'%)'});else if(a0[i]<95.5)A.push({i,sev:1,v:'+'+fmt(a0[i]-95,1)+' pp',t:lab(i)+' ('+fmt(a0[i],1)+'%)'})}
+      else if(KD==='d4'){const b=base(a0,i),h=base(a1,i);if(b==null||a0[i]-b<drop||a1[i]==null||h==null||a1[i]>h+.001)continue;A.push({i,sev:2,v:'+'+fmt((a0[i]-b)*100,1)+' pp',t:lab(i)+' (+'+pp(a0[i]-b)+' sem aumento de paradas)'})}
+    }
+  }
+  const lst=(arr)=>arr.length>6?arr.length+' '+(pmo?'dias':'meses')+' ('+arr.slice(0,3).map(x=>x.t.split(' ')[0]).join(', ')+'…)':arr.map(x=>x.t).join('; ');
+  const red=A.filter(x=>x.sev===2),amb=A.filter(x=>x.sev===1),box=$('#kgDa');
+  box.hidden=true;
+  if(false){box.hidden=false;box.className='dga '+(A.length?'al':'ok');
+    let msg;
+    if(!A.length)msg='SEM ALERTAS NO PERÍODO';
+    else if(KD==='d3')msg=(red.length?'ALERTA · pureza abaixo de 95%: '+lst(red)+'. ':'')+(amb.length?'ATENÇÃO · margem menor que 0,5 p.p. sobre o limite: '+lst(amb)+'.':'');
+    else if(KD==='d4')msg='ATENÇÃO · perda subiu sem aumento das paradas (problema no processo em operação): '+lst(red);
+    else msg='ATENÇÃO · eficiência caiu '+(pmo?'8':'5')+' p.p. ou mais: '+lst(red);
+    box.innerHTML='<span class="giro'+(A.length?'':' ok')+'"></span><span>'+msg+'</span>'}
+  $('#kgDn').textContent=has?C.n:'Sem dados para este diagnóstico. Recarregue a planilha Base_KPIs (abas BASE_KPIs e APORTE_DADOS) em Upload.';
+  mk('kgD',{type:'line',data:{labels:lbl,datasets:ds},options:{layout:{padding:{top:14,right:8}},plugins:{legend:{position:'bottom',labels:{color:cv('--muted'),boxWidth:10,boxHeight:10,usePointStyle:true,pointStyle:'rectRounded'}},tooltip:{callbacks:{title:it=>pmo?'Dia '+it[0].label+' de '+MS[cur]:it[0].label,label:q=>' '+q.dataset.label+': '+(q.dataset.lblFmt?q.dataset.lblFmt(q.parsed.y):q.parsed.y)}}},
+    scales:{y:Object.assign(C.L.hard?{min:C.L.min,max:C.L.max}:{suggestedMin:C.L.min,suggestedMax:C.L.max},{ticks:{callback:v=>C.L.f(v)}}),y1:Object.assign({position:'right',grid:{drawOnChartArea:false},ticks:{callback:v=>C.R.f(v)}},C.R.hard?{min:C.R.min,max:C.R.max}:{suggestedMin:C.R.min,suggestedMax:C.R.max}),x:{grid:{display:false}}},},plugins:[{id:'giro',afterDatasetsDraw(c){const m=c.$gm;if(!m||!m.length)return;const mt=c.getDatasetMeta(0),d0=c.data.datasets[0],x=c.ctx;x.save();x.textAlign='center';x.textBaseline='top';m.forEach(a=>{const p=mt.data[a.i];if(!p||d0.data[a.i]==null)return;const cl='#e5192c';x.lineWidth=2.2;x.strokeStyle=cl;x.beginPath();x.arc(p.x,p.y,7,0,6.2832);x.stroke();x.fillStyle='#e5192c';x.font='700 '+(pmo?9:10.5)+'px Sora,"Source Sans 3",sans-serif';x.fillText(a.v,p.x,p.y+11)});x.restore()}}]});
+  CH.kgD.$gm=A;CH.kgD.draw();
+}
 function drawKpi(){
-  const K=kpiGet(S.y),[y0,y1]=K.yrs,pmo=S.per==='mes',cur=pmo?S.m-1:K.cur,ys=pmo?[K.m[0][cur],K.m[1][cur]]:K.y,pm=cur>0?[1,cur-1]:[0,11],pl=cur>0?MS[cur-1]+'/'+String(y1).slice(2):MS[11]+'/'+String(y0).slice(2);
+  const K=kpiGet(S.y),[y0,y1]=K.yrs,pmo=S.per==='mes',cur=pmo?S.m-1:K.cur,KC=K.mc||K.m,ys=pmo?[KC[0][cur],KC[1][cur]]:K.y,pm=cur>0?[1,cur-1]:[0,11],pl=cur>0?MS[cur-1]+'/'+String(y1).slice(2):MS[11]+'/'+String(y0).slice(2);
   const ma_l=MS[cur]+'/'+String(y0).slice(2),ml=MS[cur]+'/'+String(y1).slice(2)+(K.partial&&cur===K.cur?' (parcial)':''),pc=(v,d=1)=>fmt(v*100,d)+'%';
   $('#kSub').textContent='Base: '+K.src+' · '+fmt(K.n)+' dias registrados ('+isoBR(n2i(K.first))+' a '+isoBR(n2i(K.last))+')'+(K.partial?' · '+y1+' parcial até '+isoBR(n2i(K.last)).slice(0,5):'');
-  $('#kH1').textContent='Eficiência de processo · '+(pmo?MS[cur]+'/'+y1+' vs. '+MS[cur]+'/'+y0:y1+' vs. '+y0);
+  $('#kg1t').textContent=pmo?'EVOLUÇÃO DIÁRIA':'EVOLUÇÃO MENSAL';$('#kg4t').textContent=pmo?'EVOLUÇÃO DIÁRIA':'EVOLUÇÃO MENSAL';$('#kH1').textContent='Eficiência de processo · '+(pmo?MS[cur]+'/'+y1+' vs. '+MS[cur]+'/'+y0:y1+' vs. '+y0);
   $('#kH2').textContent='Qualidade · '+(pmo?MS[cur]+'/'+y1+' vs. '+MS[cur]+'/'+y0:y1+' vs. '+y0);
+  const FX=(l,n,d,post)=>`<span class="fx">${l?`<span>${l}</span>`:''}<span class="fr"><i>${n}</i><i>${d}</i></span>${post?`<span>${post}</span>`:''}</span>`;
   const card=(lb,k,o)=>{
-    const g=x=>x==null?null:(o.div?x/o.div:x),v0=g(ys[0][k]),v1=g(ys[1][k]),mc=g(K.m[1][cur][k]),mp=g(K.m[pm[0]][pm[1]][k]),ma=g(K.m[0][cur][k]);
+    const g=x=>x==null?null:(o.div?x/o.div:x),v0=g(ys[0][k]),v1=g(ys[1][k]),mc=g(K.m[1][cur][k]),mp=g(K.m[pm[0]][pm[1]][k]),ma=g(KC[0][cur][k]);
     const F=x=>x==null?'n/d':o.fmt(x),dt=x=>o.pp?(x>0?'+':'')+fmt(x*100,2)+' p.p.':(x>0?'+':'')+fmt(x,2),cl=x=>x===0?'':((x>0)===o.good?'up':'dn');
     const df=v0!=null&&v1!=null?v1-v0:null,dm=mc!=null&&ma!=null?` <span class="d ${cl(mc-ma)}">${dt(mc-ma)}</span>`:'';
-    return`<div class="kw"><div class="card kcd"><div class="kl">${lb}</div><div class="kv">${F(v1)}</div><div class="kp">${y0} (${pmo?'mesmo mês':'mesmo período'}): ${F(v0)}${df==null?'':` · <span class="d ${cl(df)}">${dt(df)}</span>`}</div><div class="mm${pmo?'':' one'}">${pmo?`<div><span class="ml">Ano ${y0}</span><b>${F(ma)}</b>${dm}</div><div><span class="ml">Anterior</span><b>${F(mp)}</b></div>`:`<div><span class="ml">Ano ${y0}</span><b>${F(v0)}</b>${df==null?'':` <span class="d ${cl(df)}">${dt(df)}</span>`}</div>`}</div></div><p class="fm">${o.fm}</p></div>`;
+    return`<div class="kw"><div class="card kcd"><div class="kl">${lb}</div><div class="kv">${F(v1)}</div><div class="kp">${y0} (${pmo?'mesmo mês':'mesmo período'}): ${F(v0)}${df==null?'':` · <span class="d ${cl(df)}">${dt(df)}</span>`}</div><div class="mm${pmo?'':' one'}">${pmo?`<div><span class="ml">Ano ${y0}</span><b>${F(ma)}</b>${dm}</div><div><span class="ml">Anterior</span><b>${F(mp)}</b></div>`:`<div><span class="ml">Ano ${y0}</span><b>${F(v0)}</b>${df==null?'':` <span class="d ${cl(df)}">${dt(df)}</span>`}</div>`}</div>${o.fm&&o.fm.startsWith('<span class="fx"')?`<p class="fm">${o.fm}</p>`:''}</div>${o.fm&&!o.fm.startsWith('<span class="fx"')?`<p class="fm">${o.fm}</p>`:''}</div>`;
   };
-  $('#kEf').innerHTML=card('Eficiência vs. sem perdas','ef',{fmt:pc,good:true,pp:true,fm:'Eficiência = Biometano produzido ÷ Biometano teórico sem perdas, onde teórico = Biogás × %CH₄ biogás ÷ %CH₄ biometano'})
-    +card('Rendimento volumétrico','rd',{fmt:pc,good:true,pp:true,fm:'Rendimento = Volume de biometano (m³) ÷ Volume de biogás (m³)'})
-    +card('Consumo específico','cs',{fmt:v=>fmt(v,2)+' Mm³',good:false,pp:false,fm:'Consumo específico = Volume de biogás (m³) ÷ Volume de biometano (m³)'});
-  {const A=span(),UD=(y,m,d)=>Date.UTC(y,m,d)/D,mR=(y,m)=>mbCalc(UD(y,m,1),UD(y,m+1,0)),
-     cu=mbCalc(A.s,A.ce),py=A.ys!=null?mbCalc(A.ys,A.cye):null,mc=mR(y1,cur),ma=mR(y0,cur),mp=mR(K.yrs[pm[0]],pm[1]),
+  $('#kEf').innerHTML=card('Eficiência','ef',{fmt:pc,good:true,pp:true,fm:FX('','Produção Biometano (Real)','Metano (Real)')})
+    +card('Rendimento volumétrico','rd',{fmt:pc,good:true,pp:true,fm:FX('','Produção Biometano (Real)','Biogás (Real)')})
+    +card('Consumo específico','cs',{fmt:v=>fmt(v,2)+' m³/m³',good:false,pp:false,fm:FX('','Biogás (Real)','Produção Biometano (Real)')});
+  const hasPd=K.y.some(x=>x.pd!=null)||K.m.some(r=>r.some(x=>x.pd!=null));
+  if(hasPd)$('#kEf').innerHTML+=card('Perdas de processo','pd',{fmt:pc,good:false,pp:true,fm:FX('(1 −','Biometano Real','Biometano Sem Perdas',') × 100')});
+  else{const A=span(),UD=(y,m,d)=>Date.UTC(y,m,d)/D,mR=(y,m)=>mbCalc(UD(y,m,1),UD(y,m+1,0)),
+     cu=mbCalc(A.s,A.ce),py=A.ys!=null?mbCalc(A.ys,A.cye):null,mc=mR(y1,cur),ma=(K.partial&&cur===K.cur)?mbCalc(UD(y0,cur,1),UD(y0,cur,new Date(K.last*D).getUTCDate())):mR(y0,cur),mp=mR(K.yrs[pm[0]],pm[1]),
      cd=(x,f)=>x&&f(x)!=null?f(x):null,M=v=>v==null?'n/d':fmt(v/1e6,2)+' Mm³',dd=(a,b)=>a==null||b==null||b===0?'':` <span class="d">${a-b>0?'+':''}${fmt((a/b-1)*100,1)}%</span>`;
     const mb=(lb,f,fm)=>{const v1=cd(cu,f),v0=cd(py,f),m1=cd(mc,f),m0=cd(ma,f),m2=cd(mp,f);
-      return`<div class="kw"><div class="card kcd"><div class="kl">${lb}</div><div class="kv">${M(v1)}</div><div class="kp">${y0} (${pmo?'mesmo mês':'mesmo período'}): ${M(v0)}${dd(v1,v0)}</div><div class="mm${pmo?'':' one'}">${pmo?`<div><span class="ml">Ano ${y0}</span><b>${M(m0)}</b>${dd(m1,m0)}</div><div><span class="ml">Anterior</span><b>${M(m2)}</b></div>`:`<div><span class="ml">Ano ${y0}</span><b>${M(v0)}</b>${dd(v1,v0)}</div>`}</div></div><p class="fm">${fm(cu)}</p></div>`};
+      return`<div class="kw"><div class="card kcd"><div class="kl">${lb}</div><div class="kv">${M(v1)}</div><div class="kp">${y0} (${pmo?'mesmo mês':'mesmo período'}): ${M(v0)}${dd(v1,v0)}</div><div class="mm${pmo?'':' one'}">${pmo?`<div><span class="ml">Ano ${y0}</span><b>${M(m0)}</b>${dd(m1,m0)}</div><div><span class="ml">Anterior</span><b>${M(m2)}</b></div>`:`<div><span class="ml">Ano ${y0}</span><b>${M(v0)}</b>${dd(v1,v0)}</div>`}</div><p class="fm">${fm(cu)}</p></div></div>`};
     const pcn=(a,b)=>b>0?fmt(a/b*100,1)+'%':'—';
-    $('#kEf').innerHTML+=mb('Perdas de processo',x=>x.loss,x=>x?`Perdas = biometano teórico (sem perdas) − biometano real, nos mesmos dias: ${pcn(x.loss,x.pg)} do teórico (${M(x.pg)}). Base: ${fmt(x.n)} dias com Regenera e progressão lançados.`:'Sem dados de Regenera e progressão sem perdas no período.')
-      +mb('Biogás de entrada (Regenera)',x=>x.e,x=>x?`Entrada → biometano real ${M(x.re)} (${pcn(x.re,x.e)}) · perdas ${M(x.loss)} (${pcn(x.loss,x.e)}) · demais, CO₂ separado/off-gas, ${M(x.rest)} (${pcn(x.rest,x.e)}).`:'Sem dados de Regenera no período.')}
+    $('#kEf').innerHTML+=mb('Perdas de processo',x=>x.loss,x=>FX('(1 −','Biometano Real','Biometano Sem Perdas',') × 100'))}
+  {const kk=$('#kEf').children;if(kk.length>=4)$('#kEf').insertBefore(kk[3],kk[1])}
   $('#kQl').innerHTML=card('Pureza CH₄ média (GNV)','pu',{div:100,fmt:v=>pc(v,2),good:true,pp:true,fm:'Pureza média = Σ %CH₄ GNV diário ÷ nº de dias válidos do período'})
     +card('Conformidade CH₄ ≥ 95%','cf',{fmt:pc,good:true,pp:true,fm:'Conformidade = Dias com CH₄ GNV ≥ 95% ÷ Total de dias válidos do período'})
     +card('Teor médio N₂ no biogás','n2',{fmt:pc,good:false,pp:true,fm:'N₂ médio = Σ %N₂ biogás diário ÷ nº de dias com leitura &gt; 0'});
   [0,1].forEach(yi=>K.m[yi].forEach((x,mo)=>{const c=mbCalc(Date.UTC(K.yrs[yi],mo,1)/D,Date.UTC(K.yrs[yi],mo+1,0)/D);x.pp=c?c.loss/1e6:null}));
   const lc=(id,k,o)=>{
-    const ds=[0,1].map(yi=>({label:String(K.yrs[yi]),data:K.m[yi].map(x=>x[k]),borderColor:yi?cv('--g1'):cv('--cp'),backgroundColor:yi?cv('--g1'):cv('--cp'),pointBackgroundColor:yi?cv('--g1'):cv('--cp'),borderWidth:2.4,pointRadius:3.2,tension:0,spanGaps:false,noglow:true,lbl:true,lblSize:10,lblFmt:o.lf||o.f,lblColor:yi?cv('--g1'):cv('--muted')}));
-    if(o.ref)ds.push({label:'Limite '+(o.rl||o.ref+'%'),data:Array(12).fill(o.ref),borderColor:cv('--bad'),borderDash:[5,4],borderWidth:1.6,pointRadius:0,noglow:true});
-    mk(id,{type:'line',data:{labels:MS,datasets:ds},options:{layout:{padding:{top:14,right:8}},plugins:{legend:{position:'bottom',labels:{color:cv('--muted'),boxWidth:10,boxHeight:10,usePointStyle:true,pointStyle:'rectRounded'}},tooltip:{callbacks:{label:q=>' '+q.dataset.label+': '+o.f(q.parsed.y)}}},scales:{y:{suggestedMin:o.min,suggestedMax:o.max,ticks:{callback:v=>o.t(v)}},x:{grid:{display:false}}}}});
+    const KM=kpMap(),nd=pmo&&cur===K.cur?Math.min(new Date(K.last*D).getUTCDate(),Math.max(...[0,1].map(yi=>new Date(Date.UTC(K.yrs[yi],cur+1,0)).getUTCDate()))):Math.max(...[0,1].map(yi=>new Date(Date.UTC(K.yrs[yi],cur+1,0)).getUTCDate())),LB=pmo?Array.from({length:nd},(_,i)=>String(i+1)):MS;
+    const dv=(o,k)=>{if(!o)return null;let v=null;if(k==='ef')v=o.ef>0?o.ef/100:(o.bg>0&&o.bm>0&&o.cb>0&&o.cm>0?o.bm/(o.bg*o.cb/o.cm):null);else if(k==='pd')v=o.pd!=null&&o.ef>0?o.pd/100:null;else if(k==='rd')v=o.rdv>0?o.rdv:(o.bg>0&&o.bm>0?o.bm/o.bg:null);else if(k==='cs')v=o.csv>0?o.csv:(o.bg>0&&o.bm>0?o.bg/o.bm:null);else if(k==='pu')v=o.cm>0?o.cm:null;else if(k==='cf')v=o.cm>0?(o.cm>=95?1:0):null;else if(k==='n2')v=o.n2>0?o.n2/100:null;return v};
+    const sr=(yi,kk=k)=>pmo?Array.from({length:nd},(_,i)=>{const dd=new Date(Date.UTC(K.yrs[yi],cur,i+1));return dd.getUTCMonth()!==cur||!KM?null:dv(KM.get(dd.getTime()/D),kk)}):K.m[yi].map((x,i)=>{if(yi!==0)return x[kk];if(i>K.cur)return null;const c=(i===K.cur&&K.partial&&K.mc)?K.mc[0][i][kk]:undefined;return c!==undefined?c:x[kk]});
+    const ds=[0,1].map(yi=>({label:String(K.yrs[yi]),data:sr(yi),borderColor:yi?cv('--g1'):cv('--cp'),backgroundColor:yi?cv('--g1'):cv('--cp'),pointBackgroundColor:yi?cv('--g1'):cv('--cp'),borderWidth:2.4,pointRadius:3.2,tension:0,spanGaps:false,noglow:true,lbl:true,lblSize:pmo?9:10,lblFmt:o.lf||o.f,lblColor:yi?cv('--g1'):cv('--muted')}));
+    if(o.dg){ds.length=0;[['ef','Eficiência (eixo esq.)',cv('--g1'),'y'],['rd','Rendimento volumétrico (eixo dir.)','#f5b800','y1']].forEach(([kk,lb,cl,ax])=>ds.push({label:lb,data:sr(1,kk),yAxisID:ax,borderColor:cl,backgroundColor:cl,pointBackgroundColor:cl,borderWidth:2.4,pointRadius:3.2,tension:0,spanGaps:false,noglow:true,lbl:true,lblSize:pmo?9:10,lblFmt:o.lf,lblColor:cl}))}
+    if(o.ref)ds.push({label:'Limite '+(o.rl||o.ref+'%'),data:Array(LB.length).fill(o.ref),borderColor:cv('--bad'),borderDash:[5,4],borderWidth:1.6,pointRadius:0,noglow:true});
+    mk(id,{type:'line',data:{labels:LB,datasets:ds},options:{layout:{padding:{top:14,right:8}},plugins:{legend:{position:'bottom',labels:{color:cv('--muted'),boxWidth:10,boxHeight:10,usePointStyle:true,pointStyle:'rectRounded'}},tooltip:{callbacks:{title:it=>pmo?'Dia '+it[0].label+' de '+MS[cur]:it[0].label,label:q=>' '+q.dataset.label+': '+o.f(q.parsed.y)}}},scales:Object.assign({y:{suggestedMin:o.min,suggestedMax:o.max,ticks:{callback:v=>o.t(v)}},x:{grid:{display:false}}},o.dg?{y1:{position:'right',suggestedMin:.1,suggestedMax:.8,grid:{drawOnChartArea:false},ticks:{callback:v=>o.t(v)}}}:{})}});
   };
-  {const E={ef:{h:'Eficiência vs. sem perdas',o:{min:.5,max:.85,lf:v=>fmt(v*100,0)+'%',f:v=>pc(v),t:v=>fmt(v*100,0)+'%'}},
+  {const E={ef:{h:'Eficiência',o:{min:.5,max:.85,lf:v=>fmt(v*100,0)+'%',f:v=>pc(v),t:v=>fmt(v*100,0)+'%'}},
     rd:{h:'Rendimento volumétrico (biometano / biogás)',o:{min:.25,max:.45,lf:v=>fmt(v*100,0)+'%',f:v=>pc(v),t:v=>fmt(v*100,0)+'%'}},
-    cs:{h:'Consumo específico (m³ biogás / m³ biometano)',o:{min:2.2,max:3.9,lf:v=>fmt(v,2),f:v=>fmt(v,2)+' Mm³',t:v=>fmt(v,1)}},
-    pp:{h:'Perda de processo (Mm³ · biometano teórico − real)',o:{min:0,lf:v=>fmt(v,2),f:v=>fmt(v,2)+' Mm³',t:v=>fmt(v,1)}}}[KE]||{};
-   document.querySelectorAll('#ke input').forEach(i=>i.checked=i.value===KE);$('#kg1t').textContent=E.h;$('#kg1n').hidden=KE!=='cs'&&KE!=='pp';$('#kg1n').textContent=KE==='pp'?'Menor é melhor. Meses sem Regenera e progressão sem perdas lançados ficam sem ponto.':'Menor é melhor.';lc('kg1',KE,E.o)}
+    cs:{h:'Consumo específico (m³ biogás / m³ biometano)',o:{min:2.2,max:3.9,lf:v=>fmt(v,2),f:v=>fmt(v,2)+' m³/m³',t:v=>fmt(v,1)}},
+    pp:hasPd?{h:'Perda de processo (%)',o:{min:.1,max:.5,lf:v=>fmt(v*100,0)+'%',f:v=>pc(v),t:v=>fmt(v*100,0)+'%'}}:{h:'Perda de processo (Mm³ · biometano teórico − real)',o:{min:0,lf:v=>fmt(v,2),f:v=>fmt(v,2)+' Mm³',t:v=>fmt(v,1)}}}[KE]||{};
+   document.querySelectorAll('#ke input').forEach(i=>i.checked=i.value===KE);const KO={ef:'O que mede: Mostra o quanto do metano disponível foi aproveitado. É o indicador principal da planta: quanto maior, menos metano se perde no processo.',pp:'O que mede: Compara o que foi produzido com o que seria produzido se não houvesse perdas.',rd:'O que mede: Mostra quantos m³ de biometano saem de cada m³ de biogás.',cs:'O que mede: Mostra quanto de biogás é preciso para produzir 1 m³ de biometano. É o inverso do rendimento: quanto menor, melhor.'};$('#kg1n').hidden=false;$('#kg1n').textContent=KO[KE]||'';lc('kg1',KE==='pp'&&hasPd?'pd':KE,E.o)}
   {const Q={pu:{h:'Pureza média de CH₄ — GNV (%)',o:{min:94,max:96.5,ref:95,lf:v=>fmt(v,1)+'%',f:v=>fmt(v,2)+'%',t:v=>fmt(v,1)}},
     cf:{h:'Conformidade CH₄ ≥ 95% — dias conformes (%)',o:{min:.65,max:1.05,ref:.95,rl:'95%',lf:v=>fmt(v*100,0)+'%',f:v=>pc(v),t:v=>v>1.001?'':fmt(v*100,0)+'%'}},
     n2:{h:'Teor médio de N₂ no biogás (%)',o:{min:.05,max:.1,lf:v=>fmt(v*100,1)+'%',f:v=>pc(v,2),t:v=>fmt(v*100,1)+'%'}}}[KQ]||{};
-   document.querySelectorAll('#kq input').forEach(i=>i.checked=i.value===KQ);$('#kg4t').textContent=Q.h;lc('kg4',KQ,Q.o)}
+   document.querySelectorAll('#kq input').forEach(i=>i.checked=i.value===KQ);$('#kg4n').textContent=({pu:'O que mede: Mostra o teor de metano do biometano vendido como GNV. É a qualidade do produto: quanto maior a margem sobre o limite de 95%, mais seguro está o produto.',cf:'O que mede: Mostra o percentual de dias em que a pureza ficou em 95% ou mais. Importa porque a média esconde dias ruins: é o indicador de regularidade, ligado ao risco de lote recusado.',n2:'O que mede: Mostra o percentual de nitrogênio no biogás que entra na planta. Quanto menor, melhor: o N₂ ocupa o lugar do metano e, quando sobe, a pureza do GNV tende a cair.'})[KQ]||'';lc('kg4',KQ,Q.o)}
+  drawDiag(K,pmo,cur,pc);
 }
 /* ---------- Relatório executivo (.pptx) ---------- */
 const RC={g:'0B5A44',g2:'0B7A5C',lg:'7BEA6B',ink:'12291F',mut:'5A6F64',bad:'C0392B',good:'0B7A5C',blue:'1F9BD7',amb:'D98F00',ln:'D3DFD8',bgc:'F2F7F4',red:'E5192C',gr:'8A9A92'};
@@ -1195,8 +1339,8 @@ function rpProd(r){
   const qa=qddAcc(r,S.per!=='ano');if(qa)cards.push({qdd:qa,t:'BIOGÁS',col:RC.amb});
   {const mo=S.per!=='ano',pm=prMA(r.ce,mo);if(pm&&pm.c!=null)cards.push({t:'METANO',v:pm.c,u:'Mm³',mm:true,pn:pm.l,y:pm.y,p:pm.p,j:null,col:RC.amb})}
   {const mo=S.per!=='ano',mm=mo?ma.m:ma.a,mj=mo?ma.jm:ma.ja;
-  cards.push({t:'BIOMETANO',v:mm.c,u:'Mm³',mm:true,pn:mm.l,y:mm.y,p:mm.p,j:mj&&mj.v,col:RC.g2},
-    {t:'BIOMETANO (MÉDIA DIÁRIA)',v:c.media,u:'m³/dia',pn:mm.l,y:yy&&yy.n?yy.media:null,p:p.media,j:jd,col:RC.g2})}
+  cards.push({t:'BIOMETANO',v:mm.c,u:'Mm³',mm:true,pn:mm.l,y:mm.y,p:mm.p,j:mj&&mj.v,col:RC.g2})}
+  const md=c.media;
   const lastD=Math.max(...days()),y=new Date(r.ce*D).getUTCFullYear();
   const lm=lastD>=U(y,0,1)?new Date(Math.min(lastD,U(y,11,31))*D).getUTCMonth():-1,ra=[],pa=[];
   let ac=0,ap=0,okp=!!PJ;
@@ -1209,17 +1353,17 @@ function rpProd(r){
   if(QM&&QM.size){const lb=Math.max(...QM.keys());bR=[];bP=[];for(let k=0;k<12;k++){const s=U(y,k,1),e=U(y,k+1,0);let a=0,b2=0,any=false;if(s<=lb)for(let n=s;n<=Math.min(e,lb);n++){const o=QM.get(n);if(o){a+=o.rg||0;b2+=o.gv||0;any=true}}bR.push(any&&a>0?a:null);bP.push(any&&b2>0?b2:null)}}
   const re={tot:0,vei:0,ind:0};rng(P,r.s,r.ce).forEach(o=>{re.tot+=o.tot;re.vei+=o.vei;re.ind+=o.ind});
   const seg=PJ?[['Veicular','vei'],['Industrial','ind'],['Total','tot']].map(([n,k])=>({n,r:re[k],p:psum(r.s,r.ce,k)})):null;
-  return{cards,ra,pa,bR,bP,y,seg,per:MS[S.m-1]+'/'+S.y,upto:isoBR(n2i(r.ce)),mcur:ma.m,jm:ma.jm,acum:ma.a,ja:ma.ja};
+  return{md,cards,ra,pa,bR,bP,y,seg,per:MS[S.m-1]+'/'+S.y,upto:isoBR(n2i(r.ce)),mcur:ma.m,jm:ma.jm,acum:ma.a,ja:ma.ja};
 }
 function rpKpi(Y){
-  const K=kpiGet(Y),cur=K.cur,pm=cur>0?[1,cur-1]:[0,11],[y0,y1]=K.yrs;
+  const K=kpiGet(Y),KC=K.mc||K.m,cur=K.cur,pm=cur>0?[1,cur-1]:[0,11],[y0,y1]=K.yrs;
   const mk1=(t,k,o)=>{
-    const g=x=>x==null?null:(o.div?x/o.div:x),v0=g(K.y[0][k]),v1=g(K.y[1][k]),mc=g(K.m[1][cur][k]),mp=g(K.m[pm[0]][pm[1]][k]),ma=g(K.m[0][cur][k]);
+    const g=x=>x==null?null:(o.div?x/o.div:x),v0=g(K.y[0][k]),v1=g(K.y[1][k]),mc=g(K.m[1][cur][k]),mp=g(K.m[pm[0]][pm[1]][k]),ma=g(KC[0][cur][k]);
     return{t,v1,v0,mc,mp,ma,fmt:o.fmt,good:o.good,pp:o.pp,s0:K.m[0].map(x=>x[k]),s1:K.m[1].map(x=>x[k])};
   };
   const pc=(v,d=1)=>fmt(v*100,d)+'%';
   return{K,y0,y1,ml0:MS[cur]+'/'+String(y0).slice(2),ml:MS[cur]+'/'+String(y1).slice(2)+(K.partial?' (parcial)':''),pl:(cur>0?MS[cur-1]+'/'+String(y1).slice(2):MS[11]+'/'+String(y0).slice(2)),
-    list:[mk1('Eficiência vs. sem perdas','ef',{fmt:pc,good:true,pp:true}),mk1('Rendimento volumétrico','rd',{fmt:pc,good:true,pp:true}),mk1('Consumo específico (m³ biogás / m³ biometano)','cs',{fmt:v=>fmt(v,2),good:false,pp:false}),
+    list:[mk1('Eficiência','ef',{fmt:pc,good:true,pp:true}),mk1('Rendimento volumétrico','rd',{fmt:pc,good:true,pp:true}),mk1('Consumo específico (m³ biogás / m³ biometano)','cs',{fmt:v=>fmt(v,2),good:false,pp:false}),
       mk1('Pureza CH₄ média (GNV)','pu',{div:100,fmt:v=>pc(v,2),good:true,pp:true}),mk1('Conformidade CH₄ ≥ 95%','cf',{fmt:pc,good:true,pp:true}),mk1('Teor médio N₂ no biogás','n2',{fmt:pc,good:false,pp:true})]};
 }
 function rpOcc(){
@@ -1303,6 +1447,7 @@ async function rpBuild(d){
     const at=(a,b)=>b?a/b*100:null,bl=[];
     if(pr.jm&&pr.jm.v!=null)bl.push({text:'Biometano do mês: '+fmt(pr.mcur.c/1e6,2)+' Mm³ — '+fmt(at(pr.mcur.c,pr.jm.v),1)+'% do projetado até '+pr.upto+' (projeção do mês completo: '+fmt(pr.jm.full/1e6,2)+' Mm³).',options:{bullet:true}});
     if(pr.ja&&pr.ja.v!=null)bl.push({text:'Acumulado do ano: '+fmt(pr.acum.c/1e6,2)+' Mm³ — '+fmt(at(pr.acum.c,pr.ja.v),1)+'% do projetado até a data (projeção do ano completo: '+fmt(pr.ja.full/1e6,2)+' Mm³).',options:{bullet:true}});
+    if(pr.md!=null)bl.push({text:'Média diária de biometano no período: '+fmt(pr.md,0)+' m³/dia.',options:{bullet:true}});
     const dY=rpD(pr.acum.c,pr.acum.y);if(dY!=null)bl.push({text:'Frente ao mesmo período do ano anterior, o acumulado de biometano está '+(dY>=0?'acima':'abaixo')+' em '+fmt(Math.abs(dY),1)+'%.',options:{bullet:true}});
     if(!bl.length)bl.push({text:'Carregue a planilha de Projeção Mensal para ver a comparação com o projetado.',options:{bullet:true}});
     s.addText('Leitura executiva',{x:0.55,y:4.1,w:6,h:0.35,fontSize:14,bold:true,color:RC.g,fontFace:F});
@@ -1338,9 +1483,9 @@ async function rpBuild(d){
     const rs6=rpSeries(MS,sr);if(!rs6.length){s6.addText('Sem dados para este indicador.',{x:x,y:y+1.2,w:6,h:0.4,fontSize:12,color:RC.mut,fontFace:F});return}
     s6.addChart(pptx.charts.LINE,rs6,chartOpt(x-0.1,y+0.3,6.2,2.45,{chartColors:lim?[RC.gr,RC.g2,RC.red]:[RC.gr,RC.g2],lineSize:2.5,lineDataSymbolSize:6,lineDash:lim?['solid','solid','dash']:['solid','solid'],valAxisLabelFormatCode:fc,valAxisMinVal:lim?94:undefined,legendPos:'r'}));
   };
-  mkL(0,0.6,1.5,'Eficiência vs. sem perdas','0%');
+  mkL(0,0.6,1.5,'Eficiência','0%');
   mkL(1,6.85,1.5,'Rendimento volumétrico (biometano / biogás)','0%');
-  mkL(2,0.6,4.3,'Consumo específico (Mm³) — menor é melhor','0.0');
+  mkL(2,0.6,4.3,'Consumo específico (m³ biogás / m³ biometano) — menor é melhor','0.0');
   mkL(3,6.85,4.3,'Pureza média de CH₄ — GNV (%)','0.0',true);
 
   /* Ocorrências */
@@ -1483,11 +1628,12 @@ function bacum(r){
 function drawFlow(r){
   const last=Math.max(...days()),t=new Date(),today=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/D,U=(a,b,c)=>Date.UTC(a,b,c)/D;
   const te=new Date(r.ce*D),y=te.getUTCFullYear(),m=te.getUTCMonth();
-  const lc=cv('--c3'),pc=document.documentElement.dataset.theme==='light'?'#e5192c':'#ff4560';
+  const lc='#12a66b',pc='#f5b800',rd25=document.documentElement.dataset.theme==='light'?'#e5192c':'#ff4560';
   const grad=col=>c=>{const a=c.chart.chartArea;if(!a)return col+'00';const g=c.chart.ctx.createLinearGradient(0,a.top,0,a.bottom);g.addColorStop(0,col+'99');g.addColorStop(1,col+'08');return g};
   const dsets=(rv,pv)=>[
-    {label:'Real',data:rv,borderColor:lc,backgroundColor:grad(lc),fill:true,tension:.35,borderWidth:3,pointRadius:5,pointHoverRadius:7,pointBackgroundColor:lc,pointBorderColor:'#fff',pointBorderWidth:2,lbl:true,noglow:true,order:2},
-    {label:'Projetado',data:pv,borderColor:pc,backgroundColor:pc,borderDash:[5,4],borderWidth:2,pointRadius:3,pointHoverRadius:5,pointBackgroundColor:pc,pointBorderColor:pc,tension:.35,fill:false,lbl:true,lblColor:pc,noglow:true,order:1}];
+    {label:'Real '+y,data:rv,borderColor:lc,backgroundColor:grad(lc),fill:true,tension:.35,borderWidth:3,pointRadius:5,pointHoverRadius:7,pointBackgroundColor:lc,pointBorderColor:'#fff',pointBorderWidth:2,lbl:true,noglow:true,order:2},
+    {label:'Projetado '+y,data:pv,borderColor:pc,backgroundColor:pc,borderDash:[5,4],borderWidth:2,pointRadius:3,pointHoverRadius:5,pointBackgroundColor:pc,pointBorderColor:pc,tension:.35,fill:false,lbl:true,lblColor:pc,noglow:true,order:1}];
+  const ppc=rd25,pyd=a=>({label:'Real '+(y-1),data:a,borderColor:ppc,backgroundColor:ppc,borderDash:[2,3],borderWidth:2.5,pointRadius:2,pointHoverRadius:5,pointBackgroundColor:ppc,pointBorderColor:ppc,tension:.25,fill:false,noglow:true,order:3});
   const opt={layout:{padding:{top:18,right:10}},scales:{y:{ticks:{callback:v=>v<0?'':cp(v)},beginAtZero:true,grace:'12%',afterDataLimits:s=>{if(s.max>0)s.min=-s.max*.09}},x:{offset:true,grid:{display:false},ticks:{maxRotation:0,autoSkip:false}}},plugins:{tooltip:{callbacks:{label:c=>c.dataset.label+': '+fmt(c.parsed.y)+' m³'}}}};
   if(S.per==='mes'){
     const mS=U(y,m,1),nd=new Date(Date.UTC(y,m+1,0)).getUTCDate(),ra=[],pa=[],lb=[];
@@ -1499,7 +1645,8 @@ function drawFlow(r){
       if(o!=null){ap+=o;pa.push(ap)}else{if(PJ&&n>last||!PJ)okp=okp&&!!PJ;pa.push(null)}
     }
     const lt=a=>a.map((v,i)=>v!=null&&((i+1)%5===0||i===0||i===nd-1||(a[i+1]==null&&i<nd-1&&a[i]!=null))?cp(v):null);
-    const ds=dsets(ra,pa);ds[0].pointRadius=3;ds[1].pointRadius=2;ds[0].tension=.2;ds[1].tension=.2;ds[0].lblText=lt(ra);ds[1].lblText=lt(pa);
+    const ds=dsets(ra,pa);{const pS=U(y-1,m,1),pn=new Date(Date.UTC(y-1,m+1,0)).getUTCDate(),yv=[];let ay=0,any=false;for(let d=1;d<=nd;d++){const n=pS+d-1;if(d<=pn&&P.has(n)){ay+=P.get(n).tot||0;any=true;yv.push(ay)}else yv.push(d<=pn&&any?ay:null)}}
+    ds[0].pointRadius=3;ds[1].pointRadius=2;ds[0].tension=.2;ds[1].tension=.2;ds[0].lblText=lt(ra);ds[1].lblText=lt(pa);
     const o2=JSON.parse(JSON.stringify(opt));o2.scales.y.ticks={callback:v=>v<0?'':cp(v)};o2.scales.y.afterDataLimits=opt.scales.y.afterDataLimits;o2.scales.y.beginAtZero=true;o2.scales.y.grace='12%';o2.scales.x.ticks={maxRotation:0,autoSkip:false};o2.plugins.tooltip=opt.plugins.tooltip;o2.layout=opt.layout;o2.scales.x.offset=true;o2.scales.x.grid={display:false};
     const wk=[];for(let d=1;d<=nd;d++){const wd=new Date(Date.UTC(y,m,d)).getUTCDay();if(d===1||wd===1)wk.push(d-1)}
     const dk=document.documentElement.dataset.theme!=='light',wkp={id:'wk',beforeDatasetsDraw(c){
@@ -1519,7 +1666,11 @@ function drawFlow(r){
     const o=okp?psum(U(y,k,1),U(y,k+1,0),'tot'):null;
     if(o!=null){ap+=o;pa.push(ap)}else{okp=false;pa.push(null)}
   }
-  mk('c1',{type:'line',data:{labels:MS,datasets:dsets(ra,pa)},options:opt});
+  const dsA=dsets(ra,pa);{const yv=[];let ay=0,any=false;for(let k=0;k<12;k++){const rs=rng(P,U(y-1,k,1),U(y-1,k+1,0));if(rs.length){rs.forEach(o=>{ay+=o.tot});any=true;yv.push(ay)}else yv.push(null)}if(any)dsA.push(pyd(yv))}
+  Object.assign(dsA[0],{lbl:true,lblRot:true,lblSize:11,type:'bar',backgroundColor:lc+'cc',borderColor:lc,borderWidth:1,borderRadius:4,fill:false,barPercentage:.7,categoryPercentage:.8,order:3});dsA.forEach(d=>{if(d.label==='Projetado '+y){d.type='line';d.order=1;d.lbl=true;d.lblAbove=true;d.lblColor=pc;d.lblSize=11}else if(d.label==='Real '+(y-1)){Object.assign(d,{lbl:true,lblRot:true,lblSize:11,type:'bar',backgroundColor:ppc+'cc',borderColor:ppc,borderWidth:1,borderRadius:4,borderDash:[],barPercentage:.7,categoryPercentage:.8,order:3})}});const rk=d=>d.label==='Real '+y?0:d.label==='Real '+(y-1)?1:2;dsA.sort((x,z)=>rk(x)-rk(z));
+  const dkA=document.documentElement.dataset.theme!=='light',mlp={id:'mlin',beforeDatasetsDraw(c){const x=c.scales.x,a=c.chartArea,g=c.ctx;g.save();g.strokeStyle=dkA?'rgba(255,255,255,.35)':'rgba(0,0,0,.3)';g.lineWidth=1.2;g.setLineDash([5,4]);for(let i=1;i<12;i++){const px=(x.getPixelForValue(i-1)+x.getPixelForValue(i))/2;g.beginPath();g.moveTo(px,a.top);g.lineTo(px,a.bottom);g.stroke()}g.restore()}};
+  const optA=JSON.parse(JSON.stringify(opt));optA.scales.y.ticks=opt.scales.y.ticks;optA.scales.y.afterDataLimits=s=>{s.min=0};optA.scales.y.grace=0;{const mx=Math.max(...dsA.map(d=>Math.max(...d.data.filter(v=>v!=null),0)));optA.scales.y.max=Math.ceil(mx*1.22/5e6)*5e6;optA.scales.y.ticks={stepSize:5e6,autoSkip:false,callback:v=>v<0?'':cp(v)}}optA.plugins.tooltip=opt.plugins.tooltip;optA.scales.y.beginAtZero=true;
+  mk('c1',{type:'bar',data:{labels:MS,datasets:dsA},options:optA,plugins:[mlp]});
 }
 function prMA(E,mo){
   const Q=qddMap();if(!Q||!Q.size)return null;
@@ -1528,6 +1679,15 @@ function prMA(E,mo){
   if(mo){const mS=U(y,m,1),el=E-mS,pS=U(y,m-1,1),yS=U(y-1,m,1);return{c:ss(mS,E),p:ss(pS,Math.min(U(y,m,0),pS+el)),y:ss(yS,Math.min(U(y-1,m+1,0),yS+el)),l:MS[m]+'/'+y}}
   return{c:ss(U(y,0,1),E),p:m>0?ss(U(y,0,1),U(y,m,1)-1):null,y:ss(U(y-1,0,1),U(y-1,m,d)),l:'Jan'+(m>0?'–'+MS[m]:'')+'/'+y}
 }
+function fldMA(E,mo,key){
+  const t=new Date(E*D),y=t.getUTCFullYear(),m=t.getUTCMonth(),d=t.getUTCDate(),U=(a,b,c)=>Date.UTC(a,b,c)/D;
+  const ss=(a,b)=>{let v=0,k=0;for(let n=a;n<=b;n++){const o=P.get(n);if(o&&o[key]>0){v+=o[key];k++}}return k?v:null};
+  if(mo){const mS=U(y,m,1),el=E-mS,pS=U(y,m-1,1),yS=U(y-1,m,1);return{c:ss(mS,E),p:ss(pS,Math.min(U(y,m,0),pS+el)),y:ss(yS,Math.min(U(y-1,m+1,0),yS+el)),l:MS[m]+'/'+y}}
+  return{c:ss(U(y,0,1),E),p:m>0?ss(U(y,0,1),U(y,m,1)-1):null,y:ss(U(y-1,0,1),U(y-1,m,d)),l:'Jan'+(m>0?'–'+MS[m]:'')+'/'+y}
+}
+function fldHtml(t,u,f,d){
+  const q=f.c==null?'—':fmt(f.c,d);
+  return `<div class="card kpi2 bio qdd qsp"><div class="kl">${t}</div><div class="kb">${q} <small>${u}</small></div><div class="kp">${f.l}</div><div class="kc"><div><div class="kh">Ano ${S.y-1}</div><div class="kr"><span>${f.y==null?'—':fmt(f.y,d)}</span>${f.c!=null&&f.y!=null?delta(f.c,f.y):''}</div></div><div><div class="kh">Anterior</div><div class="kr"><span>${f.p==null?'—':fmt(f.p,d)}</span>${f.c!=null&&f.p!=null?delta(f.c,f.p):''}</div></div></div></div>`}
 function realMA(E){
   const t=new Date(E*D),y=t.getUTCFullYear(),m=t.getUTCMonth(),d=t.getUTCDate(),U=(a,b,c)=>Date.UTC(a,b,c)/D;
   const f0=Math.min(...P.keys()),ss=(a,b)=>{if(a<f0)return null;const rs=rng(P,a,b);return rs.length?rs.reduce((x,o)=>x+o.tot,0):null};
@@ -1543,18 +1703,47 @@ function drawProd(r,lb,nm,pl){
   const c=pst(r.s,r.ce),p=pst(r.ps,r.cpe),yy=r.ys!=null?pst(r.ys,r.cye):null,Y=k=>yy&&yy.n?yy[k]:null;
   const ma=realMA(r.ce),ba=bacum(r),jd=PJ?(v=>v==null?null:{v:v/(r.ce-r.s+1)})(psum(r.s,r.ce,'tot')):null;
   const mo=S.per!=='ano',mm=mo?ma.m:ma.a,mj=mo?ma.jm:ma.ja;
-  kpis2('#kp',[['BIOMETANO','m³',mm.c,mm.p,{two:1,pn:mm.l,mm:1},mm.y,mj],['BIOMETANO (MÉDIA DIÁRIA)','m³/dia',c.media,p.media,{pn:mm.l},Y('media'),jd]]);
+  kpis2('#kp',[['BIOMETANO','m³',mm.c,mm.p,{two:1,pn:mm.l,mm:1,foot:c.media!=null?'Média diária: '+fmt(c.media,0)+' m³/dia':''},mm.y,mj]]);
   {const qa=qddAcc(r,mo),kpEl=$('#kp');if(qa){kpEl.insertAdjacentHTML('afterbegin',qddHtml(qa));const pm=prMA(r.ce,mo);let sp=0;if(pm&&pm.c!=null){sp=1;const dl=(a,b)=>a>0?`<span class="dl ${b>=a?'pos':'neg'}">${b>=a?'▲':'▼'} ${fmt((b/a-1)*100,1)}%</span>`:'';kpEl.children[0].insertAdjacentHTML('afterend',`<div class="card kpi2 bio qdd qsp"><div class="kl">METANO</div><div class="kb">${fmt(pm.c/1e6,2)} <small>Mm³</small></div><div class="kp">${pm.l}</div><div class="kc"><div><div class="kh">Ano ${S.y-1}</div><div class="kr"><span>${pm.y==null?'—':fmt(pm.y/1e6,2)}</span>${delta(pm.c,pm.y)}</div></div><div><div class="kh">Anterior</div><div class="kr"><span>${pm.p==null?'—':fmt(pm.p/1e6,2)}</span>${delta(pm.c,pm.p)}</div></div></div></div>`)}kpEl.className='kpis k2 n'+kpEl.children.length+(sp?' wsp':'')}}
+  {const kpEl=$('#kp'),co=fldMA(r.ce,mo,'co2'),en=fldMA(r.ce,mo,'en');let h='';if(P.size&&Math.max(...[...P.values()].map(o=>(o.co2||0)+(o.en||0)))>0){h+=fldHtml('CO₂ (Ton)','Ton',{c:co.c==null?null:co.c/1e3,p:co.p==null?null:co.p/1e3,y:co.y==null?null:co.y/1e3,l:co.l},1)+fldHtml('ENERGIA GERADA (MWh)','MWh',en,1)};if(h){kpEl.insertAdjacentHTML('beforeend',h);kpEl.className='kpis k2 n'+kpEl.children.length+' wsp'+(kpEl.children.length>4?' w6':'')}}
   drawFlow(r);
   drawRP(r,lb);
+  drawCE(r);
   drawOc();
   drawKpi();
 }
 const dim=(y,m)=>new Date(Date.UTC(y,m,0)).getUTCDate();
-function pday(n,k){const o=PJ.get(n),v=o&&o[k];return v==null?null:v}
+function pday(n,k){const o=PJ&&PJ.get(n),v=o&&o[k];return v==null?null:v}
 function psum(a,b,k){let t=0,any=false;for(let n=a;n<=b;n++){const v=pday(n,k);if(v!=null){t+=v;any=true}}return any?t:null}
+function drawCE(r){
+  const has=[...P.values()].some(o=>(o.co2||0)>0||(o.en||0)>0);$('#ce').hidden=!has;if(!has)return;
+  const U=(a,b,c)=>Date.UTC(a,b,c)/D,te=new Date(r.ce*D),y=te.getUTCFullYear(),m=te.getUTCMonth(),ano=S.per==='ano';
+  const GV='#12a66b',RD=document.documentElement.dataset.theme==='light'?'#e5192c':'#ff4560',dk=document.documentElement.dataset.theme!=='light';
+  const sum=(a,b,k)=>{let v=0,n=0;for(let d=a;d<=b;d++){const o=P.get(d);if(o&&o[k]>0){v+=o[k];n++}}return n?v:null};
+  const defs=[['ce1','ceT1','co2','CO₂ (Ton)',1e3,'Ton'],['ce2','ceT2','en','Energia gerada (MWh)',1,'MWh']];
+  const f0=v=>fmt(v,0);
+  defs.forEach(([id,tid,k,nm,div,un])=>{
+    let lb,ds=[],o;
+    const base={scales:{y:{beginAtZero:true,grace:'18%',ticks:{callback:v=>v<0?'':f0(v)}},x:{offset:true,grid:{display:false},ticks:{maxRotation:0,autoSkip:false}}},plugins:{tooltip:{callbacks:{label:c=>c.dataset.label+': '+fmt(c.parsed.y,1)+' '+un}}}};
+    const bar=(label,data,col)=>({type:'bar',label,data,backgroundColor:col+'cc',borderColor:col,borderWidth:1,borderRadius:3,barPercentage:.75,categoryPercentage:.8,noglow:true,lbl:true,lblRot:true,lblSize:ano?11:9,lblColor:cv('--ink'),lblFmt:f0});
+    let pl=[];
+    if(ano){
+      lb=MS;const a=[],b=[];let any2=false;
+      for(let i=0;i<12;i++){const v=sum(U(y,i,1),U(y,i+1,0),k),w=sum(U(y-1,i,1),U(y-1,i+1,0),k);a.push(v==null?null:v/div);b.push(w==null?null:w/div);if(w!=null)any2=true}
+      ds.push(bar('Real '+y,a,GV));ds.push(bar('Real '+(y-1),b,RD));
+      document.getElementById(tid).textContent=nm+': Real '+y+' x Real '+(y-1);
+      pl=[{id:'mlin3',beforeDatasetsDraw(c){const x=c.scales.x,ar=c.chartArea,g=c.ctx;g.save();g.strokeStyle=dk?'rgba(255,255,255,.35)':'rgba(0,0,0,.3)';g.lineWidth=1.2;g.setLineDash([5,4]);for(let i=1;i<12;i++){const px=(x.getPixelForValue(i-1)+x.getPixelForValue(i))/2;g.beginPath();g.moveTo(px,ar.top);g.lineTo(px,ar.bottom);g.stroke()}g.restore()}}];
+    }else{
+      const nd=new Date(Date.UTC(y,m+1,0)).getUTCDate(),a=[];lb=[];
+      for(let d=1;d<=nd;d++){lb.push(String(d));const o=P.get(U(y,m,d));a.push(o&&o[k]>0?o[k]/div:null)}
+      ds.push(bar('Real '+y,a,GV));
+      document.getElementById(tid).textContent=nm+' por dia · '+MS[m]+'/'+y;
+      base.scales.x.ticks={maxRotation:0,autoSkip:false,font:{size:10}};
+    }
+    mk(id,{type:'bar',data:{labels:lb,datasets:ds},options:base,plugins:pl});
+  });
+}
 function drawRP(r,lb){
-  $('#rp').hidden=!PJ;if(!PJ)return;
   const re={tot:0,vei:0,ind:0};rng(P,r.s,r.ce).forEach(o=>{re.tot+=o.tot;re.vei+=o.vei;re.ind+=o.ind});
   const pj={tot:psum(r.s,r.ce,'tot'),vei:psum(r.s,r.ce,'vei'),ind:psum(r.s,r.ce,'ind')},full=psum(r.s,r.e,'tot');
   const ap=(a,b)=>b?a/b*100:null,dv=(a,b)=>b==null?null:a-b;
@@ -1567,10 +1756,36 @@ function drawRP(r,lb){
     ['Desvio','m³',sg(ds,0),chip(ds,ds>=0,ds>=0?'acima da projeção':'abaixo da projeção')],
     ['Atingimento','%',fmt(at,1),chip(at==null?null:at-100,at>=100,at==null?'':sg(at-100,1)+' p.p.')]];
   const seg=[['Veicular','vei'],['Industrial','ind'],['Total','tot']];
-  $('#rpt').innerHTML='<table><thead><tr><th>Segmento</th><th>Real</th><th>Projetado</th><th>Ating.</th></tr></thead><tbody>'+seg.map(([n,k])=>{const a=ap(re[k],pj[k]);return`<tr><td>${n}</td><td>${fmt(re[k])}</td><td>${fmt(pj[k])}</td><td class="${a==null?'neu':a>=100?'pos':'neg'}">${a==null?'—':fmt(a,1)+'%'}</td></tr>`}).join('')+'</tbody></table>';
-  const Pm=new Map();for(let n=r.s;n<=r.e;n++){const v=pday(n,'tot');if(v!=null)Pm.set(n,{t:v})}
-  const a1=bk(P,o=>o.tot,'sum',r).cur,b1=bk(Pm,o=>o.t,'sum',{...r,ce:r.e}).cur;
-  mk('rp1',{data:{labels:lb,datasets:[{type:'bar',label:'Real',data:a1,backgroundColor:cv('--g1'),borderRadius:3,order:2},{type:'line',label:'Projetado',data:b1,borderColor:cv('--warn'),backgroundColor:cv('--warn'),borderDash:[5,4],pointRadius:2,tension:.25,order:1}]},options:{scales:{y:yt,x:{ticks:{maxRotation:60,autoSkip:true}}},plugins:{tooltip:{callbacks:{label:c=>c.dataset.label+': '+fmt(c.parsed.y)}}}}});
+  drawGauges(r);
+}
+function drawGauges(r){
+  const el=$('#gg');if(!el)return;
+  const te=new Date(r.ce*D),mo=S.per!=='ano',Y=mo?S.y:te.getUTCFullYear(),MM=mo?S.m-1:0,U=(m,d)=>Date.UTC(Y,m,d)/D,s0=mo?U(MM,1):U(0,1),e0=mo?U(MM+1,0):U(11,31),qe=mo?[s0+6,s0+13,s0+20,e0]:[U(2,31),U(5,30),U(8,30),U(11,31)],qs=mo?[s0,s0+7,s0+14,s0+21]:[U(0,1),U(3,1),U(6,1),U(9,1)],LB=mo?['Sem 1','Sem 2','Sem 3','Sem 4','Acima']:['T1','T2','T3','T4','Acima'];
+  const SB=$('#ggSub');if(SB)SB.textContent=mo?'Mês '+mlab(Y+'-'+pad(MM+1))+' · acumulado semanal até '+pad(new Date(Math.min(r.ce,e0)*D).getUTCDate())+'/'+pad(MM+1)+' · Sem 4 = dia 22 ao fim do mês':'Acumulado do ano '+Y+' · por trimestre até '+pad(new Date(Math.min(r.ce,e0)*D).getUTCDate())+'/'+pad(new Date(Math.min(r.ce,e0)*D).getUTCMonth()+1);
+  const cx=110,cy=114,pt=(th,R)=>{const t=th*Math.PI/180;return[cx-R*Math.cos(t),cy-R*Math.sin(t)]};
+  const BG=cv('--card'),f1=n=>fmt(n/1e6,1),RED='#e03b1f',GV='#12a66b',YL='#f5b800',TRK=cv('--line');
+  const seg=(R,r2,a0,a1,fill)=>{const[x0,y0]=pt(a0,R),[x1,y1]=pt(a1,R),[x2,y2]=pt(a1,r2),[x3,y3]=pt(a0,r2);return`<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)} A${r2} ${r2} 0 0 0 ${x3.toFixed(1)} ${y3.toFixed(1)} Z" fill="${fill}" stroke="${BG}" stroke-width="1.5"/>`};
+  const txt=(x,y,t,sz,fill,anc,w)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anc||'middle'}" font-size="${sz}" font-weight="${w||500}" style="fill:${fill}">${t}</text>`;
+  const one=(ti,k)=>{
+    const bud=psum(s0,e0,k);if(!bud)return`<div><p class="gtt">${ti}</p><p class="muted" style="font-size:.8rem">Sem orçamento ${mo?'do mês':'anual'} para ${mo?mlab(Y+'-'+pad(MM+1)):Y}.</p></div>`;
+    let real=0;rng(P,s0,Math.min(r.ce,e0)).forEach(o=>{real+=o[k]||0});
+    const pct=real/bud*100,gth=180*Math.min(pct,125)/125;
+    let g='';
+    for(let i=0;i<5;i++)g+=seg(92,68,36*i,36*i+36,i<4?YL:RED);
+    for(let i=0;i<5;i++)g+=seg(68,44,36*i,36*i+36,i<4?TRK:RED);
+    for(let i=0;i<5;i++){const a0=36*i,a1=Math.min(36*i+36,gth);if(a1>a0)g+=seg(68,44,a0,a1,GV)}
+    for(let i=0;i<4;i++){
+      const p=psum(s0,qe[i],k),[mx,my]=pt(36*i+18,80);
+      if(p!=null)g+=txt(mx,my+4,f1(p),11,'#412402');
+      if(r.ce>=qs[i]){let rv=0;rng(P,s0,Math.min(qe[i],r.ce)).forEach(o=>{rv+=o[k]||0});const[rx,ry]=pt(36*i+18,56);g+=txt(rx,ry+4,f1(rv),11,'#fff')}
+    }
+    LB.forEach((l,i)=>{const[lx,ly]=pt(36*i+18,i==4?112:103);g+=txt(lx,ly+4,l,11,'var(--muted)')});
+    const[tx,ty]=pt(gth,94),sn=Math.sin(gth*Math.PI/180)*2.2,cs=Math.cos(gth*Math.PI/180)*2.2;
+    g+=`<polygon points="${tx.toFixed(1)},${ty.toFixed(1)} ${(cx+sn).toFixed(1)},${(cy-cs).toFixed(1)} ${(cx-sn).toFixed(1)},${(cy+cs).toFixed(1)}" style="fill:var(--ink)"/><circle cx="${cx}" cy="${cy}" r="6" style="fill:var(--ink)"/><circle cx="${cx}" cy="${cy}" r="2.2" style="fill:var(--card)"/>`;
+    const d=pct-100,lab=(d>=0?'+':'−')+fmt(Math.abs(d),2)+'%',[lx,ly]=pt(gth,99);
+    g+=txt(lx+4,ly+1,lab,12,'var(--ink)','start',700);
+    return`<div><p class="gtt">${ti}</p><svg class="gsv" viewBox="-16 0 266 128" role="img" aria-label="Velocímetro ${ti}: ${f1(real)} Mm³ de ${f1(bud)} Mm³ orçados ${mo?'no mês':'no ano'} (${fmt(pct,1)}%)"><title>${ti}: real acumulado ${fmt(real)} m³ · orçamento ${mo?'do mês':'anual'} ${fmt(bud)} m³ · ${fmt(pct,2)}%</title>${g}</svg></div>`};
+  el.innerHTML=one('GNV','vei')+one('Industrial','ind');
 }
 function drawLog(r,lb,nm,pl){
   const c=lst(r.s,r.ce),p=lst(r.ps,r.cpe),yy=r.ys!=null?lst(r.ys,r.cye):null,Y=k=>yy&&yy.n?yy[k]:null,top=Object.entries(c.by).sort((a,b)=>b[1]-a[1])[0];
