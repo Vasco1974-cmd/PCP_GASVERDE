@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="light">
 <head>
@@ -367,31 +368,9 @@ summary{cursor:pointer;font-weight:600}
 :root[data-theme="navy"] #kH1,:root[data-theme="navy"] #kH2,:root[data-theme="navy"] #kH3,:root[data-theme="black"] #kH1,:root[data-theme="black"] #kH2,:root[data-theme="black"] #kH3,:root[data-theme="dark"] #kH1,:root[data-theme="dark"] #kH2,:root[data-theme="dark"] #kH3{background:#ffb000!important;color:#1a1200!important}
 #info{display:none!important}
 .kcd .mm.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}#kEf .kcd .mm.three b{font-size:.82rem}
-/* ---------- celular ---------- */
-@media (max-width:600px){
-.hd{position:static;padding:10px 12px;gap:8px}.hd h1{flex:1 1 100%;font-size:1rem}.logo{padding:4px 8px}.logo img{height:30px}
-.hd .rf{margin-left:0;width:100%;justify-content:flex-start;gap:8px}.hd .btn{padding:6px 12px;font-size:.85rem}
-.fz{position:static!important;box-shadow:none!important}
-main{padding:12px 10px 32px}
-.bar{gap:8px 10px}.bar .psub{margin:0;justify-content:flex-start}.psub a{font-size:.68rem;padding:6px 10px}
-.st{font-size:.95rem;padding:7px 14px}
-.kpis.k2,.kpis.k2.wsp,.kpis.k2.wsp.w6,.kpis.k2.n4,.kpis.k2.wsp.w6.n5,.kpis.k2.wsp.w6.n6{grid-template-columns:minmax(0,1fr)!important}
-#kEf,#kQl,.kg{grid-template-columns:minmax(0,1fr)!important}
-.kc2{grid-template-columns:minmax(0,1fr)}
-#kp .kpi2 .kb,.kpi2 .kb{font-size:1.6rem}
-.kr{font-size:.95rem}
-.ch{height:240px}.ch.tall{height:300px}
-.ockpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
-.card{padding:12px}
-.otj{padding:10px}
-}
 </style>
 </head>
 <body>
-<script>
-/* mostra na tela qualquer erro (útil no celular, onde não há console) */
-window.addEventListener('error',function(e){try{var d=document.getElementById('jserr');if(!d){d=document.createElement('div');d.id='jserr';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:999;background:#c0392b;color:#fff;padding:10px 12px;border-radius:8px;font:13px/1.4 sans-serif';document.body.appendChild(d)}d.textContent='Erro ao carregar o painel: '+(e.message||'erro')+(e.lineno?' (linha '+e.lineno+')':'')+'. Envie um print desta mensagem.'}catch(x){}});
-</script>
 <header class="hd">
   <a class="logo" href="#inicio" aria-label="Página inicial"><img src="data:image/png;base64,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" alt="Gás Verde, Grupo Urca Energia"></a>
   <h1>Análise de Desempenho e Performance da Produção</h1>
@@ -451,10 +430,6 @@ window.addEventListener('error',function(e){try{var d=document.getElementById('j
         <div class="sub-up" id="ub-o"><div class="upd" id="upd-o">Sem atualização ainda</div><input type="file" id="fo" accept=".xlsx,.xls,.csv" hidden><button class="btn" id="bo" type="button">Carregar Planilha Ocorrência</button><div class="muted" id="sto" aria-live="polite">Nenhum arquivo carregado.</div></div></div>
       <div class="card upc" id="up-l"><h2>Logística</h2><div class="upd" id="upd-l">Sem atualização ainda</div><p>Planilha com a aba de logística (volume carregado por cliente).</p><input type="file" id="fl" accept=".xlsx,.xls,.csv" hidden><button class="btn" id="bl" type="button">Carregar planilha de Logística</button><div class="muted" id="stl" aria-live="polite">Nenhum arquivo carregado.</div></div>
       <div class="card upc" id="up-j"><h2>Projeção Mensal</h2><div class="upd" id="upd-j">Sem atualização ainda</div><p>Planilha de projeção (aba Projeção, valores por dia). Alimenta os comparativos Real x Projetado.</p><input type="file" id="fj" accept=".xlsx,.xls,.csv" hidden><button class="btn" id="bj" type="button">Carregar planilha de Projeção Mensal</button><div class="muted" id="stj" aria-live="polite">Nenhum arquivo carregado.</div></div>
-    </div>
-    <div class="card repc">
-      <div><h2>Publicar para todos</h2><p class="muted">Os uploads ficam só neste navegador. Para que qualquer pessoa com o link veja os dados: 1) carregue as planilhas acima; 2) clique em “Baixar dados.json”; 3) coloque o arquivo na mesma pasta do index.html (no GitHub ou no Vercel) e publique de novo.</p></div>
-      <div class="repa"><button class="btn" id="pubBtn" type="button">Baixar dados.json</button><div class="muted" id="pubSt" aria-live="polite"></div></div>
     </div>
     <div class="card repc">
       <div><h2>Relatório executivo</h2><p class="muted">Gera uma apresentação em PowerPoint (.pptx) para reuniões executivas, com a logo da Gás Verde em todos os slides.</p><p class="muted" id="repInfo"></p></div>
@@ -674,7 +649,7 @@ function parts(a){const out=[];let c=[],sz=0;for(const x of a){const s=JSON.stri
 async function persist(k,map,m){
   const docs=parts(enc[k](map)).map((d,i)=>[ID[k]+(i?'_'+(i+1):''),{k,t:m.t,f:m.f,r:m.r,i,d}]);
   if(dbd){await Promise.all(docs.map(([id,x])=>dbd.doc(id).set(x)));return'db'}
-  try{localStorage.setItem('gv_'+k,JSON.stringify(docs.map(([id,x])=>({id,...x}))))}catch(e){}return'local';
+  localStorage.setItem('gv_'+k,JSON.stringify(docs.map(([id,x])=>({id,...x}))));return'local';
 }
 function applyDocs(docs){
   const by={};
@@ -691,28 +666,7 @@ function applyDocs(docs){
   if(cur()&&!S.y)defaults();
   render();
 }
-function localDocs(){const docs=[];['p','b','q','l','j','k','o'].forEach(k=>{try{JSON.parse(localStorage.getItem('gv_'+k)||'[]').forEach(x=>docs.push(x))}catch(e){}});return docs}
-/* dados.json publicado junto com o index.html: é o que todos os usuários veem */
-async function sharedDocs(){
-  try{const r=await fetch('dados.json?v='+Date.now(),{cache:'no-store'});if(!r.ok)return[];const j=await r.json();return Array.isArray(j)?j:(j&&Array.isArray(j.docs)?j.docs:[])}catch(e){return[]}
-}
-async function loadLocalData(){const sh=await sharedDocs();S.loaded=true;applyDocs(sh.concat(localDocs()));if(!cur())render()}
-function exportDocs(){
-  const src={p:P,b:B,q:QDD,l:Lg,j:PJ,o:OCU,k:KP},out=[];
-  for(const k in src){
-    const map=src[k],m=META[k]||((k==='b'||k==='q')?META.p:null);
-    if(!map||!m||(map.size===0)||(Array.isArray(map)&&!map.length))continue;
-    out.push({k,t:m.t,f:m.f,r:m.r||'',i:0,d:enc[k](map)});
-  }
-  return out;
-}
-function baixarDados(){
-  const st=$('#pubSt'),docs=exportDocs();
-  if(!docs.length){st.textContent='Carregue as planilhas primeiro.';return}
-  const blob=new Blob([JSON.stringify(docs)],{type:'application/json'}),a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);a.download='dados.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-  st.textContent='dados.json baixado ('+fmt(blob.size/1024,0)+' KB, '+docs.length+' bases). Coloque-o na mesma pasta do index.html e publique de novo no Vercel.';
-}
+function loadLocalData(){const docs=[];['p','b','l','j'].forEach(k=>{try{JSON.parse(localStorage.getItem('gv_'+k)||'[]').forEach(x=>docs.push(x))}catch(e){}});applyDocs(docs)}
 const MN=['janeiro','fevereiro','marco','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 function parseProj(ws,nm){return parseProjD(ws)||toDaily(parseProjM(ws,nm))}
 function parseProjD(ws){
@@ -846,7 +800,7 @@ function carregar(file,alvo){
       META[alvo]=mt;showMeta();
       const jobs=alvo==='p'?[persist('p',P,mt)].concat(found.includes('Biogás')?[persist('b',B,mt)]:[]).concat(qd?[persist('q',QDD,mt)]:[]):[persist(alvo,{l:Lg,j:PJ,o:OCU,k:KP}[alvo],mt)];
       const sset=s=>{const c=META[alvo];if(c&&c.t===mt.t){c.s=s;showMeta()}};
-      Promise.all(jobs).then(r=>sset(r[0]==='db'?'salvo para todos os usuários':'salvo neste navegador · para todos verem, use “Publicar para todos” abaixo')).catch(()=>sset('não foi possível salvar para os demais usuários (sem permissão de escrita)'));
+      Promise.all(jobs).then(r=>sset(r[0]==='db'?'salvo para todos os usuários':'salvo apenas neste navegador')).catch(()=>sset('não foi possível salvar para os demais usuários (sem permissão de escrita)'));
       S.y=0; render();
     }catch(err){
       st.textContent='Não encontrei '+(alvo==='p'?'a aba de Produção':alvo==='j'?'uma aba de projeção (com Data e Projeção_biometano)':alvo==='o'?'colunas de Data e Duração (ou Hora início e Hora fim)':alvo==='k'?'as colunas esperadas (Data, volumes de biogás e biometano, %CH₄ e %N₂)':'a aba de Logística')+' neste arquivo. Confira se é o arquivo certo e se as colunas têm os nomes esperados.';
@@ -970,7 +924,6 @@ function fxLbl(col){if(!col||typeof col!=='string')return col;const card=cv('--c
   for(let i=0;i<14&&cr(fg,bg)<4.5;i++)fg=fg.map(v=>dark?v+(255-v)*.18:v*.86);
   const out='rgb('+fg.map(v=>Math.round(v)).join(',')+')';_fxm.set(k,out);return out}
 if(typeof Chart!=='undefined'&&Chart.register)Chart.register({id:'vlabels',afterDatasetsDraw(c){
-  if(c.width<560&&(c.data.labels||[]).length>6)return;
   const ls=c.data.datasets.map((d,i)=>({d,i})).filter(x=>x.d.lbl),g=c.ctx;
   g.save();const fs0='600 11px Sora,"Source Sans 3",sans-serif';g.font=fs0;g.textAlign='center';
   ls.forEach(({d,i})=>{
@@ -994,7 +947,6 @@ function mk(id,cfg){
     plugins:{legend:{position:'bottom',labels:{color:mut,boxWidth:10,boxHeight:10,usePointStyle:true,pointStyle:'rectRounded'}}}},cfg.options||{});
   {const pl=cfg.options.plugins=cfg.options.plugins||{};pl.legend=pl.legend||{};pl.legend.labels=Object.assign({color:mut},pl.legend.labels||{});if(Chart.defaults)Chart.defaults.color=mut}
   if(cfg.options.scales){const sc={};for(const k in cfg.options.scales){const s=cfg.options.scales[k];sc[k]=Object.assign({},s,{ticks:Object.assign({},s.ticks,{color:mut}),grid:Object.assign({},s.grid,{color:ln})})}cfg.options.scales=sc}
-  if(innerWidth<600&&cfg.options.scales){for(const k in cfg.options.scales){const s=cfg.options.scales[k];if(k[0]==='x'&&cfg.options.indexAxis!=='y'&&s.ticks&&!s.ticks.callback){s.ticks=Object.assign({},s.ticks,{autoSkip:true,maxRotation:0,maxTicksLimit:8})}}}
   CH[id]=new Chart($('#'+id),cfg);
 }
 const yt={ticks:{callback:cp},beginAtZero:true};
@@ -1059,8 +1011,7 @@ function render(){
   document.querySelectorAll('.bar label').forEach(l=>{l.hidden=!has});
   if(!has){
     $('#info').textContent='';
-    $('#empty').hidden=false;
-    $('#empty').innerHTML=S.loaded?'<h2 style="margin:0 0 6px">Nenhum dado publicado ainda</h2><p class="muted" style="margin:0">Este link ainda não tem o arquivo <b>dados.json</b>. Quem administra o painel deve carregar as planilhas em Upload, clicar em “Baixar dados.json” e publicar o arquivo junto com o index.html.</p>':'<p class="muted" style="margin:0">Carregando dados…</p>';
+    $('#empty').hidden=true;
     syncDiary();return;
   }
   fillSel();
@@ -1130,7 +1081,7 @@ function ocKpis(){
   if($('#ocCtx'))$('#ocCtx').innerHTML=dr.length?`Exibindo janela: <b>${isoBR(dr[0][0])} a ${isoBR(dr[dr.length-1][0])}</b> · ${fmt(pr.length)} dias analisados · Volume total produzido: <b>${fmt(prod)} m³</b>`:'Sem dados no período.';
 }
 const ocLbl={id:'ocLbl',afterDatasetsDraw(c){
-  const n=c.data.labels.length;if(n>62||c.width<560)return;
+  const n=c.data.labels.length;if(n>62)return;
   const g=c.ctx;g.save();g.font='600 10px "Source Sans 3",sans-serif';g.textAlign='center';
   const mp=c.getDatasetMeta(0),mh=c.getDatasetMeta(c.data.datasets.length-1);
   mp.data.forEach((el,i)=>{const v=c.data.datasets[0].data[i];if(v==null||el.skip)return;g.fillStyle=cv('--ink');g.textBaseline='bottom';g.fillText(v>=1e6?fmt(v/1e6,2)+' mi':v>=1000?fmt(v/1000,0)+' mil':fmt(v),el.x,el.y-6)});
@@ -1233,7 +1184,8 @@ function drawOrg(){
   if(!all.length){box.innerHTML='<p class="muted">Origem das paradas não disponível: carregue a planilha “Ocorrencias_consolidado” (colunas Status_ocorrencia e Etapa do fluxo).</p>';$('#ocOrgT').hidden=true;OORD.forEach(o=>{CH['ocO_'+o]?.destroy();delete CH['ocO_'+o]});return}
   $('#ocOrgT').hidden=false;
   const ano=S.per==='ano',lines=[];let h='';
-  const ords=OORD.filter(o=>o!=='Regenera'||all.some(r=>ocO(r)==='Regenera'));
+  const ords=OORD.filter(o=>all.some(r=>ocO(r)===o));
+  if(!ords.length){box.innerHTML='';$('#ocOrgT').hidden=true;Object.keys(CH).filter(k=>k.startsWith('ocO_')).forEach(k=>{CH[k].destroy();delete CH[k]});return}
   const info={};
   ords.forEach((o,ix)=>{
     const rows=all.filter(r=>ocO(r)===o),H=rows.reduce((a,r)=>a+r[1],0),k=OCS.imp[o]||'';
@@ -1854,7 +1806,7 @@ function drawFlow(r){
    for(let k=0;k<=lm&&k<12;k++){const r=R&&R.data[k];if(!(r>0))continue;
      let pj=Pj?Pj.data[k]:null,yy=Y1?Y1.data[k]:null;
      vrP[k]=pj>0?(r/pj-1)*100:null;vrY[k]=yy>0?(r/yy-1)*100:null}}
-  const vfm=v=>(v>=0?'+':'−')+fmt(Math.abs(v),1)+'%',vpl={id:'vvar',afterDatasetsDraw(c){if(c.width<560)return;
+  const vfm=v=>(v>=0?'+':'−')+fmt(Math.abs(v),1)+'%',vpl={id:'vvar',afterDatasetsDraw(c){
     const g=c.ctx;g.save();g.textAlign='center';g.textBaseline='bottom';g.font='700 11px Sora,"Source Sans 3",sans-serif';g.lineJoin='round';g.lineWidth=3.5;g.strokeStyle=cv('--card');
     for(let k=0;k<12;k++){if(vrP[k]==null&&vrY[k]==null)continue;
       let top=1e9,x=0;c.data.datasets.forEach((d,i)=>{const el=c.getDatasetMeta(i).data[k];if(el&&d.data[k]!=null&&!el.skip){top=Math.min(top,el.y);if(d.type==='line')x=el.x}});
@@ -2013,7 +1965,7 @@ async function atualizar(){
   try{
     let docs=null;
     if(dbd){const sn=await dbd.get();docs=sn.docs.map(d=>({id:d.id,...d.data()}))}
-    if(docs&&docs.length)applyDocs(docs);else{await loadLocalData()}
+    if(docs&&docs.length)applyDocs(docs);else{loadLocalData()}
     if(S.page!=='inicio'||true){if(cur()&&!S.y)defaults();render()}
     const hh=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
     st.textContent='Atualizado às '+hh;
@@ -2076,7 +2028,7 @@ function route(){
 }
 addEventListener('scroll',()=>requestAnimationFrame(spy),{passive:true});
 addEventListener('hashchange',route);
-try{const mq=matchMedia('(prefers-color-scheme: dark)'),fn=()=>{if(cur())render()};mq.addEventListener?mq.addEventListener('change',fn):mq.addListener(fn)}catch(e){}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(cur())render()});
 function setTema(t,save){
   if(!['light','navy','black'].includes(t))t='light';
   document.documentElement.dataset.theme=t;
@@ -2086,8 +2038,10 @@ function setTema(t,save){
 }
 $('#tema').addEventListener('click',e=>{const b=e.target.closest('.sw');if(b)setTema(b.dataset.t,true)});
 {let t='light';try{t=localStorage.getItem('gv_tema')||'light'}catch(e){}setTema(t,false)}
-$('#repBtn').onclick=gerarRelatorio;$('#pubBtn').onclick=baixarDados;$('#repHtml').onclick=gerarHtml;
+$('#repBtn').onclick=gerarRelatorio;$('#repHtml').onclick=gerarHtml;
 showMeta();route();initStore();
 </script>
 </body>
 </html>
+
+</body></html>
