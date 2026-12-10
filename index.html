@@ -367,6 +367,24 @@ summary{cursor:pointer;font-weight:600}
 :root[data-theme="navy"] #kH1,:root[data-theme="navy"] #kH2,:root[data-theme="navy"] #kH3,:root[data-theme="black"] #kH1,:root[data-theme="black"] #kH2,:root[data-theme="black"] #kH3,:root[data-theme="dark"] #kH1,:root[data-theme="dark"] #kH2,:root[data-theme="dark"] #kH3{background:#ffb000!important;color:#1a1200!important}
 #info{display:none!important}
 .kcd .mm.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}#kEf .kcd .mm.three b{font-size:.82rem}
+/* ---------- celular ---------- */
+@media (max-width:600px){
+.hd{position:static;padding:10px 12px;gap:8px}.hd h1{flex:1 1 100%;font-size:1rem}.logo{padding:4px 8px}.logo img{height:30px}
+.hd .rf{margin-left:0;width:100%;justify-content:flex-start;gap:8px}.hd .btn{padding:6px 12px;font-size:.85rem}
+.fz{position:static!important;box-shadow:none!important}
+main{padding:12px 10px 32px}
+.bar{gap:8px 10px}.bar .psub{margin:0;justify-content:flex-start}.psub a{font-size:.68rem;padding:6px 10px}
+.st{font-size:.95rem;padding:7px 14px}
+.kpis.k2,.kpis.k2.wsp,.kpis.k2.wsp.w6,.kpis.k2.n4,.kpis.k2.wsp.w6.n5,.kpis.k2.wsp.w6.n6{grid-template-columns:minmax(0,1fr)!important}
+#kEf,#kQl,.kg{grid-template-columns:minmax(0,1fr)!important}
+.kc2{grid-template-columns:minmax(0,1fr)}
+#kp .kpi2 .kb,.kpi2 .kb{font-size:1.6rem}
+.kr{font-size:.95rem}
+.ch{height:240px}.ch.tall{height:300px}
+.ockpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+.card{padding:12px}
+.otj{padding:10px}
+}
 </style>
 </head>
 <body>
@@ -952,6 +970,7 @@ function fxLbl(col){if(!col||typeof col!=='string')return col;const card=cv('--c
   for(let i=0;i<14&&cr(fg,bg)<4.5;i++)fg=fg.map(v=>dark?v+(255-v)*.18:v*.86);
   const out='rgb('+fg.map(v=>Math.round(v)).join(',')+')';_fxm.set(k,out);return out}
 if(typeof Chart!=='undefined'&&Chart.register)Chart.register({id:'vlabels',afterDatasetsDraw(c){
+  if(c.width<560&&(c.data.labels||[]).length>6)return;
   const ls=c.data.datasets.map((d,i)=>({d,i})).filter(x=>x.d.lbl),g=c.ctx;
   g.save();const fs0='600 11px Sora,"Source Sans 3",sans-serif';g.font=fs0;g.textAlign='center';
   ls.forEach(({d,i})=>{
@@ -975,6 +994,7 @@ function mk(id,cfg){
     plugins:{legend:{position:'bottom',labels:{color:mut,boxWidth:10,boxHeight:10,usePointStyle:true,pointStyle:'rectRounded'}}}},cfg.options||{});
   {const pl=cfg.options.plugins=cfg.options.plugins||{};pl.legend=pl.legend||{};pl.legend.labels=Object.assign({color:mut},pl.legend.labels||{});if(Chart.defaults)Chart.defaults.color=mut}
   if(cfg.options.scales){const sc={};for(const k in cfg.options.scales){const s=cfg.options.scales[k];sc[k]=Object.assign({},s,{ticks:Object.assign({},s.ticks,{color:mut}),grid:Object.assign({},s.grid,{color:ln})})}cfg.options.scales=sc}
+  if(innerWidth<600&&cfg.options.scales){for(const k in cfg.options.scales){const s=cfg.options.scales[k];if(k[0]==='x'&&cfg.options.indexAxis!=='y'&&s.ticks&&!s.ticks.callback){s.ticks=Object.assign({},s.ticks,{autoSkip:true,maxRotation:0,maxTicksLimit:8})}}}
   CH[id]=new Chart($('#'+id),cfg);
 }
 const yt={ticks:{callback:cp},beginAtZero:true};
@@ -1110,7 +1130,7 @@ function ocKpis(){
   if($('#ocCtx'))$('#ocCtx').innerHTML=dr.length?`Exibindo janela: <b>${isoBR(dr[0][0])} a ${isoBR(dr[dr.length-1][0])}</b> · ${fmt(pr.length)} dias analisados · Volume total produzido: <b>${fmt(prod)} m³</b>`:'Sem dados no período.';
 }
 const ocLbl={id:'ocLbl',afterDatasetsDraw(c){
-  const n=c.data.labels.length;if(n>62)return;
+  const n=c.data.labels.length;if(n>62||c.width<560)return;
   const g=c.ctx;g.save();g.font='600 10px "Source Sans 3",sans-serif';g.textAlign='center';
   const mp=c.getDatasetMeta(0),mh=c.getDatasetMeta(c.data.datasets.length-1);
   mp.data.forEach((el,i)=>{const v=c.data.datasets[0].data[i];if(v==null||el.skip)return;g.fillStyle=cv('--ink');g.textBaseline='bottom';g.fillText(v>=1e6?fmt(v/1e6,2)+' mi':v>=1000?fmt(v/1000,0)+' mil':fmt(v),el.x,el.y-6)});
@@ -1834,7 +1854,7 @@ function drawFlow(r){
    for(let k=0;k<=lm&&k<12;k++){const r=R&&R.data[k];if(!(r>0))continue;
      let pj=Pj?Pj.data[k]:null,yy=Y1?Y1.data[k]:null;
      vrP[k]=pj>0?(r/pj-1)*100:null;vrY[k]=yy>0?(r/yy-1)*100:null}}
-  const vfm=v=>(v>=0?'+':'−')+fmt(Math.abs(v),1)+'%',vpl={id:'vvar',afterDatasetsDraw(c){
+  const vfm=v=>(v>=0?'+':'−')+fmt(Math.abs(v),1)+'%',vpl={id:'vvar',afterDatasetsDraw(c){if(c.width<560)return;
     const g=c.ctx;g.save();g.textAlign='center';g.textBaseline='bottom';g.font='700 11px Sora,"Source Sans 3",sans-serif';g.lineJoin='round';g.lineWidth=3.5;g.strokeStyle=cv('--card');
     for(let k=0;k<12;k++){if(vrP[k]==null&&vrY[k]==null)continue;
       let top=1e9,x=0;c.data.datasets.forEach((d,i)=>{const el=c.getDatasetMeta(i).data[k];if(el&&d.data[k]!=null&&!el.skip){top=Math.min(top,el.y);if(d.type==='line')x=el.x}});
