@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="light">
 <head>
@@ -432,6 +431,10 @@ summary{cursor:pointer;font-weight:600}
       <div class="card upc" id="up-j"><h2>Projeção Mensal</h2><div class="upd" id="upd-j">Sem atualização ainda</div><p>Planilha de projeção (aba Projeção, valores por dia). Alimenta os comparativos Real x Projetado.</p><input type="file" id="fj" accept=".xlsx,.xls,.csv" hidden><button class="btn" id="bj" type="button">Carregar planilha de Projeção Mensal</button><div class="muted" id="stj" aria-live="polite">Nenhum arquivo carregado.</div></div>
     </div>
     <div class="card repc">
+      <div><h2>Publicar para todos</h2><p class="muted">Os uploads ficam só neste navegador. Para que qualquer pessoa com o link veja os dados: 1) carregue as planilhas acima; 2) clique em “Baixar dados.json”; 3) coloque o arquivo na mesma pasta do index.html (no GitHub ou no Vercel) e publique de novo.</p></div>
+      <div class="repa"><button class="btn" id="pubBtn" type="button">Baixar dados.json</button><div class="muted" id="pubSt" aria-live="polite"></div></div>
+    </div>
+    <div class="card repc">
       <div><h2>Relatório executivo</h2><p class="muted">Gera uma apresentação em PowerPoint (.pptx) para reuniões executivas, com a logo da Gás Verde em todos os slides.</p><p class="muted" id="repInfo"></p></div>
       <div class="repa"><button class="btn" id="repBtn" type="button">Baixar relatório (.pptx)</button><button class="btn" id="repHtml" type="button">Gerar relatório HTML (para compartilhar)</button><div class="muted" id="repSt" aria-live="polite"></div></div>
     </div>
@@ -649,7 +652,7 @@ function parts(a){const out=[];let c=[],sz=0;for(const x of a){const s=JSON.stri
 async function persist(k,map,m){
   const docs=parts(enc[k](map)).map((d,i)=>[ID[k]+(i?'_'+(i+1):''),{k,t:m.t,f:m.f,r:m.r,i,d}]);
   if(dbd){await Promise.all(docs.map(([id,x])=>dbd.doc(id).set(x)));return'db'}
-  localStorage.setItem('gv_'+k,JSON.stringify(docs.map(([id,x])=>({id,...x}))));return'local';
+  try{localStorage.setItem('gv_'+k,JSON.stringify(docs.map(([id,x])=>({id,...x}))))}catch(e){}return'local';
 }
 function applyDocs(docs){
   const by={};
@@ -666,7 +669,28 @@ function applyDocs(docs){
   if(cur()&&!S.y)defaults();
   render();
 }
-function loadLocalData(){const docs=[];['p','b','l','j'].forEach(k=>{try{JSON.parse(localStorage.getItem('gv_'+k)||'[]').forEach(x=>docs.push(x))}catch(e){}});applyDocs(docs)}
+function localDocs(){const docs=[];['p','b','q','l','j','k','o'].forEach(k=>{try{JSON.parse(localStorage.getItem('gv_'+k)||'[]').forEach(x=>docs.push(x))}catch(e){}});return docs}
+/* dados.json publicado junto com o index.html: é o que todos os usuários veem */
+async function sharedDocs(){
+  try{const r=await fetch('dados.json?v='+Date.now(),{cache:'no-store'});if(!r.ok)return[];const j=await r.json();return Array.isArray(j)?j:(j&&Array.isArray(j.docs)?j.docs:[])}catch(e){return[]}
+}
+async function loadLocalData(){const sh=await sharedDocs();applyDocs(sh.concat(localDocs()))}
+function exportDocs(){
+  const src={p:P,b:B,q:QDD,l:Lg,j:PJ,o:OCU,k:KP},out=[];
+  for(const k in src){
+    const map=src[k],m=META[k]||((k==='b'||k==='q')?META.p:null);
+    if(!map||!m||(map.size===0)||(Array.isArray(map)&&!map.length))continue;
+    out.push({k,t:m.t,f:m.f,r:m.r||'',i:0,d:enc[k](map)});
+  }
+  return out;
+}
+function baixarDados(){
+  const st=$('#pubSt'),docs=exportDocs();
+  if(!docs.length){st.textContent='Carregue as planilhas primeiro.';return}
+  const blob=new Blob([JSON.stringify(docs)],{type:'application/json'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='dados.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  st.textContent='dados.json baixado ('+fmt(blob.size/1024,0)+' KB, '+docs.length+' bases). Coloque-o na mesma pasta do index.html e publique de novo no Vercel.';
+}
 const MN=['janeiro','fevereiro','marco','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 function parseProj(ws,nm){return parseProjD(ws)||toDaily(parseProjM(ws,nm))}
 function parseProjD(ws){
@@ -800,7 +824,7 @@ function carregar(file,alvo){
       META[alvo]=mt;showMeta();
       const jobs=alvo==='p'?[persist('p',P,mt)].concat(found.includes('Biogás')?[persist('b',B,mt)]:[]).concat(qd?[persist('q',QDD,mt)]:[]):[persist(alvo,{l:Lg,j:PJ,o:OCU,k:KP}[alvo],mt)];
       const sset=s=>{const c=META[alvo];if(c&&c.t===mt.t){c.s=s;showMeta()}};
-      Promise.all(jobs).then(r=>sset(r[0]==='db'?'salvo para todos os usuários':'salvo apenas neste navegador')).catch(()=>sset('não foi possível salvar para os demais usuários (sem permissão de escrita)'));
+      Promise.all(jobs).then(r=>sset(r[0]==='db'?'salvo para todos os usuários':'salvo neste navegador · para todos verem, use “Publicar para todos” abaixo')).catch(()=>sset('não foi possível salvar para os demais usuários (sem permissão de escrita)'));
       S.y=0; render();
     }catch(err){
       st.textContent='Não encontrei '+(alvo==='p'?'a aba de Produção':alvo==='j'?'uma aba de projeção (com Data e Projeção_biometano)':alvo==='o'?'colunas de Data e Duração (ou Hora início e Hora fim)':alvo==='k'?'as colunas esperadas (Data, volumes de biogás e biometano, %CH₄ e %N₂)':'a aba de Logística')+' neste arquivo. Confira se é o arquivo certo e se as colunas têm os nomes esperados.';
@@ -1964,7 +1988,7 @@ async function atualizar(){
   try{
     let docs=null;
     if(dbd){const sn=await dbd.get();docs=sn.docs.map(d=>({id:d.id,...d.data()}))}
-    if(docs&&docs.length)applyDocs(docs);else{loadLocalData()}
+    if(docs&&docs.length)applyDocs(docs);else{await loadLocalData()}
     if(S.page!=='inicio'||true){if(cur()&&!S.y)defaults();render()}
     const hh=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
     st.textContent='Atualizado às '+hh;
@@ -2037,10 +2061,8 @@ function setTema(t,save){
 }
 $('#tema').addEventListener('click',e=>{const b=e.target.closest('.sw');if(b)setTema(b.dataset.t,true)});
 {let t='light';try{t=localStorage.getItem('gv_tema')||'light'}catch(e){}setTema(t,false)}
-$('#repBtn').onclick=gerarRelatorio;$('#repHtml').onclick=gerarHtml;
+$('#repBtn').onclick=gerarRelatorio;$('#pubBtn').onclick=baixarDados;$('#repHtml').onclick=gerarHtml;
 showMeta();route();initStore();
 </script>
 </body>
 </html>
-
-</body></html>
