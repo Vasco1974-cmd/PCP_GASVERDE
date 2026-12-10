@@ -441,7 +441,7 @@ summary{cursor:pointer;font-weight:600}
     <div class="secw" id="sec-avanco"><h2 class="st">Avanço Físico</h2>
     <div class="kpis" id="kp"></div>
     <div class="grid">
-      <div class="card w3"><h2>BIOMETANO (<span style="text-transform:none">Mm³</span>): Real x Projeção</h2><div class="ch" style="height:340px"><canvas id="c1"></canvas></div><p class="muted" id="c1Nt" style="margin:6px 0 0;font-size:.78rem"></p></div>
+      <div class="card w3"><h2>BIOMETANO (<span style="text-transform:none">Mm³</span>): Real x Projeção (<span style="text-transform:none">Mm³</span>)</h2><div class="ch" style="height:340px"><canvas id="c1"></canvas></div><p class="muted" id="c1Nt" style="margin:6px 0 0;font-size:.78rem"></p></div>
       <div class="stk w3">
         <div class="card"><h2>GNV x Industrial</h2><p class="muted" style="margin:0 0 6px;font-size:.85rem"><span class="lgd" style="background:#f5b800"></span> Planejado acumulado &nbsp; <span class="lgd" style="background:#12a66b"></span> Real acumulado</p><div id="gg"></div></div>
       </div>
@@ -1772,7 +1772,7 @@ function drawFlow(r){
       const o=okp?psum(n,n,'tot'):null;
       if(o!=null){ap+=o;pa.push(ap)}else{if(PJ&&n>last||!PJ)okp=okp&&!!PJ;pa.push(null)}
     }
-    const lt=a=>a.map((v,i)=>v!=null&&((i+1)%5===0||i===0||i===nd-1||(a[i+1]==null&&i<nd-1&&a[i]!=null))?cpm(v):null);
+    const lt=a=>a.map((v,i)=>v!=null&&((i+1)%5===0||i===0||i===nd-1||(a[i+1]==null&&i<nd-1&&a[i]!=null))?(Math.abs(v)>=1e6?fmt(v/1e6,2):fmt(v/1e6,3)):null);
     const ds=dsets(ra,pa);{const pS=U(y-1,m,1),pn=new Date(Date.UTC(y-1,m+1,0)).getUTCDate(),yv=[];let ay=0,any=false;for(let d=1;d<=nd;d++){const n=pS+d-1;if(d<=pn&&P.has(n)){ay+=P.get(n).tot||0;any=true;yv.push(ay)}else yv.push(d<=pn&&any?ay:null)}}
     ds[0].pointRadius=3;ds[1].pointRadius=2;ds[0].tension=.2;ds[1].tension=.2;ds[0].lblText=lt(ra);ds[1].lblText=lt(pa);
     const o2=JSON.parse(JSON.stringify(opt));o2.scales.y.ticks={callback:v=>v<0?'':cpm(v)};o2.scales.y.afterDataLimits=opt.scales.y.afterDataLimits;o2.scales.y.beginAtZero=true;o2.scales.y.grace='12%';o2.scales.x.ticks={maxRotation:0,autoSkip:false};o2.plugins.tooltip=opt.plugins.tooltip;o2.layout=opt.layout;o2.scales.x.offset=true;o2.scales.x.grid={display:false};
@@ -1909,7 +1909,7 @@ function drawGauges(r){
   const te=new Date(r.ce*D),mo=S.per!=='ano',Y=mo?S.y:te.getUTCFullYear(),MM=mo?S.m-1:0,U=(m,d)=>Date.UTC(Y,m,d)/D,s0=mo?U(MM,1):U(0,1),e0=mo?U(MM+1,0):U(11,31),qe=mo?[s0+6,s0+13,s0+20,e0]:[U(2,31),U(5,30),U(8,30),U(11,31)],qs=mo?[s0,s0+7,s0+14,s0+21]:[U(0,1),U(3,1),U(6,1),U(9,1)],LB=mo?['Sem 1','Sem 2','Sem 3','Sem 4','Acima']:['T1','T2','T3','T4','Acima'];
   const SB=$('#ggSub');if(SB)SB.textContent=mo?'Mês '+mlab(Y+'-'+pad(MM+1))+' · acumulado semanal até '+pad(new Date(Math.min(r.ce,e0)*D).getUTCDate())+'/'+pad(MM+1)+' · Sem 4 = dia 22 ao fim do mês':'Acumulado do ano '+Y+' · por trimestre até '+pad(new Date(Math.min(r.ce,e0)*D).getUTCDate())+'/'+pad(new Date(Math.min(r.ce,e0)*D).getUTCMonth()+1);
   const cx=110,cy=114,pt=(th,R)=>{const t=th*Math.PI/180;return[cx-R*Math.cos(t),cy-R*Math.sin(t)]};
-  const BG=cv('--card'),f1=n=>fmt(n/1e6,1),RED='#e03b1f',GV='#12a66b',YL='#f5b800',TRK=cv('--line');
+  const BG=cv('--card'),f1=n=>fmt(n/1e6,2),RED='#e03b1f',GV='#12a66b',YL='#f5b800',TRK=cv('--line');
   const seg=(R,r2,a0,a1,fill)=>{const[x0,y0]=pt(a0,R),[x1,y1]=pt(a1,R),[x2,y2]=pt(a1,r2),[x3,y3]=pt(a0,r2);return`<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)} A${r2} ${r2} 0 0 0 ${x3.toFixed(1)} ${y3.toFixed(1)} Z" fill="${fill}" stroke="${BG}" stroke-width="1.5"/>`};
   const txt=(x,y,t,sz,fill,anc,w)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anc||'middle'}" font-size="${sz}" font-weight="${w||500}" style="fill:${fill}">${t}</text>`;
   const ps=(a,z,k)=>{if(k!=='vi')return psum(a,z,k);const x=psum(a,z,'vei'),y=psum(a,z,'ind');return x==null&&y==null?null:(x||0)+(y||0)},ov=(o,k)=>k==='vi'?(o.vei||0)+(o.ind||0):(o[k]||0);
@@ -1929,7 +1929,7 @@ function drawGauges(r){
     LB.forEach((l,i)=>{const[lx,ly]=pt(36*i+18,i==4?112:103);g+=txt(lx,ly+4,l,11,'var(--muted)')});
     const[tx,ty]=pt(gth,94),sn=Math.sin(gth*Math.PI/180)*2.2,cs=Math.cos(gth*Math.PI/180)*2.2;
     g+=`<polygon points="${tx.toFixed(1)},${ty.toFixed(1)} ${(cx+sn).toFixed(1)},${(cy-cs).toFixed(1)} ${(cx-sn).toFixed(1)},${(cy+cs).toFixed(1)}" style="fill:var(--ink)"/><circle cx="${cx}" cy="${cy}" r="6" style="fill:var(--ink)"/><circle cx="${cx}" cy="${cy}" r="2.2" style="fill:var(--card)"/>`;
-    const d=pct-100,lab=(d>=0?'+':'−')+fmt(Math.abs(d),2)+'%',[lx,ly]=pt(gth,118),lf=gth<90;
+    const d=pct-100,lab=(d>=0?'+':'−')+fmt(Math.abs(d),1)+'%',[lx,ly]=pt(gth,118),lf=gth<90;
     g+=txt(lf?lx-4:lx+4,Math.max(ly,12)+1,lab,12,'var(--ink)',lf?'end':'start',700);
     return`<div><p class="gtt">${ti}</p><svg class="gsv" viewBox="-72 0 364 128" role="img" aria-label="Velocímetro ${ti}: ${f1(real)} Mm³ de ${f1(bud)} Mm³ orçados ${mo?'no mês':'no ano'} (${fmt(pct,1)}%)"><title>${ti}: real acumulado ${fmt(real)} m³ · orçamento ${mo?'do mês':'anual'} ${fmt(bud)} m³ · ${fmt(pct,2)}%</title>${g}</svg></div>`};
   el.innerHTML=one('GNV','vei')+one('Industrial','ind')+one('Total (GNV + Industrial)','vi');
