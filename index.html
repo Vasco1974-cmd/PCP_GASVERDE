@@ -931,11 +931,11 @@ if(typeof Chart!=='undefined'&&Chart.register)Chart.register({id:'vlabels',after
     mt.data.forEach((el,j)=>{
       const v=d.data[j];if(v==null||el.skip||(d.hide0&&!v))return;
       if(d.lblAbove){const t3=d.lblText?d.lblText[j]:(d.lblFmt?d.lblFmt(v):cp(v));if(t3==null)return;g.save();g.translate(el.x,el.y-9);g.rotate(-Math.PI/2);g.textBaseline='middle';g.textAlign='left';g.lineJoin='round';g.lineWidth=3.5;g.strokeStyle=cv('--card');g.strokeText(t3,0,0);g.fillStyle=fxLbl(d.lblColor);g.fillText(t3,0,0);g.restore();return}
-      if(d.lblRot){const t2=d.lblText?d.lblText[j]:(d.lblFmt?d.lblFmt(v):cp(v));if(t2==null)return;g.save();g.translate(el.x,el.y-6);g.rotate(-Math.PI/2);g.textAlign='left';g.textBaseline='middle';g.fillStyle=fxLbl(d.lblColor||cv('--ink'));g.fillText(t2,0,0);g.restore();return}
+      if(d.lblRot){const t2=d.lblText?d.lblText[j]:(d.lblFmt?d.lblFmt(v):cp(v));if(t2==null)return;g.save();g.translate(el.x,el.y-6);g.rotate(-Math.PI/2);g.textAlign='left';g.textBaseline='middle';g.fillStyle=d.rawLbl?d.lblColor:fxLbl(d.lblColor||cv('--ink'));g.fillText(t2,0,0);g.restore();return}
       const oth=ls.filter(x=>x.i!==i&&x.d.data[j]!=null),mx=oth.length?Math.max(...oth.map(x=>x.d.data[j])):null;
       const up=mx==null||v>mx||(v===mx&&i<Math.min(...oth.map(x=>x.i)));
-      g.fillStyle=fxLbl(d.lblColor||cv('--ink'));g.textBaseline=up?'bottom':'top';
-      const tx=d.lblText?d.lblText[j]:(d.lblFmt?d.lblFmt(v):cp(v));if(tx==null)return;g.fillText(tx,el.x,el.y+(up?-10:10));
+      g.fillStyle=d.rawLbl?d.lblColor:fxLbl(d.lblColor||cv('--ink'));g.textBaseline=up?'bottom':'top';
+      const tx=d.lblText?d.lblText[j]:(d.lblFmt?d.lblFmt(v):cp(v));if(tx==null)return;if(d.rawLbl){g.save();g.lineJoin='round';g.lineWidth=3;g.strokeStyle=cv('--card');g.strokeText(tx,el.x,el.y+(up?-10:10));g.restore()}g.fillText(tx,el.x,el.y+(up?-10:10));
     });
   });
   g.restore();
@@ -1761,31 +1761,33 @@ function drawFlow(r){
   const grad=col=>c=>{const a=c.chart.chartArea;if(!a)return col+'00';const g=c.chart.ctx.createLinearGradient(0,a.top,0,a.bottom);g.addColorStop(0,col+'99');g.addColorStop(1,col+'08');return g};
   const dsets=(rv,pv)=>[
     {label:'Real '+y,data:rv,borderColor:lc,backgroundColor:grad(lc),fill:true,tension:.35,borderWidth:3,pointRadius:5,pointHoverRadius:7,pointBackgroundColor:lc,pointBorderColor:'#fff',pointBorderWidth:2,lbl:true,noglow:true,order:2},
-    {label:'Projetado '+y,data:pv,borderColor:pc,backgroundColor:pc,borderDash:[5,4],borderWidth:2,pointRadius:3,pointHoverRadius:5,pointBackgroundColor:pc,pointBorderColor:pc,tension:.35,fill:false,lbl:true,lblColor:pc,noglow:true,order:1}];
+    {label:'Planejado '+y,data:pv,borderColor:pc,backgroundColor:pc,borderDash:[5,4],borderWidth:2,pointRadius:3,pointHoverRadius:5,pointBackgroundColor:pc,pointBorderColor:pc,tension:.35,fill:false,lbl:true,lblColor:pc,rawLbl:true,noglow:true,order:1}];
   const ppc=rd25,pyd=a=>({label:'Real '+(y-1),data:a,borderColor:ppc,backgroundColor:ppc,borderDash:[2,3],borderWidth:2.5,pointRadius:2,pointHoverRadius:5,pointBackgroundColor:ppc,pointBorderColor:ppc,tension:.25,fill:false,noglow:true,order:3});
+  const lgFix=c=>Chart.defaults.plugins.legend.labels.generateLabels(c).map(l=>{const d=c.data.datasets[l.datasetIndex],col=d&&typeof d.borderColor==='string'?d.borderColor:null;if(col){l.fillStyle=col;l.strokeStyle=col}l.lineDash=[];return l}),lgO=o=>{o.plugins=o.plugins||{};o.plugins.legend=Object.assign({},o.plugins.legend,{labels:Object.assign({},(o.plugins.legend||{}).labels,{generateLabels:lgFix})});return o};
   const opt={layout:{padding:{top:18,right:10}},scales:{y:{ticks:{callback:v=>v<0?'':cpm(v)},beginAtZero:true,grace:'12%',afterDataLimits:s=>{if(s.max>0)s.min=-s.max*.09}},x:{offset:true,grid:{display:false},ticks:{maxRotation:0,autoSkip:false}}},plugins:{tooltip:{callbacks:{label:c=>c.dataset.label+': '+fmt(c.parsed.y)+' m³'}}}};
   if(S.per==='mes'){
     const mS=U(y,m,1),nd=new Date(Date.UTC(y,m+1,0)).getUTCDate(),ra=[],pa=[],lb=[];
-    let ac=0,ap=0,okp=!!PJ;
+    let ac=0,ap=0,okp=!!PJ,lastP=-1e9;for(let n=mS;n<=Math.min(last,mS+nd-1);n++){const o=P.get(n);if(o&&o.tot>0)lastP=n}if(lastP<-1e8)lastP=last;
     for(let d=1;d<=nd;d++){
       const n=mS+d-1;lb.push(String(d));
-      if(n<=last&&P.has(n)){ac+=P.get(n).tot||0;ra.push(ac)}else if(n<=last){ra.push(ra.length?ac:null)}else ra.push(null);
+      if(n<=lastP&&P.has(n)){ac+=P.get(n).tot||0;ra.push(ac)}else if(n<=lastP){ra.push(ra.length?ac:null)}else ra.push(null);
       const o=okp?psum(n,n,'tot'):null;
       if(o!=null){ap+=o;pa.push(ap)}else{if(PJ&&n>last||!PJ)okp=okp&&!!PJ;pa.push(null)}
     }
     const lt=a=>a.map((v,i)=>v!=null&&((i+1)%5===0||i===0||i===nd-1||(a[i+1]==null&&i<nd-1&&a[i]!=null))?(Math.abs(v)>=1e6?fmt(v/1e6,2):fmt(v/1e6,3)):null);
-    const ds=dsets(ra,pa);{const pS=U(y-1,m,1),pn=new Date(Date.UTC(y-1,m+1,0)).getUTCDate(),yv=[];let ay=0,any=false;for(let d=1;d<=nd;d++){const n=pS+d-1;if(d<=pn&&P.has(n)){ay+=P.get(n).tot||0;any=true;yv.push(ay)}else yv.push(d<=pn&&any?ay:null)}}
+    const ds=dsets(ra,pa);{const li=Math.min(Math.max(lastP-mS,-1),nd-1),acL=li>=0?ra[li]:null;if(acL>0&&li<nd-1){const av=acL/(li+1),pr=Array(nd).fill(null),dkp=document.documentElement.dataset.theme!=='light',pcol=dkp?'#b388ff':'#7b2fd6';for(let i=li;i<nd;i++)pr[i]=av*(i+1);ds.push({label:'Projeção '+MS[m]+'/'+y,data:pr,borderColor:pcol,backgroundColor:pcol,borderDash:[7,4],borderWidth:3.2,pointRadius:2.5,pointBackgroundColor:pcol,pointBorderColor:pcol,pointHoverRadius:5,tension:0,fill:false,lbl:true,lblSize:12,lblColor:pcol,lblText:pr.map((v,i)=>i===nd-1?(Math.abs(v)>=1e6?fmt(v/1e6,2):fmt(v/1e6,3)):null),noglow:true,order:0})}}
+    {const pS=U(y-1,m,1),pn=new Date(Date.UTC(y-1,m+1,0)).getUTCDate(),yv=[];let ay=0,any=false;for(let d=1;d<=nd;d++){const n=pS+d-1;if(d<=pn&&P.has(n)){ay+=P.get(n).tot||0;any=true;yv.push(ay)}else yv.push(d<=pn&&any?ay:null)}}
     ds[0].pointRadius=3;ds[1].pointRadius=2;ds[0].tension=.2;ds[1].tension=.2;ds[0].lblText=lt(ra);ds[1].lblText=lt(pa);
-    const o2=JSON.parse(JSON.stringify(opt));o2.scales.y.ticks={callback:v=>v<0?'':cpm(v)};o2.scales.y.afterDataLimits=opt.scales.y.afterDataLimits;o2.scales.y.beginAtZero=true;o2.scales.y.grace='12%';o2.scales.x.ticks={maxRotation:0,autoSkip:false};o2.plugins.tooltip=opt.plugins.tooltip;o2.layout=opt.layout;o2.scales.x.offset=true;o2.scales.x.grid={display:false};
+    const o2=JSON.parse(JSON.stringify(opt));o2.scales.y.ticks={callback:v=>v<0?'':cpm(v)};o2.scales.y.afterDataLimits=opt.scales.y.afterDataLimits;o2.scales.y.beginAtZero=true;o2.scales.y.grace='12%';o2.scales.x.ticks={maxRotation:0,autoSkip:false};o2.plugins.tooltip=opt.plugins.tooltip;o2.layout={padding:{top:18,right:10,bottom:20}};o2.scales.x.offset=true;o2.scales.x.grid={display:false};
     const wk=[];for(let d=1;d<=nd;d++){const wd=new Date(Date.UTC(y,m,d)).getUTCDay();if(d===1||wd===1)wk.push(d-1)}
     const dk=document.documentElement.dataset.theme!=='light',wkp={id:'wk',beforeDatasetsDraw(c){
       const x=c.scales.x,a=c.chartArea,g=c.ctx,px=i=>x.getPixelForValue(i),L=i=>i<=0?a.left:i>=nd?a.right:(px(i-1)+px(i))/2;
       g.save();wk.forEach((st,k)=>{const en=k+1<wk.length?wk[k+1]:nd,x0=L(st),x1=L(en);
         if(k%2===0){g.fillStyle=dk?'rgba(255,255,255,.045)':'rgba(0,0,0,.04)';g.fillRect(x0,a.top,x1-x0,a.bottom-a.top)}
         if(k>0){g.strokeStyle=dk?'rgba(255,255,255,.28)':'rgba(0,0,0,.28)';g.setLineDash([4,4]);g.lineWidth=1;g.beginPath();g.moveTo(x0,a.top);g.lineTo(x0,a.bottom);g.stroke();g.setLineDash([])}
-        g.fillStyle=dk?'rgba(255,255,255,.55)':'rgba(0,0,0,.5)';g.font='600 11px sans-serif';g.textAlign='center';if(x1-x0>46)g.fillText('Sem '+(k+1),(x0+x1)/2,a.top+12)});
+        g.fillStyle=dk?'rgba(255,255,255,.55)':'rgba(0,0,0,.5)';g.font='600 11px sans-serif';g.textAlign='center';if(x1-x0>46)g.fillText('Sem '+(k+1),(x0+x1)/2,c.height-6)});
       g.restore()}};
-    {const nt=$('#c1Nt');if(nt)nt.innerHTML=''}setL(ds);mk('c1',{type:'line',data:{labels:lb,datasets:ds},options:o2,plugins:[wkp]});return;
+    {const nt=$('#c1Nt');if(nt)nt.innerHTML=''}setL(ds);lgO(o2);mk('c1',{type:'line',data:{labels:lb,datasets:ds},options:o2,plugins:[wkp]});return;
   }
   /* A: acumulado mês a mês */
   const lm=last>=U(y,0,1)?new Date(Math.min(last,U(y,11,31))*D).getUTCMonth():-1,ra=[],pa=[];
@@ -1795,14 +1797,15 @@ function drawFlow(r){
     const o=okp?psum(U(y,k,1),U(y,k+1,0),'tot'):null;
     if(o!=null){ap+=o;pa.push(ap)}else{okp=false;pa.push(null)}
   }
-  const dsA=dsets(ra,pa);{const yv=[];let ay=0,any=false;for(let k=0;k<12;k++){const rs=rng(P,U(y-1,k,1),U(y-1,k+1,0));if(rs.length){rs.forEach(o=>{ay+=o.tot});any=true;yv.push(ay)}else yv.push(null)}if(any)dsA.push(pyd(yv))}
+  const dsA=dsets(ra,pa);
+  {const yv=[];let ay=0,any=false;for(let k=0;k<12;k++){const rs=rng(P,U(y-1,k,1),U(y-1,k+1,0));if(rs.length){rs.forEach(o=>{ay+=o.tot});any=true;yv.push(ay)}else yv.push(null)}if(any)dsA.push(pyd(yv))}
   dsA.forEach(d=>{
     if(d.label==='Real '+y){Object.assign(d,{type:'line',order:1,lbl:true,lblAbove:true,lblRot:false,lblSize:12,lblColor:lc,borderColor:lc,backgroundColor:lc,borderWidth:2.5,borderDash:[],fill:false,tension:0,pointRadius:4,pointHoverRadius:5,pointBackgroundColor:lc,pointBorderColor:lc,spanGaps:false})}
-    else if(d.label==='Projetado '+y){Object.assign(d,{type:'bar',order:3,lbl:true,lblRot:true,lblAbove:false,lblSize:11,backgroundColor:pc+'cc',borderColor:pc,borderWidth:1,borderRadius:4,borderDash:[],fill:false,barPercentage:.7,categoryPercentage:.8,pointRadius:0})}
+    else if(d.label==='Planejado '+y){Object.assign(d,{type:'bar',order:3,lbl:true,lblRot:true,lblAbove:false,lblSize:11,backgroundColor:pc+'cc',borderColor:pc,borderWidth:1,borderRadius:4,borderDash:[],fill:false,barPercentage:.7,categoryPercentage:.8,pointRadius:0})}
     else if(d.label==='Real '+(y-1)){Object.assign(d,{lbl:true,lblRot:true,lblSize:11,type:'bar',backgroundColor:ppc+'cc',borderColor:ppc,borderWidth:1,borderRadius:4,borderDash:[],barPercentage:.7,categoryPercentage:.8,order:3})}
-  });const rk=d=>d.label==='Projetado '+y?0:d.label==='Real '+(y-1)?1:2;dsA.sort((x,z)=>rk(x)-rk(z));
+  });const rk=d=>d.label==='Planejado '+y?0:d.label==='Real '+(y-1)?1:2;dsA.sort((x,z)=>rk(x)-rk(z));
   const vrP=Array(12).fill(null),vrY=Array(12).fill(null);
-  {const R=dsA.find(d=>d.label==='Real '+y),Pj=dsA.find(d=>d.label==='Projetado '+y),Y1=dsA.find(d=>d.label==='Real '+(y-1)),part=lm>=0&&last<U(y,lm+1,0);
+  {const R=dsA.find(d=>d.label==='Real '+y),Pj=dsA.find(d=>d.label==='Planejado '+y),Y1=dsA.find(d=>d.label==='Real '+(y-1)),part=lm>=0&&last<U(y,lm+1,0);
    for(let k=0;k<=lm&&k<12;k++){const r=R&&R.data[k];if(!(r>0))continue;
      let pj=Pj?Pj.data[k]:null,yy=Y1?Y1.data[k]:null;
      vrP[k]=pj>0?(r/pj-1)*100:null;vrY[k]=yy>0?(r/yy-1)*100:null}}
@@ -1815,7 +1818,7 @@ function drawFlow(r){
     g.restore()}};
   const dkA=document.documentElement.dataset.theme!=='light',mlp={id:'mlin',beforeDatasetsDraw(c){const x=c.scales.x,a=c.chartArea,g=c.ctx;g.save();g.strokeStyle=dkA?'rgba(255,255,255,.35)':'rgba(0,0,0,.3)';g.lineWidth=1.2;g.setLineDash([5,4]);for(let i=1;i<12;i++){const px=(x.getPixelForValue(i-1)+x.getPixelForValue(i))/2;g.beginPath();g.moveTo(px,a.top);g.lineTo(px,a.bottom);g.stroke()}g.restore()}};
   const optA=JSON.parse(JSON.stringify(opt));optA.scales.y.ticks=opt.scales.y.ticks;optA.scales.y.afterDataLimits=s=>{s.min=0};optA.scales.y.grace=0;{const mx=Math.max(...dsA.map(d=>Math.max(...d.data.filter(v=>v!=null),0)));optA.scales.y.max=Math.ceil(mx*1.42/5e6)*5e6;optA.scales.y.ticks={stepSize:5e6,autoSkip:false,callback:v=>v<0?'':cpm(v)}}optA.plugins.tooltip=opt.plugins.tooltip;optA.scales.y.beginAtZero=true;
-  {const nt=$('#c1Nt');if(nt)nt.innerHTML='Variação do Real '+y+': <b style="color:'+pc+'">vs. Projetado</b> · <b style="color:'+ppc+'">vs. Real '+(y-1)+'</b>'}setL(dsA);mk('c1',{type:'bar',data:{labels:MS,datasets:dsA},options:optA,plugins:[mlp,vpl]});
+  {const nt=$('#c1Nt');if(nt)nt.innerHTML='Variação do Real '+y+': <b style="color:'+pc+'">vs. Planejado</b> · <b style="color:'+ppc+'">vs. Real '+(y-1)+'</b>'}setL(dsA);lgO(optA);mk('c1',{type:'bar',data:{labels:MS,datasets:dsA},options:optA,plugins:[mlp,vpl]});
 }
 function prMA(E,mo){
   const Q=qddMap();if(!Q||!Q.size)return null;
