@@ -1767,7 +1767,7 @@ function drawFlow(r){
   const opt={layout:{padding:{top:18,right:10}},scales:{y:{ticks:{callback:v=>v<0?'':cpm(v)},beginAtZero:true,grace:'12%',afterDataLimits:s=>{if(s.max>0)s.min=-s.max*.09}},x:{offset:true,grid:{display:false},ticks:{maxRotation:0,autoSkip:false}}},plugins:{tooltip:{callbacks:{label:c=>c.dataset.label+': '+fmt(c.parsed.y)+' m³'}}}};
   if(S.per==='mes'){
     const mS=U(y,m,1),nd=new Date(Date.UTC(y,m+1,0)).getUTCDate(),ra=[],pa=[],lb=[];
-    let ac=0,ap=0,okp=!!PJ,lastP=-1e9;for(let n=mS;n<=Math.min(last,mS+nd-1);n++){const o=P.get(n);if(o&&o.tot>0)lastP=n}if(lastP<-1e8)lastP=last;
+    let pjNote='',ac=0,ap=0,okp=!!PJ,lastP=-1e9;for(let n=mS;n<=Math.min(last,mS+nd-1);n++){const o=P.get(n);if(o&&o.tot>0)lastP=n}if(lastP<-1e8)lastP=last;
     for(let d=1;d<=nd;d++){
       const n=mS+d-1;lb.push(String(d));
       if(n<=lastP&&P.has(n)){ac+=P.get(n).tot||0;ra.push(ac)}else if(n<=lastP){ra.push(ra.length?ac:null)}else ra.push(null);
@@ -1775,7 +1775,7 @@ function drawFlow(r){
       if(o!=null){ap+=o;pa.push(ap)}else{if(PJ&&n>last||!PJ)okp=okp&&!!PJ;pa.push(null)}
     }
     const lt=a=>a.map((v,i)=>v!=null&&((i+1)%5===0||i===0||i===nd-1||(a[i+1]==null&&i<nd-1&&a[i]!=null))?(Math.abs(v)>=1e6?fmt(v/1e6,2):fmt(v/1e6,3)):null);
-    const ds=dsets(ra,pa);{const li=Math.min(Math.max(lastP-mS,-1),nd-1),acL=li>=0?ra[li]:null;if(acL>0&&li<nd-1){const av=acL/(li+1),pr=Array(nd).fill(null),dkp=document.documentElement.dataset.theme!=='light',pcol=dkp?'#b388ff':'#7b2fd6';for(let i=li;i<nd;i++)pr[i]=av*(i+1);ds.push({label:'Projeção '+MS[m]+'/'+y,data:pr,borderColor:pcol,backgroundColor:pcol,borderDash:[7,4],borderWidth:3.2,pointRadius:2.5,pointBackgroundColor:pcol,pointBorderColor:pcol,pointHoverRadius:5,tension:0,fill:false,lbl:true,lblSize:12,lblColor:pcol,lblText:pr.map((v,i)=>i===nd-1?(Math.abs(v)>=1e6?fmt(v/1e6,2):fmt(v/1e6,3)):null),noglow:true,order:0})}}
+    const ds=dsets(ra,pa);{const li=Math.min(Math.max(lastP-mS,-1),nd-1),acL=li>=0?ra[li]:null;if(acL>0&&li<nd-1){const av=acL/(li+1),pr=Array(nd).fill(null),dkp=document.documentElement.dataset.theme!=='light',pcol=dkp?'#b388ff':'#7b2fd6';for(let i=li;i<nd;i++)pr[i]=av*(i+1);ds.push({label:'Projeção '+MS[m]+'/'+y,data:pr,borderColor:pcol,backgroundColor:pcol,borderDash:[7,4],borderWidth:3.2,pointRadius:2.5,pointBackgroundColor:pcol,pointBorderColor:pcol,pointHoverRadius:5,tension:0,fill:false,lbl:true,lblSize:12,lblColor:pcol,lblText:pr.map((v,i)=>i===nd-1?(Math.abs(v)>=1e6?fmt(v/1e6,2):fmt(v/1e6,3)):null),noglow:true,order:0});{const dl=new Date(lastP*D);pjNote='<div style="color:'+pcol+';font-weight:700"><b>Nota 1:</b> Os valores da Projeção irão mudar conforme a Produção média acumulada; com a produção até a data de hoje '+pad(dl.getUTCDate())+'/'+pad(dl.getUTCMonth()+1)+', iremos encerrar o mês com '+fmt(pr[nd-1]/1e6,2)+' Mm³.</div>'}}}
     {const pS=U(y-1,m,1),pn=new Date(Date.UTC(y-1,m+1,0)).getUTCDate(),yv=[];let ay=0,any=false;for(let d=1;d<=nd;d++){const n=pS+d-1;if(d<=pn&&P.has(n)){ay+=P.get(n).tot||0;any=true;yv.push(ay)}else yv.push(d<=pn&&any?ay:null)}}
     ds[0].pointRadius=3;ds[1].pointRadius=2;ds[0].tension=.2;ds[1].tension=.2;ds[0].lblText=lt(ra);ds[1].lblText=lt(pa);
     const o2=JSON.parse(JSON.stringify(opt));o2.scales.y.ticks={callback:v=>v<0?'':cpm(v)};o2.scales.y.afterDataLimits=opt.scales.y.afterDataLimits;o2.scales.y.beginAtZero=true;o2.scales.y.grace='12%';o2.scales.x.ticks={maxRotation:0,autoSkip:false};o2.plugins.tooltip=opt.plugins.tooltip;o2.layout={padding:{top:18,right:10,bottom:20}};o2.scales.x.offset=true;o2.scales.x.grid={display:false};
@@ -1787,7 +1787,7 @@ function drawFlow(r){
         if(k>0){g.strokeStyle=dk?'rgba(255,255,255,.28)':'rgba(0,0,0,.28)';g.setLineDash([4,4]);g.lineWidth=1;g.beginPath();g.moveTo(x0,a.top);g.lineTo(x0,a.bottom);g.stroke();g.setLineDash([])}
         g.fillStyle=dk?'rgba(255,255,255,.55)':'rgba(0,0,0,.5)';g.font='600 11px sans-serif';g.textAlign='center';if(x1-x0>46)g.fillText('Sem '+(k+1),(x0+x1)/2,c.height-6)});
       g.restore()}};
-    {const nt=$('#c1Nt');if(nt)nt.innerHTML=''}setL(ds);lgO(o2);mk('c1',{type:'line',data:{labels:lb,datasets:ds},options:o2,plugins:[wkp]});return;
+    {const nt=$('#c1Nt');if(nt)nt.innerHTML=pjNote}setL(ds);lgO(o2);mk('c1',{type:'line',data:{labels:lb,datasets:ds},options:o2,plugins:[wkp]});return;
   }
   /* A: acumulado mês a mês */
   const lm=last>=U(y,0,1)?new Date(Math.min(last,U(y,11,31))*D).getUTCMonth():-1,ra=[],pa=[];
