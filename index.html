@@ -669,7 +669,7 @@ function applyDocs(docs){
   if(cur()&&!S.y)defaults();
   render();
 }
-function loadLocalData(){const docs=[];['p','b','l','j','c'].forEach(k=>{try{JSON.parse(localStorage.getItem('gv_'+k)||'[]').forEach(x=>docs.push(x))}catch(e){}});applyDocs(docs)}
+function loadLocalData(){const docs=[];['p','b','l','j','c','q','k','o'].forEach(k=>{try{JSON.parse(localStorage.getItem('gv_'+k)||'[]').forEach(x=>docs.push(x))}catch(e){}});applyDocs(docs)}
 const MN=['janeiro','fevereiro','marco','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 function parseProj(ws,nm){return parseProjD(ws)||toDaily(parseProjM(ws,nm))}
 function parseProjD(ws){
@@ -885,7 +885,8 @@ const rng=(map,a,b)=>{const o=[];for(let n=a;n<=b;n++){const r=map.get(n);if(r)o
 /* ---------- indicadores ---------- */
 function pst(a,b){
   const rs=rng(P,a,b),sm=k=>rs.reduce((t,r)=>t+r[k],0),c=rs.filter(r=>r.ch4>0);
-  return{tot:sm('tot'),vei:sm('vei'),ind:sm('ind'),media:rs.length?sm('tot')/rs.length:null,ch4:c.length?c.reduce((t,r)=>t+r.ch4,0)/c.length:null,oc:rs.flatMap(r=>r.oc),n:rs.length};
+  let lp=-1e9;for(let n=a;n<=b;n++){const r=P.get(n);if(r&&r.tot>0)lp=n}const rm=lp<-1e8?rs:rng(P,a,Math.min(b,lp));
+  return{tot:sm('tot'),vei:sm('vei'),ind:sm('ind'),media:rm.length?rm.reduce((t,r)=>t+r.tot,0)/rm.length:null,ch4:c.length?c.reduce((t,r)=>t+r.ch4,0)/c.length:null,oc:rs.flatMap(r=>r.oc),n:rs.length};
 }
 function lst(a,b){
   const rs=rng(Lg,a,b),by={};let tot=0,dias=0;
