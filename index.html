@@ -491,6 +491,14 @@ summary{cursor:pointer;font-weight:600}
     </div>
     <div class="secw" id="sec-ocorrencias"><h2 class="st">Fatos Relevantes</h2>
       <div class="ockpis" id="ocK"></div>
+      <div class="card ocsec" id="ocCcCard">
+        <div class="och"><div><h3 id="ocCcT">Carta de Controle · Hora de Início das Paradas</h3><p class="muted" id="ocCcS"></p></div></div>
+        <div class="oclg" id="ocCcLg"></div>
+        <div class="ch" style="height:300px"><canvas id="ocCc"></canvas></div>
+        <div class="ockpis" id="ocCcK"></div>
+        <div class="ksec" id="ocCcMT" style="margin-top:12px">Principais acontecimentos dentro do intervalo</div>
+        <div class="ch" style="height:210px"><canvas id="ocCcM"></canvas></div>
+      </div>
       <div class="ksec" id="ocOrgT">Origens das Paradas</div>
       <div class="ocorg" id="ocOrg"></div>
       <div class="card ocsec">
@@ -1080,7 +1088,7 @@ function drawOc(){
   if(!P)return;
   const all=ocAll(),days=ocDays(all),ms=[...new Set(days.map(r=>r[0].slice(0,7)))].sort();
   OCS.dr=ocFilter(days);OCS.or=ocFilter(all);
-  ocKpis();ocCombo();ocTl();try{drawOrg()}catch(e){console.error(e)}
+  ocKpis();ocCombo();try{ocCarta()}catch(e){console.error(e)}ocTl();try{drawOrg()}catch(e){console.error(e)}
 }
 function ocKpis(){
   const dr=OCS.dr,or=OCS.or,h=or.reduce((a,r)=>a+r[1],0),pr=dr.filter(r=>r[1]!=null),prod=pr.reduce((a,r)=>a+r[1],0);
@@ -1105,6 +1113,43 @@ const ocLbl={id:'ocLbl',afterDatasetsDraw(c){
   mh.data.forEach((el,i)=>{const v=c.data.datasets[c.data.datasets.length-1].data[i];if(!v)return;g.fillStyle=cv('--ocr');g.textBaseline='bottom';g.fillText(fmt(v,1)+' h',el.x,el.y-3)});
   g.restore();
 }};
+
+function ocCarta(){
+  const ano=S.per==='ano',card=$('#ocCcCard');if(!card)return;
+  const rows=OCS.or.filter(r=>r[6]!=null&&typeof r[6]==='number');
+  const per=ano?'Ano '+S.y+(S.am?' · até '+MS[S.am-1]:''):mlab(S.y+'-'+pad(S.m));
+  $('#ocCcS').textContent=per+' · hora em que cada parada começou · '+rows.length+' ocorrências com horário';
+  const lg=$('#ocCcLg'),K=$('#ocCcK');
+  if(rows.length<4){lg.innerHTML='';K.innerHTML='<p class="muted">Poucas ocorrências com hora de início neste período (mínimo 4) para montar a carta de controle.</p>';$('#ocCcMT').hidden=true;$('#ocCcM').parentElement.hidden=true;if(CH.ocCc){CH.ocCc.destroy();delete CH.ocCc}return}
+  $('#ocCcMT').hidden=false;$('#ocCcM').parentElement.hidden=false;
+  const hs=rows.map(r=>r[6]).sort((a,b)=>a-b),med=a=>{const n=a.length,m=n>>1;return n%2?a[m]:(a[m-1]+a[m])/2};
+  const md=med(hs),mad=Math.max(1,med(hs.map(h=>Math.abs(h-md)).sort((a,b)=>a-b))),LO=Math.max(0,md-mad),HI=Math.min(24,md+mad);
+  const hm=h=>pad(Math.floor(h))+'h'+pad(Math.round((h%1)*60)%60),inn=r=>r[6]>=LO&&r[6]<=HI;
+  const dk=document.documentElement.dataset.theme!=='light',red=dk?'#ff5a6e':'#e5192c',blue=dk?'#6aa6ff':'#3b6fd4',ink=cv('--ink'),mut=cv('--muted'),ln=cv('--line');
+  const y0=ano?Date.UTC(S.y,0,1)/D:Date.UTC(S.y,S.m-1,1)/D,nd=ano?365:Math.max(1,...OCS.dr.map(r=>+r[0].slice(8)),...OCS.or.map(r=>+r[0].slice(8)));
+  const xv=r=>i2n(r[0])-y0+r[6]/24,pts=rows.map(r=>({x:xv(r),y:r[6]}));
+  const dl=x=>{const t=new Date((y0+Math.floor(x))*D);return pad(t.getUTCDate())+'/'+pad(t.getUTCMonth()+1)};
+  lg.innerHTML='<span><i class="g" style="background:'+blue+'"></i><b>Hora de início da parada</b></span><span><i class="g" style="background:'+ink+'"></i><b>Mediana '+hm(md)+'</b></span><span><i class="r" style="background:'+red+'"></i><b>Intervalo '+hm(LO)+' – '+hm(HI)+'</b> (mediana ± '+hm(mad).replace('h','h')+')</span><span><b style="color:'+red+'">○</b> Evento isolado</span>';
+  const ins=rows.filter(inn),out=rows.filter(r=>!inn(r)),sh=a=>a.reduce((x,r)=>x+r[1],0);
+  const kc=(l,v,c)=>`<div class="card okc ${c}"><div class="ol">${l}</div><div class="ov"><span>${v}</span></div></div>`;
+  K.innerHTML='';
+  const lab={id:'ccl',afterDatasetsDraw(c){const g=c.ctx,a=c.chartArea,y=c.scales.y;g.save();g.font='600 11px sans-serif';g.textAlign='right';g.fillStyle=red;g.fillText('Limite superior '+hm(HI),a.right-4,y.getPixelForValue(HI)-5);g.fillText('Limite inferior '+hm(LO),a.right-4,y.getPixelForValue(LO)+13);g.fillStyle=ink;g.fillText('Mediana '+hm(md),a.right-4,y.getPixelForValue(md)-5);
+    c.getDatasetMeta(0).data.forEach((e,i)=>{if(!inn(rows[i])){g.beginPath();g.strokeStyle=red;g.lineWidth=1.5;g.arc(e.x,e.y,8,0,7);g.stroke()}});g.restore()}};
+  mk('ocCc',{type:'line',data:{datasets:[
+    {data:pts,borderColor:blue,borderWidth:1.5,pointRadius:4,pointBackgroundColor:rows.map(r=>inn(r)?blue:red),pointBorderColor:rows.map(r=>inn(r)?blue:red),tension:0,noglow:true},
+    {data:[{x:0,y:md},{x:nd,y:md}],borderColor:ink,borderWidth:2,pointRadius:0,noglow:true},
+    {data:[{x:0,y:HI},{x:nd,y:HI}],borderColor:red,borderWidth:2,borderDash:[7,5],pointRadius:0,noglow:true},
+    {data:[{x:0,y:LO},{x:nd,y:LO}],borderColor:red,borderWidth:2,borderDash:[7,5],pointRadius:0,noglow:true}]},
+    plugins:[lab],options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{filter:i=>i.datasetIndex===0,callbacks:{title:i=>dl(i[0].parsed.x),label:c=>'Início '+hm(c.parsed.y)+' · '+fmt(rows[c.dataIndex][1],2)+' h parada · '+rows[c.dataIndex][2]}}},
+    scales:{y:{min:0,max:24,ticks:{stepSize:4,color:mut,callback:v=>pad(v)+'h'},grid:{color:ln}},x:{type:'linear',min:0,max:nd,ticks:{color:mut,stepSize:ano?30.4375:1,autoSkip:false,maxRotation:0,callback:v=>ano?MS[Math.min(11,Math.round(v/30.4375))]:(v<nd?String(v+1):'')},grid:{display:true,color:ln}}}}});
+  const g=new Map();ins.forEach(r=>{const k=r[2]||'Não informado',o=g.get(k)||{h:0,n:0};o.h+=r[1];o.n++;g.set(k,o)});
+  const C=[...g.entries()].sort((a,b)=>b[1].h-a[1].h).slice(0,8);
+  const nm=k=>k.toLowerCase().replace(/^falha de /,'Falha de ').replace(/^./,c=>c.toUpperCase());
+  $('#ocCcMT').textContent='Principais acontecimentos dentro do intervalo '+hm(LO)+' – '+hm(HI)+' ('+ins.length+' ocorrências · '+fmt(sh(ins),1)+' h)';
+  const lb2={id:'ccm',afterDatasetsDraw(c){const g2=c.ctx;g2.save();g2.font='600 11px sans-serif';g2.textBaseline='middle';g2.fillStyle=ink;c.getDatasetMeta(0).data.forEach((e,i)=>g2.fillText(fmt(C[i][1].h,1)+' h · '+C[i][1].n+' ocorr.',e.x+6,e.y));g2.restore()}};
+  mk('ocCcM',{type:'bar',data:{labels:C.map(x=>nm(x[0])),datasets:[{data:C.map(x=>x[1].h),backgroundColor:C.map((_,i)=>['#7b2fd6','#f2a600','#3b6fd4','#12a66b','#d4537e','#888','#888','#888'][i]),borderRadius:3,noglow:true}]},
+    plugins:[lb2],options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,layout:{padding:{right:100}},plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{ticks:{color:mut,callback:v=>v+' h'},grid:{color:ln}},y:{ticks:{color:mut,font:{size:11}},grid:{display:false}}}}});
+}
 function ocCombo(){
   const dd=OCS.dr,ms=[...new Set(dd.map(r=>r[0].slice(0,7)))].sort(),ano=S.per==='ano';
   let ym=S.y+'-'+pad(S.m);
