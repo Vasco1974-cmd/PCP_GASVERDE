@@ -369,6 +369,7 @@ summary{cursor:pointer;font-weight:600}
 #info{display:none!important}
 .kcd .mm.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}#kEf .kcd .mm.three b{font-size:.82rem}
 .seg{display:inline-flex;margin:8px 0 2px;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{border:0;background:transparent;color:var(--ink);padding:6px 14px;font:600 .78rem Sora,sans-serif;cursor:pointer}.seg button.on{background:#0f7a55;color:#fff}
+.kupd{font-size:.68rem;font-weight:500;color:#e5192c;text-align:center;margin-top:8px}html:not([data-theme="light"]) .kupd{color:#ff6b7a}
 </style>
 </head>
 <body>
@@ -917,7 +918,7 @@ function kpis2(el,list){
   $(el).innerHTML=list.map(([l,u,c,p,o,y,j])=>{
     o=o||{};
     if(o.mm){const q=v=>v==null?null:v/1e6;c=q(c);p=q(p);y=q(y);if(j)j=Object.assign({},j,{v:q(j.v),full:q(j.full)});o=Object.assign({},o,{d:2});u='Mm³'}
-    const ft=o.foot?`<div class="kh kfull">${o.foot}</div>`:'';
+    const ft=o.foot?`<div class="kh kfull"${o.fm?' style="font-size:.68rem;font-weight:400;opacity:.65"':''}>${o.foot}</div>`:'';
     const big=o.txt!=null?esc(o.txt):fmt(c,o.d||0);
     const one=ano&&!o.two,cols=[];
     if(!one)cols.push(cell('Ano '+(S.y-1),y,c,o));
@@ -1894,10 +1895,12 @@ function prMA(E,mo){
   const t=new Date(E*D),y=t.getUTCFullYear(),m=t.getUTCMonth(),d=t.getUTCDate(),U=(a,b,c)=>Date.UTC(a,b,c)/D;
   const hp=[...Q.values()].some(o=>o.pr>0),K=kpMap(),gv=n=>{if(hp){const o=Q.get(n);return o&&o.pr>0?o.pr:null}const o=P&&P.get(n),k=K&&K.get(n);return o&&k&&o.tot>0&&k.ef>0?o.tot/(k.ef/100):null};
   const ss=(a,b)=>{let v=0,k=0;for(let n=a;n<=b;n++){const x=gv(n);if(x>0){v+=x;k++}}return k?v:null};
+  {let lg=-1e9;for(let n=E;n>E-400;n--){if(gv(n)>0){lg=n;break}}if(lg>-1e8&&E>lg&&lg>=Date.UTC(y,m,1)/D){return prMA(lg,mo)}}
   if(mo){const mS=U(y,m,1),el=E-mS,pS=U(y,m-1,1),yS=U(y-1,m,1);return{c:ss(mS,E),p:ss(pS,Math.min(U(y,m,0),pS+el)),y:ss(yS,Math.min(U(y-1,m+1,0),yS+el)),l:MS[m]+'/'+y}}
   return{c:ss(U(y,0,1),E),p:m>0?ss(U(y,0,1),U(y,m,1)-1):null,y:ss(U(y-1,0,1),U(y-1,m,d)),l:'Jan'+(m>0?'–'+MS[m]:'')+'/'+y}
 }
 function fldMA(E,mo,key){
+  {let lk=-1e9;P.forEach((o,n)=>{if(o[key]>0&&n>lk)lk=n});const q=new Date(E*D);if(lk>-1e8&&E>lk&&lk>=Date.UTC(q.getUTCFullYear(),q.getUTCMonth(),1)/D)E=lk}
   const t=new Date(E*D),y=t.getUTCFullYear(),m=t.getUTCMonth(),d=t.getUTCDate(),U=(a,b,c)=>Date.UTC(a,b,c)/D;
   const ss=(a,b)=>{let v=0,k=0;for(let n=a;n<=b;n++){const o=P.get(n);if(o&&o[key]>0){v+=o[key];k++}}return k?v:null};
   if(mo){const mS=U(y,m,1),el=E-mS,pS=U(y,m-1,1),yS=U(y-1,m,1);return{c:ss(mS,E),p:ss(pS,Math.min(U(y,m,0),pS+el)),y:ss(yS,Math.min(U(y-1,m+1,0),yS+el)),l:MS[m]+'/'+y}}
@@ -1907,6 +1910,7 @@ function fldHtml(t,u,f,d){
   const q=f.c==null?'—':fmt(f.c,d);
   return `<div class="card kpi2 bio qdd qsp"><div class="kl">${t}</div><div class="kb">${q} <small>${u}</small></div><div class="kp">${f.l}</div><div class="kc"><div><div class="kh">Ano ${S.y-1}</div><div class="kr"><span>${f.y==null?'—':fmt(f.y,d)}</span>${f.c!=null&&f.y!=null?delta(f.c,f.y):''}</div></div><div><div class="kh">Anterior</div><div class="kr"><span>${f.p==null?'—':fmt(f.p,d)}</span>${f.c!=null&&f.p!=null?delta(f.c,f.p):''}</div></div></div></div>`}
 function realMA(E){
+  {const mS0=n=>{const q=new Date(n*D);return Date.UTC(q.getUTCFullYear(),q.getUTCMonth(),1)/D};let lp=-1e9;P.forEach((o,n)=>{if(o.tot>0&&n>lp)lp=n});if(lp>-1e8&&E>lp&&lp>=mS0(E))E=lp}
   const t=new Date(E*D),y=t.getUTCFullYear(),m=t.getUTCMonth(),d=t.getUTCDate(),U=(a,b,c)=>Date.UTC(a,b,c)/D;
   const f0=Math.min(...P.keys()),ss=(a,b)=>{if(a<f0)return null;const rs=rng(P,a,b);return rs.length?rs.reduce((x,o)=>x+o.tot,0):null};
   const mS=U(y,m,1),el=E-mS,cap=(s,e)=>Math.min(e,s+el),pS=U(y,m-1,1),yS=U(y-1,m,1);
@@ -1917,13 +1921,26 @@ function realMA(E){
     ja:PJ?{v:psum(U(y,0,1),E,'tot'),full:psum(U(y,0,1),U(y,11,31),'tot'),fl:'Ano completo'}:null
   };
 }
+function updFoot(){
+  const el=$('#kp');if(!el)return;
+  const t=new Date(),td=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/D,lastOf=(m,f)=>{let l=-1e9;if(m)m.forEach((o,n)=>{if(f(o)&&n>l)l=n});return l<-1e8?null:l};
+  const Q=qddMap(),hpr=Q&&[...Q.values()].some(o=>o.pr>0);
+  const src={'BIOGÁS':lastOf(Q,o=>o.gv>0||o.rg>0),'METANO':hpr?lastOf(Q,o=>o.pr>0):lastOf(Q,o=>o.ch4>0),'BIOMETANO':lastOf(P,o=>o.tot>0),'CO₂ (TON)':lastOf(P,o=>o.co2>0),'ENERGIA GERADA (MWH)':lastOf(P,o=>o.en>0)};
+  [...el.children].forEach(c=>{
+    const l=c.querySelector('.kl,h3,.kt'),k=l?l.textContent.trim().toUpperCase():'';if(!(k in src))return;
+    c.querySelectorAll('.kupd').forEach(x=>x.remove());
+    const lu=src[k],ok=lu!=null&&lu>=td-1,d=document.createElement('div');d.className='kupd';
+    d.textContent=ok?'Atualizado em: '+isoBR(n2i(lu)).slice(0,5):'Não atualizado';c.appendChild(d);
+  });
+}
 function drawProd(r,lb,nm,pl){
   const c=pst(r.s,r.ce),p=pst(r.ps,r.cpe),yy=r.ys!=null?pst(r.ys,r.cye):null,Y=k=>yy&&yy.n?yy[k]:null;
   const ma=realMA(r.ce),ba=bacum(r),jd=PJ?(v=>v==null?null:{v:v/(r.ce-r.s+1)})(psum(r.s,r.ce,'tot')):null;
   const mo=S.per!=='ano',mm=mo?ma.m:ma.a,mj=mo?ma.jm:ma.ja;
-  kpis2('#kp',[['BIOMETANO','m³',mm.c,mm.p,{two:1,pn:mm.l,mm:1,foot:c.media!=null?'Média diária: '+fmt(c.media,0)+' m³/dia':''},mm.y,mj]]);
+  kpis2('#kp',[['BIOMETANO','m³',mm.c,mm.p,{two:1,pn:mm.l,mm:1},mm.y,mj]]);
   {const qa=qddAcc(r,mo),kpEl=$('#kp');if(qa){kpEl.insertAdjacentHTML('afterbegin',qddHtml(qa));const pm=prMA(r.ce,mo);let sp=0;if(pm&&pm.c!=null){sp=1;const dl=(a,b)=>a>0?`<span class="dl ${b>=a?'pos':'neg'}">${b>=a?'▲':'▼'} ${fmt((b/a-1)*100,1)}%</span>`:'';kpEl.children[0].insertAdjacentHTML('afterend',`<div class="card kpi2 bio qdd qsp"><div class="kl">METANO</div><div class="kb">${fmt(pm.c/1e6,2)} <small>Mm³</small></div><div class="kp">${pm.l}</div><div class="kc"><div><div class="kh">Ano ${S.y-1}</div><div class="kr"><span>${pm.y==null?'—':fmt(pm.y/1e6,2)}</span>${delta(pm.c,pm.y)}</div></div><div><div class="kh">Anterior</div><div class="kr"><span>${pm.p==null?'—':fmt(pm.p/1e6,2)}</span>${delta(pm.c,pm.p)}</div></div></div></div>`)}kpEl.className='kpis k2 n'+kpEl.children.length+(sp?' wsp':'')}}
   {const kpEl=$('#kp'),co=fldMA(r.ce,mo,'co2'),en=fldMA(r.ce,mo,'en');let h='';if(P.size&&Math.max(...[...P.values()].map(o=>(o.co2||0)+(o.en||0)))>0){h+=fldHtml('CO₂ (Ton)','Ton',{c:co.c==null?null:co.c/1e3,p:co.p==null?null:co.p/1e3,y:co.y==null?null:co.y/1e3,l:co.l},1)+fldHtml('ENERGIA GERADA (MWh)','MWh',en,1)};if(h){kpEl.insertAdjacentHTML('beforeend',h);kpEl.className='kpis k2 n'+kpEl.children.length+' wsp'+(kpEl.children.length>4?' w6':'')}}
+  try{updFoot()}catch(e){console.error(e)}
   drawFlow(r);
   drawRP(r,lb);
   drawCE(r);
