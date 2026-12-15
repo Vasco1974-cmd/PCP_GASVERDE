@@ -979,9 +979,10 @@ function kpis2(el,list){
     const ft=o.foot?`<div class="kh kfull"${o.fm?' style="font-size:.68rem;font-weight:400;opacity:.65"':''}>${o.foot}</div>`:'';
     const big=o.txt!=null?esc(o.txt):fmt(c,o.d||0);
     const one=ano&&!o.two,cols=[];
+    if(o.split)o.split.forEach(x=>cols.push(`<div><div class="kh">${x.h}</div><div class="kr"><span>${x.v==null?'—':fmt(x.v,0)}</span><span class="dl neu">${x.pc==null?'—':fmt(x.pc,1)+'%'}</span></div></div>`));else{
     if(!one&&!o.noy)cols.push(cell('Ano '+(S.y-1),y,c,o));
     cols.push(cell(one?'Ano '+(S.y-1):'Anterior',p,c,o));
-    if(j&&j.v!=null)cols.push(cell('Projetado',j.v,c,o));
+    if(j&&j.v!=null)cols.push(cell('Projetado',j.v,c,o));}
     const cmp=o.nodelta?`<div class="kn">${esc(o.sub||'')}</div>`:`<div class="kc n${cols.length}">${cols.join('')}</div>${ft}`;
     return`<div class="card kpi2${o.cls?' '+o.cls:''}"><div class="kl">${l}</div><div class="kb">${big} <small>${u}</small></div><div class="kp">${o.pn||pn}</div>${cmp}</div>`;
   }).join('');
@@ -2235,7 +2236,8 @@ function abast(k,L){
 function drawLog(r,lb,nm,pl){
   try{drawCg(r)}catch(e){console.error(e)}
   const c=lst(r.s,r.ce),p=lst(r.ps,r.cpe),yy=r.ys!=null?lst(r.ys,r.cye):null,Y=k=>yy&&yy.n?yy[k]:null,top=Object.entries(c.by).sort((a,b)=>b[1]-a[1])[0];
-  kpis2('#kl',[['Volume carregado','m³',c.tot,p.tot,{mm:1},Y('tot')],['Média diária','m³/dia',c.media,p.media,{},Y('media')],ncCard(r),sdCard(r),vmCard(r)]);
+  const cav=Object.keys(c.by).reduce((t,k)=>/dispenser/i.test(k)?t+(c.by[k]||0):t,0),car=c.tot-cav;
+  kpis2('#kl',[['Volume carregado','m³',c.tot,p.tot,{mm:1,split:[{h:'Carreta',v:car,pc:c.tot?car/c.tot*100:null},{h:'Cavalo',v:cav,pc:c.tot?cav/c.tot*100:null}]},Y('tot')],['Média diária','m³/dia',c.media,p.media,{},Y('media')],ncCard(r),vmCard(r)]);
   let LL=null;Lg.forEach((o,n)=>{if(o.t>0&&n<=r.ce&&(LL==null||n>LL))LL=n});const dm0=n=>pad(new Date(n*D).getUTCDate())+'/'+pad(new Date(n*D).getUTCMonth()+1)+'/'+new Date(n*D).getUTCFullYear();
   const cs=Object.keys(Object.assign({},c.by,p.by)).sort((a,b)=>(c.by[b]||0)-(c.by[a]||0)).filter(k=>(c.by[k]||0)>0||(p.by[k]||0)>0);
   $('#lt').innerHTML=`<table><thead><tr><th>Cliente</th><th>${esc(nm[0])}</th><th>%</th><th>${esc(nm[1])}</th><th>Variação</th><th>Volume médio/dia (m³)</th><th>Carretas/dia (média)</th><th>Último abastecimento</th><th>Intervalo médio</th><th>Próximo abastecimento (previsão)</th></tr></thead><tbody>`+cs.map(k=>{const a=c.by[k]||0,b=p.by[k]||0,dd=rng(Lg,r.s,r.ce).filter(o=>o.c&&(o.c[k]||0)>0).length,q=LL!=null?abast(k,LL):null,dm=n=>pad(new Date(n*D).getUTCDate())+'/'+pad(new Date(n*D).getUTCMonth()+1)+'/'+new Date(n*D).getUTCFullYear(),ina=q&&q.since>60,pv=!q?'—':ina?'<span class="muted">Sem abastecimento há '+q.since+' dias</span>':q.next==null?'—':q.next<=LL&&q.since>0?'<span class="dl neg">'+dm(q.next)+' · em atraso</span>':dm(q.next);return`<tr><td>${esc(k)}</td><td>${fmt(a)}</td><td>${c.tot?fmt(a/c.tot*100,1):'—'}%</td><td>${fmt(b)}</td><td>${delta(a,b)}</td><td>${dd?fmt(a/dd,0):'—'}</td><td>${ctAvg(k,r)}</td><td>${q?dm(q.last)+(q.since>0?' <span class="muted">(há '+q.since+' d)</span>':' <span class="muted">(últ. dia)</span>'):'—'}</td><td>${q&&q.gap!=null?fmt(q.gap,1)+' dia'+(q.gap>=1.5?'s':''):'—'}</td><td>${pv}</td></tr>`}).join('')+`<tr><th>Total</th><th>${fmt(c.tot)}</th><th>100%</th><th>${fmt(p.tot)}</th><th>${delta(c.tot,p.tot)}</th><th>${c.dias?fmt(c.tot/c.dias,0):'—'}</th><th>${ctAvg('__TOTAL__',r)}</th><th></th><th></th><th></th></tr></tbody></table><p class="muted" style="margin:8px 0 0;font-size:.74rem">Último abastecimento: último dia com volume carregado até ${LL!=null?dm0(LL):'—'}. Intervalo médio: média dos intervalos entre os últimos 10 abastecimentos do cliente (a planilha traz só a data, não o horário). Previsão = último abastecimento + intervalo médio. Volume médio/dia = volume do período ÷ dias em que o cliente carregou. Carretas/dia = média de carretas (placas) diferentes que carregaram por dia, só nos dias com carregamento (vem da aba Base da planilha de KPIs; o dispenser fica fora).${LKCT?'':' <b style="color:#e5192c">Carretas/dia sem dados: carregue a Planilha KPI’s de Logística na página de Upload (a versão carregada antes não tinha a aba Base lida).</b>'}</p>`;
