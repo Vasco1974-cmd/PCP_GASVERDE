@@ -564,7 +564,7 @@ summary{cursor:pointer;font-weight:600}
       <div class="card" id="tpCard"><h2 id="tpT">CARREGAMENTO POR TIPO DE CLIENTE</h2><div class="ch" id="tpW" style="height:300px"><canvas id="tp1"></canvas></div><p class="muted" id="tpN" style="margin:6px 0 0;font-size:.78rem"></p></div>
     <div class="card" id="cgCard" style="display:none"><h2 id="cgT">PRODUÇÃO x CARREGAMENTO</h2><div class="ch" style="height:300px"><canvas id="cg1"></canvas></div><p class="muted" id="cgNt" style="margin:6px 0 0;font-size:.78rem"></p></div>
     <div class="grid">
-      <div class="card w3"><h2>Clientes: período x período anterior</h2><div class="tw" id="lt"></div></div>
+      <div class="card w3"><h2>Clientes: período x período anterior</h2><div style="margin:2px 0 8px;display:flex;align-items:center;gap:8px;font-size:.85rem"><label for="ltSel">Tipo de cliente</label><select id="ltSel" aria-label="Tipo de cliente"><option value="all">Tudo</option><option value="p">Posto</option><option value="i">Indústria</option><option value="n">NEOgás</option></select><span id="ltW" style="color:#e5192c;font-weight:700"></span></div><div class="tw" id="lt"></div></div>
     </div>
     </div>
     <div class="secw" id="lsec-kpis"><h2 class="st">KPI’s</h2>
@@ -669,9 +669,9 @@ function parseSheet(rows){
     const m=new Map(),mc=new Map();
     for(const r of rows){
       const iso=toISO(r[cD]),cl=String(r[cL]??'').trim(); if(!iso||!cl)continue; const n=i2n(iso),v=num(r[cG])||0,M=(cF&&/co2|co₂|dioxido/.test(norm(r[cF]??'')))?mc:m;
-      let o=M.get(n); if(!o){o={t:0,c:{},k:{}};M.set(n,o)}
+      let o=M.get(n); if(!o){o={t:0,c:{},k:{},y:{}};M.set(n,o)}
       o.t+=v; o.c[cl]=(o.c[cl]||0)+v;
-      if(cTp){const tp=norm(r[cTp]??''),kk=/industri/.test(tp)?'ind':/posto/.test(tp)?'gnv':'out';o.k[kk]=(o.k[kk]||0)+v}
+      if(cTp){const tp=norm(r[cTp]??''),kk=/industri/.test(tp)?'ind':/posto/.test(tp)?'gnv':'out';o.k[kk]=(o.k[kk]||0)+v;const cd=/industri/.test(tp)?'i':/posto/.test(tp)?'p':/neo/.test(tp)?'n':'x',yy=o.y[cl]||(o.y[cl]={});yy[cd]=(yy[cd]||0)+v}
     }
     return{k:'l',m,co:mc};
   }
@@ -691,7 +691,7 @@ let dbd=null;
 const META={p:null,l:null,j:null,k:null,o:null,lk:null,vd:null,pc:null,kc:null},ID={pc:'producao_co2',kc:'kpis_co2',lc:'logistica_co2',vd:'vendas',lk:'kpis_logistica',p:'producao',l:'logistica',b:'biogas',j:'projecao',o:'ocorrencias',k:'kpis',q:'qdd',c:'carregamento'};
 const enc={
   p:m=>[...m].map(([n,o])=>[n,o.tot,o.vei,o.ind,o.ch4,o.oc.map(x=>[x.u,x.t]),o.co2||0,o.en||0]),
-  l:m=>[...m].map(([n,o])=>[n,o.t,Object.fromEntries(Object.entries(o.c).filter(e=>e[1])),o.k||{}]),
+  l:m=>[...m].map(([n,o])=>[n,o.t,Object.fromEntries(Object.entries(o.c).filter(e=>e[1])),o.k||{},o.y||{}]),
   b:m=>[...m].map(([n,o])=>[n,o.a,o.b,o.gv==null?null:o.gv,o.ch4==null?null:o.ch4,o.n2==null?null:o.n2,o.pr==null?null:o.pr]),
   j:m=>[...m].map(([n,o])=>[n,o.vei,o.ind,o.tot,o.bio]),
   o:m=>m,
@@ -710,7 +710,7 @@ const dec={
   kc:a=>{const g=new Map();a.forEach(([n,r])=>{if(!g.has(n))g.set(n,[]);g.get(n).push(r)});return[...g].map(([n,r])=>({n,r}))},
   lk:a=>{const g=new Map();a.forEach(([n,r])=>{if(!g.has(n))g.set(n,[]);g.get(n).push(r)});return[...g].map(([n,r])=>({n,r}))},
   p:a=>new Map(a.map(([n,tot,vei,ind,ch4,oc,co2,en])=>[n,{tot,vei,ind,ch4,oc:oc.map(([u,t])=>({u,t,g:tag(t)})),co2:co2||0,en:en||0}])),
-  l:a=>new Map(a.map(([n,t,c,k])=>[n,{t,c,k:k||{}}])),
+  l:a=>new Map(a.map(([n,t,c,k,y])=>[n,{t,c,k:k||{},y:y||{}}])),
   b:a=>new Map(a.map(([n,x,y,g,c,n2,pr])=>[n,{a:x,b:y,gv:g,ch4:c,n2:n2==null?null:n2,pr:pr==null?null:pr}])),
   j:a=>{if(a.length&&typeof a[0][0]==='string')return toDaily(new Map(a.map(([k,vei,ind,tot])=>[k,{vei,ind,tot}])));return new Map(a.map(([n,vei,ind,tot,bio])=>[n,{vei,ind,tot,bio}]))},
   o:a=>a,
@@ -1492,7 +1492,7 @@ function kpiCompute(map,Y,lim){
   const f=a=>({ef:a.en?a.es/a.en/100:(a.th?a.tb/a.th:null),pd:a.qn?a.qs/a.qn/100:null,rd:a.rn?a.rs/a.rn:(a.rb?a.rm/a.rb:null),cs:a.cn2?a.cs2/a.cn2:(a.rm?a.rb/a.rm:null),pu:a.pn?a.pb/a.pn:null,cf:a.pn?a.ok/a.pn:null,n2:a.nn?a.ns/a.nn/100:null,pt:a.tn?a.ts/a.tn:null});
   return{yrs,m:mo.map(r=>r.map(f)),mc:mo2.map(r=>r.map(f)),y:yr.map(f),cur:lm,partial:dy.length?last<Date.UTC(ly,lm+1,0)/D:false,n:days.length,first:days[0],last:lastAll,src:(KP&&KP.size?(META.k&&META.k.f)||'planilha de KPI’s':'planilha de Produção (aba Real)')};
 }
-let KQ='pu',KE='ef',KD='d1',CE2='te';document.addEventListener('change',e=>{if(e.target.name==='co2e'){CE2=e.target.value;if(S.page==='co2')render()}});
+let KQ='pu',KE='ef',KD='d1',CE2='te';document.addEventListener('change',e=>{if(e.target.id==='ltSel'&&S.page==='logistica')render()});document.addEventListener('change',e=>{if(e.target.name==='co2e'){CE2=e.target.value;if(S.page==='co2')render()}});
 function mbCalc(a,b){
   const Q=qddMap();if(!Q||!P||a==null||b==null)return null;let n=0,e=0,pg=0,re=0;
   for(let d=a;d<=b;d++){const q=Q.get(d),r=P.get(d);if(q&&r&&q.rg>1000&&q.pr>0&&r.tot>0){n++;e+=q.rg;pg+=q.pr;re+=r.tot}}
@@ -2446,8 +2446,14 @@ function drawLog(r,lb,nm,pl){
     hc?['Carregamento CO₂','m³',cc.tot,cp.n?cp.tot:null,{noy:1,rows:[{h:'Média diária',u:'m³/dia',v:cc.media,p:cp.media},{h:'Qtd. de carregamentos',u:'cargas',v:null,p:null},{h:'Volume médio por carga',u:'m³/carga',v:null,p:null}]}]
     :['Carregamento CO₂','m³',null,null,{txt:'—',nodelta:1,sub:'Sem lançamentos de carregamento de CO₂ ainda',rows:[{h:'Média diária',u:'m³/dia',v:null,p:null},{h:'Qtd. de carregamentos',u:'cargas',v:null,p:null},{h:'Volume médio por carga',u:'m³/carga',v:null,p:null}]}]]);
   let LL=null;Lg.forEach((o,n)=>{if(o.t>0&&n<=r.ce&&(LL==null||n>LL))LL=n});const dm0=n=>pad(new Date(n*D).getUTCDate())+'/'+pad(new Date(n*D).getUTCMonth()+1)+'/'+new Date(n*D).getUTCFullYear();
-  const cs=Object.keys(Object.assign({},c.by,p.by)).sort((a,b)=>(c.by[b]||0)-(c.by[a]||0)).filter(k=>(c.by[k]||0)>0||(p.by[k]||0)>0);
-  $('#lt').innerHTML=`<table><thead><tr><th>Cliente</th><th>${esc(nm[0])}</th><th>%</th><th>${esc(nm[1])}</th><th>Variação</th><th>Volume médio/dia (m³)</th><th>Carretas/dia (média)</th><th>Último abastecimento</th><th>Intervalo médio</th><th>Próximo abastecimento (previsão)</th></tr></thead><tbody>`+cs.map(k=>{const a=c.by[k]||0,b=p.by[k]||0,dd=rng(Lg,r.s,r.ce).filter(o=>o.c&&(o.c[k]||0)>0).length,q=LL!=null?abast(k,LL):null,dm=n=>pad(new Date(n*D).getUTCDate())+'/'+pad(new Date(n*D).getUTCMonth()+1)+'/'+new Date(n*D).getUTCFullYear(),ina=q&&q.since>60,pv=!q?'—':ina?'<span class="muted">Sem abastecimento há '+q.since+' dias</span>':q.next==null?'—':q.next<=LL&&q.since>0?'<span class="dl neg">'+dm(q.next)+' · em atraso</span>':dm(q.next);return`<tr><td>${esc(k)}</td><td>${fmt(a)}</td><td>${c.tot?fmt(a/c.tot*100,1):'—'}%</td><td>${fmt(b)}</td><td>${delta(a,b)}</td><td>${dd?fmt(a/dd,0):'—'}</td><td>${ctAvg(k,r)}</td><td>${q?dm(q.last)+(q.since>0?' <span class="muted">(há '+q.since+' d)</span>':' <span class="muted">(últ. dia)</span>'):'—'}</td><td>${q&&q.gap!=null?fmt(q.gap,1)+' dia'+(q.gap>=1.5?'s':''):'—'}</td><td>${pv}</td></tr>`}).join('')+`<tr><th>Total</th><th>${fmt(c.tot)}</th><th>100%</th><th>${fmt(p.tot)}</th><th>${delta(c.tot,p.tot)}</th><th>${c.dias?fmt(c.tot/c.dias,0):'—'}</th><th>${ctAvg('__TOTAL__',r)}</th><th></th><th></th><th></th></tr></tbody></table><p class="muted" style="margin:8px 0 0;font-size:.74rem">Último abastecimento: último dia com volume carregado até ${LL!=null?dm0(LL):'—'}. Intervalo médio: média dos intervalos entre os últimos 10 abastecimentos do cliente (a planilha traz só a data, não o horário). Previsão = último abastecimento + intervalo médio. Volume médio/dia = volume do período ÷ dias em que o cliente carregou. Carretas/dia = média de carretas (placas) diferentes que carregaram por dia, só nos dias com carregamento (vem da aba Base da planilha de KPIs; o dispenser fica fora).${LKCT?'':' <b style="color:#e5192c">Carretas/dia sem dados: carregue a Planilha KPI’s de Logística na página de Upload (a versão carregada antes não tinha a aba Base lida).</b>'}</p>`;
+  const hasTy=(()=>{let h=false;Lg.forEach(o=>{if(o.y&&Object.keys(o.y).length)h=true});return h})(),sel=$('#ltSel'),fl=sel?sel.value:'all',FN={all:'Tudo',p:'Posto',i:'Indústria',n:'NEOgás'};
+  {const w=$('#ltW');if(w)w.textContent=!hasTy?'Carregue novamente o Consolidado_Logistica.xls (Upload) para habilitar o filtro por tipo.':''}
+  const vt=(o,k)=>{if(!o||!o.c)return 0;if(fl==='all')return o.c[k]||0;const y=o.y&&o.y[k];if(!y||typeof y!=='object')return 0;return (y[fl]||0)+(fl==='p'?(y.g||0):0)};
+  const by=(a,b)=>{const m={};rng(Lg,a,b).forEach(o=>{if(o.c)for(const k in o.c){const v=vt(o,k);if(v)m[k]=(m[k]||0)+v}});return m};
+  const cB=fl==='all'?c.by:by(r.s,r.ce),pB=fl==='all'?p.by:by(r.ps,r.cpe);
+  const cs=Object.keys(Object.assign({},cB,pB)).sort((a,b)=>(cB[b]||0)-(cB[a]||0)).filter(k=>(cB[k]||0)>0||(pB[k]||0)>0);
+  const tA=cs.reduce((a,k)=>a+(cB[k]||0),0),tB=cs.reduce((a,k)=>a+(pB[k]||0),0),tD=rng(Lg,r.s,r.ce).filter(o=>cs.some(k=>vt(o,k)>0)).length;
+  $('#lt').innerHTML=`<table><thead><tr><th>Cliente</th><th>${esc(nm[0])}</th><th>%</th><th>${esc(nm[1])}</th><th>Variação</th><th>Volume médio/dia (m³)</th><th>Último abastecimento</th><th>Intervalo médio</th><th>Próximo abastecimento (previsão)</th></tr></thead><tbody>`+cs.map(k=>{const a=cB[k]||0,b=pB[k]||0,dd=rng(Lg,r.s,r.ce).filter(o=>vt(o,k)>0).length,q=LL!=null?abast(k,LL):null,dm=n=>pad(new Date(n*D).getUTCDate())+'/'+pad(new Date(n*D).getUTCMonth()+1)+'/'+new Date(n*D).getUTCFullYear(),ina=q&&q.since>60,pv=!q?'—':ina?'<span class="muted">Sem abastecimento há '+q.since+' dias</span>':q.next==null?'—':q.next<=LL&&q.since>0?'<span class="dl neg">'+dm(q.next)+' · em atraso</span>':dm(q.next);return`<tr><td>${esc(k)}</td><td>${fmt(a)}</td><td>${tA?fmt(a/tA*100,1):'—'}%</td><td>${fmt(b)}</td><td>${delta(a,b)}</td><td>${dd?fmt(a/dd,0):'—'}</td><td>${q?dm(q.last)+(q.since>0?' <span class="muted">(há '+q.since+' d)</span>':' <span class="muted">(últ. dia)</span>'):'—'}</td><td>${q&&q.gap!=null?fmt(q.gap,1)+' dia'+(q.gap>=1.5?'s':''):'—'}</td><td>${pv}</td></tr>`}).join('')+`<tr><th>Total${fl==='all'?'':' · '+FN[fl]}</th><th>${fmt(tA)}</th><th>${cs.length?'100%':'—'}</th><th>${fmt(tB)}</th><th>${delta(tA,tB)}</th><th>${tD?fmt(tA/tD,0):'—'}</th><th></th><th></th><th></th></tr></tbody></table><p class="muted" style="margin:8px 0 0;font-size:.74rem">Último abastecimento: último dia com volume carregado até ${LL!=null?dm0(LL):'—'}. Intervalo médio: média dos intervalos entre os últimos 10 abastecimentos do cliente (a planilha traz só a data, não o horário). Previsão = último abastecimento + intervalo médio. Volume médio/dia = volume do período ÷ dias em que o cliente carregou. O filtro usa o “Tipo de cliente” da planilha (Posto, Indústria, NEOgás); “Não informado” aparece só em “Tudo”.${!hasTy&&fl!=='all'?' <b style="color:#e5192c">Sem tipo de cliente nos dados carregados: carregue novamente o Consolidado_Logistica.xls na página de Upload.</b>':''}</p>`;
 }
 
 /* ---------- Diário de Bordo ---------- */
