@@ -547,6 +547,12 @@ summary{cursor:pointer;font-weight:600}
     <div class="grid">
       <div class="card w3"><h2 id="co2T">CO₂ (Ton)</h2><div class="ch" style="height:340px"><canvas id="co2c"></canvas></div><p class="muted" id="co2P" hidden style="margin:8px 4px 0;font-size:.78rem"></p></div>
       <div class="card w3" id="co2AcCard"><h2 id="co2AT">CO₂ acumulado (Ton)</h2><div class="ch" style="height:340px"><canvas id="co2a"></canvas></div><div id="co2AN" style="margin:8px 4px 0;font-size:.78rem;font-weight:700"></div></div>
+      <div class="kc2 w3" id="co2EvCard" style="grid-column:1/-1"><div class="card"><h3 id="co2Et">EVOLUÇÃO DIÁRIA</h3>
+        <div class="kq" id="co2e" role="radiogroup" aria-label="Indicador de CO₂" data-noexp>
+          <label><input type="radio" name="co2e" value="te" checked> CO₂ Teórico Disponível Biogás</label>
+          <label><input type="radio" name="co2e" value="tx"> Taxa de Recuperação CO₂</label>
+          <label><input type="radio" name="co2e" value="rl"> Relação CO₂/Biometano</label>
+        </div><div class="ch"><canvas id="co2ec"></canvas></div><p class="muted knote" id="co2En"></p></div></div>
     </div>
     <p class="muted" id="co2N" hidden>Sem dados de CO₂ na planilha de Produção. Carregue a planilha na página de Upload (coluna “CO₂ produzido”).</p>
     </div>
@@ -1486,7 +1492,7 @@ function kpiCompute(map,Y,lim){
   const f=a=>({ef:a.en?a.es/a.en/100:(a.th?a.tb/a.th:null),pd:a.qn?a.qs/a.qn/100:null,rd:a.rn?a.rs/a.rn:(a.rb?a.rm/a.rb:null),cs:a.cn2?a.cs2/a.cn2:(a.rm?a.rb/a.rm:null),pu:a.pn?a.pb/a.pn:null,cf:a.pn?a.ok/a.pn:null,n2:a.nn?a.ns/a.nn/100:null,pt:a.tn?a.ts/a.tn:null});
   return{yrs,m:mo.map(r=>r.map(f)),mc:mo2.map(r=>r.map(f)),y:yr.map(f),cur:lm,partial:dy.length?last<Date.UTC(ly,lm+1,0)/D:false,n:days.length,first:days[0],last:lastAll,src:(KP&&KP.size?(META.k&&META.k.f)||'planilha de KPI’s':'planilha de Produção (aba Real)')};
 }
-let KQ='pu',KE='ef',KD='d1';
+let KQ='pu',KE='ef',KD='d1',CE2='te';document.addEventListener('change',e=>{if(e.target.name==='co2e'){CE2=e.target.value;if(S.page==='co2')render()}});
 function mbCalc(a,b){
   const Q=qddMap();if(!Q||!P||a==null||b==null)return null;let n=0,e=0,pg=0,re=0;
   for(let d=a;d<=b;d++){const q=Q.get(d),r=P.get(d);if(q&&r&&q.rg>1000&&q.pr>0&&r.tot>0){n++;e+=q.rg;pg+=q.pr;re+=r.tot}}
@@ -2084,7 +2090,30 @@ function drawCo2(r){
   {let lk=-1e9;CO2M.forEach((o,n)=>{if(o.pr>0&&n>lk)lk=n});const t=new Date(),td=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/D,ok=lk>-1e8&&lk>=td-1,d=document.createElement('div');d.className='kupd';d.textContent=ok?'Atualizado em: '+isoBR(n2i(lk)).slice(0,5):'Não atualizado';$('#kco').firstElementChild.appendChild(d)}
   drawCo2New(r);
 }
+function drawCo2Ev(r){
+  const card=$('#co2EvCard'),ano=S.per==='ano',U=(a,b,c)=>Date.UTC(a,b,c)/D,te=new Date(r.ce*D),y=te.getUTCFullYear(),m=te.getUTCMonth();
+  const M={te:{n:'O que mede: Quantas toneladas de CO₂ estão disponíveis por dia no biogás que entra na planta (vazão de biogás × teor de CO₂). É o potencial máximo de recuperação.',f:v=>fmt(v,0),t:v=>fmt(v,0),u:' t/d',day:x=>x.te!=null?x.te:null,agg:g=>g.teM},
+    tx:{n:'O que mede: Quanto do CO₂ disponível no biogás foi recuperado como CO₂ líquido (produção ÷ CO₂ teórico). Quanto maior, melhor. Calculado só nos dias com produção de CO₂.',f:v=>fmt(v*100,1)+'%',t:v=>fmt(v*100,0)+'%',u:'',day:x=>x.pr>0&&x.te>0?x.pr/x.te:null,agg:g=>g.tx==null?null:g.tx/100},
+    rl:{n:'O que mede: Toneladas de CO₂ líquido produzidas para cada mil Nm³ de biometano produzido. Calculado só nos dias com produção de CO₂.',f:v=>fmt(v,2),t:v=>fmt(v,2),u:' t/mil Nm³',day:x=>x.pr>0&&x.bm>0?x.pr/(x.bm/1000):null,agg:g=>g.rl}}[CE2]||{};
+  document.querySelectorAll('#co2e input').forEach(i=>i.checked=i.value===CE2);
+  $('#co2En').textContent=M.n;$('#co2Et').textContent=ano?'EVOLUÇÃO MENSAL':'EVOLUÇÃO DIÁRIA';
+  let lb,A,B,la,lbB;
+  if(ano){
+    lb=MS;const sr=yy=>MS.map((_,i)=>{const a=U(yy,i,1),b=U(yy,i+1,0);if(b>r.ce&&yy===y&&a>r.ce)return null;const g=co2Agg(a,Math.min(b,yy===y?r.ce:b));return M.agg(g)});
+    A=sr(y);B=sr(y-1);la=String(y);lbB=String(y-1);
+  }else{
+    const nd=new Date(Date.UTC(y,m+1,0)).getUTCDate();lb=Array.from({length:nd},(_,i)=>String(i+1));
+    const sr=(yy,mm,lim)=>Array.from({length:nd},(_,i)=>{const n=U(yy,mm,i+1);if(new Date(n*D).getUTCMonth()!==((mm%12)+12)%12||n>lim)return null;const x=CO2M.get(n);return x?M.day(x):null});
+    A=sr(y,m,r.ce);B=sr(y-1,m,1e9);la=MS[m]+'/'+y;lbB=MS[m]+'/'+(y-1);
+  }
+  const has=A.some(v=>v!=null);card.hidden=!has;if(!has)return;
+  const hasB=B.some(v=>v!=null),pmo=!ano,G=cv('--g1'),Pv=cv('--cp');
+  const mkd=(label,data,col,lc)=>({label,data,borderColor:col,backgroundColor:col,pointBackgroundColor:col,borderWidth:2.4,pointRadius:3.2,tension:0,spanGaps:false,noglow:true,lbl:true,lblSize:pmo?9:10,lblFmt:M.f,lblColor:lc});
+  const ds=[];if(hasB)ds.push(mkd(lbB,B,Pv,cv('--muted')));ds.push(mkd(la,A,G,G));
+  mk('co2ec',{type:'line',data:{labels:lb,datasets:ds},options:{layout:{padding:{top:14,right:8}},plugins:{legend:{position:'bottom',labels:{color:cv('--muted'),boxWidth:10,boxHeight:10,usePointStyle:true,pointStyle:'rectRounded'}},tooltip:{callbacks:{title:it=>pmo?'Dia '+it[0].label+' de '+MS[m]:it[0].label,label:q=>' '+q.dataset.label+': '+M.f(q.parsed.y)+M.u}}},scales:{y:{suggestedMin:CE2==='tx'?0:undefined,ticks:{callback:v=>M.t(v)}},x:{grid:{display:false}}}}});
+}
 function drawCo2New(r){
+  drawCo2Ev(r);
   const U=(a,b,c)=>Date.UTC(a,b,c)/D,te=new Date(r.ce*D),y=te.getUTCFullYear(),m=te.getUTCMonth(),ano=S.per==='ano',GV='#12a66b',BL='#2b6cb0',f0=v=>fmt(v,0),nt=$('#co2P');
   const base={scales:{y:{beginAtZero:true,grace:'18%',ticks:{callback:v=>v<0?'':f0(v)}},x:{offset:true,grid:{display:false},ticks:{maxRotation:0,autoSkip:false,font:{size:ano?12:10}}}},plugins:{legend:{position:'top',labels:{color:cv('--muted'),usePointStyle:true,boxWidth:10,boxHeight:8,filter:i=>!!i.text,sort:(a,b)=>a.datasetIndex-b.datasetIndex,pointStyle:'rectRounded'}},tooltip:{filter:c=>!!c.dataset.label,callbacks:{label:c=>c.dataset.label+': '+fmt(c.parsed.y,1)+' Ton'}}}};
   const bar=(label,data)=>({type:'bar',label,data,backgroundColor:GV+'cc',borderColor:GV,borderWidth:1,borderRadius:3,barPercentage:.75,categoryPercentage:.8,noglow:true,lbl:true,lblRot:true,lblSize:ano?11:9,lblColor:cv('--ink'),lblFmt:f0,order:2});
