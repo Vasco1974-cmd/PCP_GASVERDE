@@ -672,7 +672,7 @@ function parseSheet(rows){
   if(cL&&cG){
     const m=new Map(),mc=new Map();
     for(const r of rows){
-      const iso=toISO(r[cD]),cl=String(r[cL]??'').trim(); if(!iso||!cl)continue; const n=i2n(iso),v=num(r[cG])||0,M=(cF&&/co2|co₂|dioxido/.test(norm(r[cF]??'')))?mc:m;
+      const iso=toISO(r[cD]),isC=cF&&/co2|co₂|dioxido/.test(norm(r[cF]??'')),cl=String(r[cL]??'').trim()||(isC?'(sem cliente)':''); if(!iso||!cl)continue; const n=i2n(iso),v=num(r[cG])||0,M=isC?mc:m;
       let o=M.get(n); if(!o){o={t:0,c:{},k:{},y:{},q:0};M.set(n,o)}
       o.q=(o.q||0)+1;o.t+=v; o.c[cl]=(o.c[cl]||0)+v;
       if(cTp){const tp=norm(r[cTp]??''),kk=/industri/.test(tp)?'ind':/posto/.test(tp)?'gnv':'out';o.k[kk]=(o.k[kk]||0)+v;const cd=/industri/.test(tp)?'i':/posto/.test(tp)?'p':/neo/.test(tp)?'n':'x',yy=o.y[cl]||(o.y[cl]={});yy[cd]=(yy[cd]||0)+v}
@@ -878,15 +878,15 @@ function carregarLk(file,K){
       if(K==='lk'){
         const bn=wb.SheetNames.find(q=>/^base$/i.test(q.trim()));
         if(bn){
-          const B=XLSX.utils.sheet_to_json(wb.Sheets[bn],{header:1,defval:'',raw:true}),h=(B[0]||[]).map(norm),ix=re=>h.findIndex(t=>re.test(t)),cd=ix(/^data$/),cp=ix(/^projeto$/),cl=ix(/^placa$/),ct=ix(/^tipo$/);
-          if(cd>=0&&cp>=0&&cl>=0&&ct>=0){
+          const B=XLSX.utils.sheet_to_json(wb.Sheets[bn],{header:1,defval:'',raw:true}),h=(B[0]||[]).map(norm),ix=re=>h.findIndex(t=>re.test(t)),cd0=ix(/^data/),cp0=ix(/^projeto/),cl0=ix(/placa/),ct0=ix(/^tipo/),cd=cd0>=0?cd0:0,cp=cp0>=0?cp0:2,cl=cl0>=0?cl0:3,ct=ct0>=0?ct0:4;
+          if(B.length>1){
             const g=new Map();
             for(let i=1;i<B.length;i++){const r=B[i],pl=String(r[cl]||'').trim();if(!pl||!/^carreta/i.test(String(r[ct]||'').trim()))continue;const d=r[cd];if(typeof d!=='number')continue;const dk=Math.floor(d),pj=String(r[cp]||'').trim();
               for(const q of [pj,'__TOTAL__']){const k=dk+'|'+q;let st=g.get(k);if(!st){st=new Set();g.set(k,st)}st.add(pl)}}
             const rows=[['DATA','PROJETO','CARRETAS']];g.forEach((st,k)=>{const i=k.indexOf('|');rows.push([+k.slice(0,i),k.slice(i+1),st.size])});
-            const pd=new Map();for(let i=1;i<B.length;i++){const r=B[i],pl=String(r[cl]||'').trim();if(!pl||!/^carreta/i.test(String(r[ct]||'').trim()))continue;const d=r[cd];if(typeof d!=='number')continue;const dk=Math.floor(d);pd.set(dk,(pd.get(dk)||0)+1)}
+            const cq0=ix(/qtd.*abastec/),cq=cq0>=0?cq0:(h.length>18?18:-1),pd=new Map();if(cq>=0)for(let i=1;i<B.length;i++){const r=B[i],d=r[cd],xn=typeof d==='number'?Math.floor(d):(xd(d)!=null?xd(d)+25569:null);if(xn==null||isNaN(xn))continue;const q=+String(r[cq]).replace(',','.')||0;if(q)pd.set(xn,(pd.get(xn)||0)+q)}
             out.push({n:'PlacasDia',r:[['DATA','QTD'],...[...pd]]});
-            out.push({n:'Carretas',r:rows});tx.push('Carretas/dia ('+(rows.length-1)+' registros)');
+            out.push({n:'Carretas',r:rows});tx.push('Carretas/dia ('+(rows.length-1)+' registros)');tx.push(cq>=0?'Qtd. abastecimentos (col. '+String.fromCharCode(65+cq)+'): '+[...pd.values()].reduce((t,v)=>t+v,0):'ATENÇÃO: não achei a coluna “QTD. ABASTECIMENTOS” na aba Base');
           }
         }
       }
@@ -967,7 +967,8 @@ function fillSel(){
   document.querySelectorAll('#per button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.per));
 }
 function span(){
-  const l=Math.max(...days());let s,e,ps,pe;
+  let l=Math.max(...days());if(S.page==='logistica')[Lg,CGO,LKM,LKPD].forEach(m=>{if(m&&m.size)l=Math.max(l,...m.keys())});
+  let s,e,ps,pe;
   if(S.per==='ano'){s=Date.UTC(S.y,0,1)/D;e=S.am?Date.UTC(S.y,S.am,0)/D:Date.UTC(S.y,11,31)/D;ps=Date.UTC(S.y-1,0,1)/D;pe=S.am?Date.UTC(S.y-1,S.am,0)/D:Date.UTC(S.y-1,11,31)/D}
   else if(S.per==='mes'){s=Date.UTC(S.y,S.m-1,1)/D;e=Date.UTC(S.y,S.m,0)/D;ps=Date.UTC(S.y,S.m-2,1)/D;pe=Date.UTC(S.y,S.m-1,0)/D}
   else{s=S.wk;e=s+6;ps=s-7;pe=e-7}
@@ -2238,16 +2239,15 @@ function drawCgCo2(r){
   const mo=S.per!=='ano',te=new Date(r.ce*D),Y=te.getUTCFullYear(),MM=mo?S.m-1:0,U=(m,d)=>Date.UTC(Y,m,d)/D,a0=mo?U(MM,1):U(0,1),b0=Math.min(mo?U(MM+1,0):U(11,31),r.ce);
   const dk=document.documentElement.dataset.theme!=='light',cb=dk?'#5aa9ff':'#1d4e89',cg=cv('--g1');
   let lb=[],pr=[],ca=[],tp=0,tc=0;
-  const pv=n=>{const x=CO2M&&CO2M.get(n);return x&&x.pr>0?x.pr:null},cv0=n=>{const x=hasC&&CGO.get(n);return x&&x.t>0?x.t:null};
+  const pv=n=>{const x=CO2M&&CO2M.get(n);return x&&x.pr>0?x.pr:null},cv0=n=>{const x=hasC&&CGO.get(n);return x&&x.t>0?x.t/1000:null};
   if(mo){for(let n=a0;n<=b0;n++){lb.push(String(new Date(n*D).getUTCDate()));const a=pv(n),c=cv0(n);pr.push(a);ca.push(c);tp+=a||0;tc+=c||0}}
   else{lb=MS.slice();for(let k=0;k<12;k++){let sp=0,sc=0,hp=false,hc2=false;for(let n=U(k,1);n<=Math.min(U(k+1,0),b0);n++){const a=pv(n),c=cv0(n);if(a!=null){sp+=a;hp=true}if(c!=null){sc+=c;hc2=true}}pr.push(hp?sp:null);ca.push(hc2?sc:null);tp+=sp;tc+=sc}}
   $('#cgT').innerHTML='PRODUÇÃO x CARREGAMENTO CO₂ (<span style="text-transform:none">'+(mo?'Ton por dia':'Ton por mês')+'</span>)';
-  $('#cgNt').innerHTML='Período: '+pad(new Date(a0*D).getUTCDate())+'/'+pad(new Date(a0*D).getUTCMonth()+1)+' a '+pad(new Date(b0*D).getUTCDate())+'/'+pad(new Date(b0*D).getUTCMonth()+1)+' · Produção de CO₂: <b>'+fmt(tp,1)+' Ton</b>'+(hasC?' · Carregamento de CO₂: <b>'+fmt(tc,0)+' m³</b> (eixo da direita)':' · Sem lançamentos de carregamento de CO₂ ainda');
+  $('#cgNt').innerHTML='Período: '+pad(new Date(a0*D).getUTCDate())+'/'+pad(new Date(a0*D).getUTCMonth()+1)+' a '+pad(new Date(b0*D).getUTCDate())+'/'+pad(new Date(b0*D).getUTCMonth()+1)+' · Produção de CO₂: <b>'+fmt(tp,1)+' Ton</b>'+(hasC?' · Carregamento de CO₂: <b>'+fmt(tc,1)+' Ton</b>':' · Sem lançamentos de carregamento de CO₂ ainda');
   const f=v=>fmt(v,mo?0:0),ds=[];
   ds.push({type:'line',label:'Produção CO₂ (Ton)',data:pr,borderColor:cg,backgroundColor:cg,borderWidth:3,pointRadius:3.5,pointBackgroundColor:cg,pointBorderColor:'#fff',pointBorderWidth:1.5,tension:0,fill:false,noglow:true,order:1,lbl:true,lblRot:true,lblSize:mo?11:13,lblColor:cg,rawLbl:true,lblTop:true,lblFmt:f});
-  if(hasC)ds.push({type:'bar',label:'Carregamento CO₂ (m³)',data:ca,yAxisID:'y2',backgroundColor:cb,borderRadius:2,noglow:true,order:2,lbl:true,lblRot:true,lblMid:true,lblSize:mo?11:13,lblColor:cb,rawLbl:true,lblTop:true,lblFmt:v=>fmt(v,0)});
-  const sc={y:{beginAtZero:true,suggestedMax:Math.max(0,...pr.filter(v=>v!=null))*1.4,ticks:{callback:v=>fmt(v,0)}},x:{grid:{display:false}}};
-  if(hasC)sc.y2={position:'right',beginAtZero:true,grid:{drawOnChartArea:false},ticks:{callback:v=>fmt(v,0)}};
+  if(hasC)ds.push({type:'bar',label:'Carregamento CO₂ (Ton)',data:ca,backgroundColor:cb,borderRadius:2,noglow:true,order:2,lbl:true,lblRot:true,lblMid:true,lblSize:mo?11:13,lblColor:cb,rawLbl:true,lblTop:true,lblFmt:v=>fmt(v,1)});
+  const sc={y:{beginAtZero:true,suggestedMax:Math.max(0,...pr.filter(v=>v!=null),...ca.filter(v=>v!=null))*1.4,ticks:{callback:v=>fmt(v,0)}},x:{grid:{display:false}}};
   mk('cg1',{type:'bar',data:{labels:lb,datasets:ds},options:{layout:{padding:{top:8}},plugins:{legend:{position:'top',labels:{color:cv('--ink'),usePointStyle:true,pointStyle:'rect'}},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmt(c.parsed.y,1)}}},scales:sc}});
 }
 function drawCg(r){
@@ -2256,7 +2256,7 @@ function drawCg(r){
   if(CGMODE==='co2')return drawCgCo2(r);
   const CG=(Lg&&Lg.size)?Lg:CGM;let lp=-1e9,lc=-1e9;if(P)P.forEach((o,n)=>{if(o.tot>0&&n>lp)lp=n});if(CG)CG.forEach((o,n)=>{if(o.t>0&&n>lc)lc=n});
   if(!CG||!CG.size||lp<-1e8){cd.style.display='none';{const q=$('#cgRes');if(q)q.style.display='none'}return}
-  const mo=S.per!=='ano',sm=S.per==='sem',te=new Date(r.ce*D),Y=mo?(sm?te.getUTCFullYear():S.y):te.getUTCFullYear(),MM=mo?(sm?0:S.m-1):0,U=(m,d)=>Date.UTC(Y,m,d)/D,lim=Math.min(r.ce,lp,lc),a0=sm?r.s:(mo?U(MM,1):U(0,1)),b0=Math.min(sm?r.e:(mo?U(MM+1,0):U(11,31)),lim);
+  const mo=S.per!=='ano',sm=S.per==='sem',te=new Date(r.ce*D),Y=mo?(sm?te.getUTCFullYear():S.y):te.getUTCFullYear(),MM=mo?(sm?0:S.m-1):0,U=(m,d)=>Date.UTC(Y,m,d)/D,lim=Math.min(r.ce,Math.max(lp,lc)),a0=sm?r.s:(mo?U(MM,1):U(0,1)),b0=Math.min(sm?r.e:(mo?U(MM+1,0):U(11,31)),lim);
   if(b0<a0){cd.style.display='none';{const q=$('#cgRes');if(q)q.style.display='none'}return}
   cd.style.display='';
   const dk=document.documentElement.dataset.theme!=='light',cb=dk?'#5aa9ff':'#1d4e89',cg=cv('--g1');
@@ -2328,7 +2328,7 @@ function buildLK(){
       if(m.size)LKM=m;
     }
   }
-  LKPD=null;{const pd=sh(/^placasdia$/);if(pd&&pd.length>1){const m=new Map();pd.slice(1).forEach(r=>{const n=Math.floor(+r[0])-25569;if(!isNaN(n))m.set(n,+r[1]||0)});if(m.size)LKPD=m}}
+  LKPD=null;{const pd=sh(/^placasdia$/);if(pd&&pd.length>1){const m=new Map();pd.slice(1).forEach(r=>{const n=Math.floor(+r[0])-25569;if(!isNaN(n)&&typeof r[1]==='number')m.set(n,r[1])});if(m.size)LKPD=m}}
   LKCT=null;
   const ct=sh(/^carretas$/);
   if(ct&&ct.length>1){const m=new Map();ct.slice(1).forEach(r=>{const n=Math.floor(+r[0])-25569,k=norm(r[1]);if(isNaN(n))return;if(!m.has(k))m.set(k,new Map());m.get(k).set(n,+r[2]||0)});if(m.size)LKCT=m}
@@ -2473,11 +2473,11 @@ function drawLog(r,lb,nm,pl){
       Q=(t,v,u,pv,d)=>`<div class="q"><div class="qt">${t}</div><div class="qb">${v==null?'—':fmt(v,d||0)}${v==null?'':' <small>'+u+'</small>'}</div><div class="qd">${v==null?'<span class="dl neu">—</span>':delta(v,pv)}</div></div>`,
       pnote=pc!=null&&pb<r.ce?'Produção de biometano lançada até '+dm(pb)+' (comparada ao mesmo nº de dias do período anterior).':'',
       N=(t)=>t?`<div class="kn" style="font-size:.72rem;margin-top:8px;opacity:.8;text-align:center">${esc(t)}</div>`:'';
-    const lq=LKPD&&LKM?lkLim(r):null,qa=lq?plCount(lq.a,lq.b):null,qp=lq?plCount(lq.pa,lq.pb):null;
+    let qa=null,qp=null,qL=null;if(LKPD){let L=-1e9;LKPD.forEach((v,n)=>{if(n>L)L=n});const qb=Math.min(r.ce,L);if(qb>=r.s){qa=plCount(r.s,qb);qp=plCount(r.ps,Math.min(r.pe,r.ps+(qb-r.s)));qL=qb<r.ce?qb:null}}
     $('#kl').className='kpis k2 n2';
     $('#kl').innerHTML=
-     `<div class="card kpi2"><div class="kl">Biometano</div><div class="k4">${Q('Produção',pc,'m³',pp)}${Q('Carregamento',c.tot,'m³',p.n?p.tot:null)}${Q('Qtd Carreta',qa,'carretas',qp)}${Q('Volume médio diário',c.media,'m³/dia',p.media)}</div>${N([pnote,nota,(!LKPD?'Qtd Carreta: recarregue a Planilha KPI’s de Logística (Upload) para contar as placas de carreta.':'Qtd Carreta = nº de lançamentos de carreta (coluna Placa da aba Base) no período.')].filter(Boolean).join(' '))}</div>`+
-     `<div class="card kpi2"><div class="kl">CO₂</div><div class="k4">${Q('Produção',cg&&cg.prv!=null?cg.prv:null,'Ton',cgp?cgp.prv:null,1)}${Q('Carregamento',hc?cc.tot:null,'m³',hc&&cp.n?cp.tot:null)}${Q('Qtd Carreta',hc?cc.qt:null,'carretas',hc&&cp.n?cp.qt:null)}${Q('Volume médio diário',hc?cc.media:null,'m³/dia',hc?cp.media:null)}</div>${N(hc?'':'Sem lançamentos de carregamento de CO₂ ainda.')}</div>`;
+     `<div class="card kpi2"><div class="kl">Biometano</div><div class="k4">${Q('Produção',pc,'m³',pp)}${Q('Carregamento',c.tot,'m³',p.n?p.tot:null)}${Q('Qtd Carreta',qa,'carretas',qp)}${Q('Volume médio diário',c.media,'m³/dia',p.media)}</div>${N([pnote,nota,(!LKPD?'Qtd Carreta: recarregue a Planilha KPI’s de Logística (Upload) para contar as carretas da aba Base.':'Qtd Carreta = soma da coluna “QTD. ABASTECIMENTOS” (aba Base)'+(qL?' até '+dm(qL):'')+'.')].filter(Boolean).join(' '))}</div>`+
+     `<div class="card kpi2"><div class="kl">CO₂</div><div class="k4">${Q('Produção',cg&&cg.prv!=null?cg.prv:null,'Ton',cgp?cgp.prv:null,1)}${Q('Carregamento',hc?cc.tot/1000:null,'Ton',hc&&cp.n?cp.tot/1000:null,1)}${Q('Qtd Carreta',hc?cc.qt:null,'carretas',hc&&cp.n?cp.qt:null)}${Q('Volume médio diário',hc?cc.media/1000:null,'Ton/dia',hc?cp.media/1000:null,1)}</div>${N(hc?'':'Sem lançamentos de carregamento de CO₂ ainda.')}</div>`;
     document.querySelectorAll('#kl .q .dl').forEach(e=>{});}
   let LL=null;Lg.forEach((o,n)=>{if(o.t>0&&n<=r.ce&&(LL==null||n>LL))LL=n});const dm0=n=>pad(new Date(n*D).getUTCDate())+'/'+pad(new Date(n*D).getUTCMonth()+1)+'/'+new Date(n*D).getUTCFullYear();
   const hasTy=(()=>{let h=false;Lg.forEach(o=>{if(o.y&&Object.keys(o.y).length)h=true});return h})(),sel=$('#ltSel'),fl=sel?sel.value:'all',FN={all:'Tudo',p:'Posto',i:'Indústria',n:'NEOgás'};
