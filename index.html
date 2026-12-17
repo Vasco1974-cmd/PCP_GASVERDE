@@ -333,7 +333,7 @@ summary{cursor:pointer;font-weight:600}
 .kq{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 8px}.kq label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.9rem;color:var(--ink)}.kq input{accent-color:var(--g1);width:16px;height:16px}
 .tnav{flex:0 0 172px;width:172px;position:sticky;top:calc(var(--hdh,80px) + 10px);align-self:flex-start;margin:10px 4px 0 12px;font-size:.82rem}.tnav ul{list-style:none;margin:0;padding:0}.tnav li{margin:1px 0}.tnav .g{font-weight:700;color:var(--ink);padding:5px 8px;letter-spacing:.02em}.tnav .g ul{margin:3px 0 0 6px;padding-left:10px;border-left:1.5px solid var(--line);font-weight:400}
 .tnav a{display:block;padding:4px 8px;border-radius:6px;color:inherit;text-decoration:none;opacity:.8;border-left:2px solid transparent}.tnav a:hover{background:rgba(11,122,90,.1);opacity:1}.tnav a[aria-current="true"]{background:rgba(11,122,90,.14);border-left-color:#0b7a5a;font-weight:700;opacity:1}.tnav>ul>li>a{font-weight:700}
-.tnav .tj,.tnav>ul>li>a{display:block;background:#0a5a45;color:#fff;border-radius:8px;padding:6px 10px;font-weight:700;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;opacity:1;border-left:0}.tnav .g{padding:0}.tnav>ul>li>a:hover{background:#0b7a5a}.tnav>ul>li>a[aria-current="true"]{background:#12a66b;box-shadow:0 0 0 2px rgba(18,166,107,.35)}.tnav>ul>li{margin:6px 0}.tnav .g ul{margin:4px 0 0 8px}.tnav>ul>li>a.yl{background:#ffd21f;color:#3b2f00}.tnav>ul>li>a.yl:hover{background:#ffe066}.tnav>ul>li>a.yl[aria-current="true"]{background:#ffcd1f;box-shadow:0 0 0 2px rgba(255,205,31,.45)}
+.tnav .tj,.tnav>ul>li>a{display:block;background:#0a5a45;color:#fff;border-radius:8px;padding:6px 10px;font-weight:700;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;opacity:1;border-left:0}.tnav .g{padding:0}.tnav>ul>li>a:hover{background:#0b7a5a}.tnav>ul>li>a[aria-current="true"]{background:#12a66b;box-shadow:0 0 0 2px rgba(18,166,107,.35)}.tnav>ul>li{margin:6px 0}#pl-root .card>h2{background:var(--g1);color:#fff;padding:8px 14px;border-radius:8px;font-size:.86rem!important;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1.25;margin:0 0 10px!important}:root[data-theme="dark"] #pl-root .card>h2{color:#06241a}#pl-root .kpi2 .kl{background:var(--g1);color:#fff;border-radius:8px;padding:5px 8px;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}#pl-root .kpi2 .kb{font-size:1.5rem}#pl-root label{font-size:.85rem;display:inline-flex;gap:6px;align-items:center}#pl-root tfoot th{border-top:2px solid var(--line)}.tnav .g ul{margin:4px 0 0 8px}.tnav>ul>li>a.yl{background:#ffd21f;color:#3b2f00}.tnav>ul>li>a.yl:hover{background:#ffe066}.tnav>ul>li>a.yl[aria-current="true"]{background:#ffcd1f;box-shadow:0 0 0 2px rgba(255,205,31,.45)}
 @media (max-width:900px){.tnav{position:static;width:auto;flex:none;margin:8px 12px}.tnav ul:first-child{display:flex;flex-wrap:wrap;gap:4px 12px}.tnav .g ul{display:flex;gap:8px;border-left:0;margin:0;padding:0}}
 @media print{.tnav{display:none}}
 .hub-t{margin:6px 0 14px}.hub{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:1200px}@media (max-width:900px){.hub{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
@@ -399,8 +399,8 @@ summary{cursor:pointer;font-weight:600}
 </header>
 <div class="lg" id="lg" hidden role="dialog" aria-modal="true" aria-labelledby="lg-t">
   <form class="lgb" id="lg-f" autocomplete="on">
-    <h2 id="lg-t">Acesso ao upload</h2>
-    <p class="muted">Informe e-mail e senha para carregar arquivos.</p>
+    <h2 id="lg-t">Acesso restrito</h2>
+    <p class="muted" id="lg-m">Informe e-mail e senha para continuar.</p>
     <label>E-mail<input type="email" id="lg-e" name="email" autocomplete="username" required></label>
     <label>Senha<input type="password" id="lg-p" name="password" autocomplete="current-password" required></label>
     <div class="lg-err" id="lg-err" role="alert"></div>
@@ -446,7 +446,7 @@ summary{cursor:pointer;font-weight:600}
   </section>
 
   <section id="pg-planejamento" hidden>
-    <div class="card"><h2>Planejamento</h2><p class="muted">Página em construção. Informe o que deve aparecer aqui.</p></div>
+    <div id="pl-root"></div>
   </section>
   <section id="pg-projecao" hidden>
     <div class="card"><h2>Projeção × Realizado</h2><div class="pjbar"><label>Ano <select id="pj-y"></select></label></div><p class="muted" id="pj-note"></p></div>
@@ -692,8 +692,9 @@ function parseSheet(rows){
   return null;
 }
 let dbd=null;
-const META={p:null,l:null,j:null,k:null,o:null,lk:null,vd:null,pc:null,kc:null},ID={pc:'producao_co2',kc:'kpis_co2',lc:'logistica_co2',vd:'vendas',lk:'kpis_logistica',p:'producao',l:'logistica',b:'biogas',j:'projecao',o:'ocorrencias',k:'kpis',q:'qdd',c:'carregamento'};
+const META={pl:null,p:null,l:null,j:null,k:null,o:null,lk:null,vd:null,pc:null,kc:null},ID={pl:'planejamento',pc:'producao_co2',kc:'kpis_co2',lc:'logistica_co2',vd:'vendas',lk:'kpis_logistica',p:'producao',l:'logistica',b:'biogas',j:'projecao',o:'ocorrencias',k:'kpis',q:'qdd',c:'carregamento'};
 const enc={
+  pl:o=>[...o.rows.map(r=>['r',r.i,r.p,r.d,r.c,r.v]),...['co2','bio'].map(p=>['c',p,o.cfg[p].m,o.cfg[p].si])],
   p:m=>[...m].map(([n,o])=>[n,o.tot,o.vei,o.ind,o.ch4,o.oc.map(x=>[x.u,x.t]),o.co2||0,o.en||0]),
   l:m=>[...m].map(([n,o])=>[n,o.t,Object.fromEntries(Object.entries(o.c).filter(e=>e[1])),o.k||{},o.y||{},o.q||0]),
   b:m=>[...m].map(([n,o])=>[n,o.a,o.b,o.gv==null?null:o.gv,o.ch4==null?null:o.ch4,o.n2==null?null:o.n2,o.pr==null?null:o.pr]),
@@ -708,6 +709,7 @@ const enc={
   c:m=>[...m].map(([n,o])=>[n,o.t,o.c]),
   k:m=>[...m].map(([n,o])=>[n,o.bg,o.bm,o.cb,o.cm,o.n2,o.ef,o.rdv==null?null:o.rdv,o.csv==null?null:o.csv,o.pd==null?null:o.pd,o.tc==null?null:o.tc,o.hp==null?null:o.hp,o.pt==null?null:o.pt,o.pj==null?null:o.pj])};
 const dec={
+  pl:a=>{const o={rows:[],cfg:{co2:{m:10,si:{}},bio:{m:0,si:{}}}};a.forEach(x=>{if(x[0]==='r')o.rows.push({i:x[1],p:x[2],d:x[3],c:x[4],v:x[5]});else if(x[0]==='c'&&o.cfg[x[1]])o.cfg[x[1]]={m:x[2],si:x[3]||{}}});return o},
   lc:a=>new Map(a.map(([n,t,c,k,q])=>[n,{t,c,k:k||{},q:q||0}])),
   vd:a=>{const g=new Map();a.forEach(([n,r])=>{if(!g.has(n))g.set(n,[]);g.get(n).push(r)});return[...g].map(([n,r])=>({n,r}))},
   pc:a=>{const g=new Map();a.forEach(([n,r])=>{if(!g.has(n))g.set(n,[]);g.get(n).push(r)});return[...g].map(([n,r])=>({n,r}))},
@@ -745,7 +747,7 @@ function applyDocs(docs){
   for(const k in by){
     const tm=by[k].reduce((a,x)=>x.t>a?x.t:a,''),ds=by[k].filter(x=>x.t===tm).sort((a,b)=>(a.i||0)-(b.i||0));
     const mp=dec[k](ds.flatMap(x=>x.d)),mt={t:tm,f:ds[0].f,r:ds[0].r,s:META[k]&&META[k].t===tm?META[k].s:''};
-    if(k==='p'){P=mp;META.p=mt}else if(k==='l'){Lg=mp;META.l=mt}else if(k==='j'){PJ=mp;META.j=mt}else if(k==='o'){OCU=mp;META.o=mt}else if(k==='k'){if(mp){KP=mp;META.k=mt}}else if(k==='q'){QDD=mp}else if(k==='c'){CGM=mp}else if(k==='lk'){LKP=mp;META.lk=mt;buildLK()}else if(k==='vd'){VDA=mp;META.vd=mt}else if(k==='pc'||k==='kc'){GENX[k]=mp;META[k]=mt;if(k==='pc')buildCO2()}else if(k==='lc'){CGO=mp}else B=mp;
+    if(k==='p'){P=mp;META.p=mt}else if(k==='l'){Lg=mp;META.l=mt}else if(k==='j'){PJ=mp;META.j=mt}else if(k==='o'){OCU=mp;META.o=mt}else if(k==='k'){if(mp){KP=mp;META.k=mt}}else if(k==='q'){QDD=mp}else if(k==='c'){CGM=mp}else if(k==='lk'){LKP=mp;META.lk=mt;buildLK()}else if(k==='vd'){VDA=mp;META.vd=mt}else if(k==='pc'||k==='kc'){GENX[k]=mp;META[k]=mt;if(k==='pc')buildCO2()}else if(k==='lc'){CGO=mp}else if(k==='pl'){PL=mp;META.pl=mt}else B=mp;
     ch=true;
   }
   if(!ch)return;
@@ -753,7 +755,7 @@ function applyDocs(docs){
   if(cur()&&!S.y)defaults();
   render();
 }
-function loadLocalData(){const docs=[];['p','b','l','j','c','q','k','o','lk','vd','pc','kc','lc'].forEach(k=>{try{JSON.parse(localStorage.getItem('gv_'+k)||'[]').forEach(x=>docs.push(x))}catch(e){}});applyDocs(docs)}
+function loadLocalData(){const docs=[];['p','b','l','j','c','q','k','o','lk','vd','pc','kc','lc','pl'].forEach(k=>{try{JSON.parse(localStorage.getItem('gv_'+k)||'[]').forEach(x=>docs.push(x))}catch(e){}});applyDocs(docs)}
 const MN=['janeiro','fevereiro','marco','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 function parseProj(ws,nm){return parseProjD(ws)||toDaily(parseProjM(ws,nm))}
 function parseProjD(ws){
@@ -1106,6 +1108,196 @@ function hbar(id,lb,a,b,nm){
 
 /* ---------- Projeção ---------- */
 let pjY=null;
+/* ===== PLANEJAMENTO (demanda comercial x produção liberada) ===== */
+let PL={rows:[],cfg:{co2:{m:10,si:{}},bio:{m:0,si:{}}}},PS={prod:'co2',a:null,b:null};
+const plUn=p=>p==='co2'?'Ton':'m³',plDg=p=>p==='co2'?1:0,plNm=p=>p==='co2'?'CO₂':'Biometano';
+const DSEM=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+function plPersist(){const mt={t:new Date().toISOString(),f:'Lançamentos manuais',r:PL.rows.length+' lançamentos'};META.pl=mt;return persist('pl',PL,mt)}
+async function plSave(){const m=$('#pl-sv'),b=$('#pl-save');if(b)b.disabled=true;if(m)m.textContent='Salvando…';
+  try{const r=await plPersist(),n=PL.rows.length,hh=new Date();if(m)m.textContent='✓ '+n+' lançamento(s) salvo(s) às '+pad(hh.getHours())+':'+pad(hh.getMinutes())+' · '+(r==='db'?'disponível para todos os usuários':'salvo apenas neste navegador')}
+  catch(e){if(m)m.textContent='Não foi possível salvar: '+(e&&e.message||e)}
+  if(b)b.disabled=false}
+function plClients(p){const s=new Map(),add=x=>{x=String(x||'').trim();if(x&&!s.has(norm(x)))s.set(norm(x),x)};
+  if(p==='co2')['TGL','Air Liquide','White Martins','Qualigas','Inove','Special Gases Brasil'].forEach(add);
+  PL.rows.filter(r=>r.p===p).forEach(r=>add(r.c));
+  const M=p==='co2'?CGO:Lg;if(M)M.forEach(o=>{for(const c in (o.c||{}))add(c)});
+  return[...s.values()].sort((a,b)=>a.localeCompare(b,'pt'))}
+function plReal(p){const m=new Map();if(p==='co2'){if(CO2M)CO2M.forEach((o,n)=>{if(o.pr>0)m.set(n,o.pr)})}else if(P)P.forEach((o,n)=>{if(o.tot>0)m.set(n,o.tot)});return m}
+function plLoaded(p,n){const M=p==='co2'?CGO:Lg,o=M&&M.get(n);return o&&o.t>0?(p==='co2'?o.t/1000:o.t):0}
+function plLoadedCli(p,a,b){const M=p==='co2'?CGO:Lg,r={};if(M)for(let n=a;n<=b;n++){const o=M.get(n);if(o&&o.c)for(const c in o.c)r[norm(c)]=(r[norm(c)]||0)+o.c[c]/(p==='co2'?1000:1)}return r}
+/* Replica a lógica da planilha: liberado = real×(1−margem); dias sem real usam média móvel de 3 dias (recursiva);
+   previsão carregamento = saldo anterior + liberado; saldo = previsão − (real carregado, se houver, senão programado). */
+function plCalc(p,a,b){
+  const cf=PL.cfg[p],mg=(+cf.m||0)/100,real=plReal(p),mk=new Date(a*D),ms=Date.UTC(mk.getUTCFullYear(),mk.getUTCMonth(),1)/D,key=n2i(ms).slice(0,7),si=0;
+  const hist=[];
+  const prg=new Map();PL.rows.filter(r=>r.p===p).forEach(r=>prg.set(r.d,(prg.get(r.d)||0)+r.v));
+  const out=[];let sd=si;
+  for(let n=ms;n<=b;n++){
+    const isR=real.has(n);let x;
+    let has=true;if(isR)x=real.get(n);else{const h=hist.slice(-3);has=h.length>0;x=has?h.reduce((t,v)=>t+v,0)/h.length:0}
+    if(has)hist.push(x);
+    const lib=x*(1-mg),disp=sd+lib,ld=plLoaded(p,n),pg=prg.get(n)||0,dem=ld>0?ld:pg,sal=disp-dem;
+    sd=sal;
+    if(n>=a)out.push({n,real:isR,none:!has,prod:x,lib,disp,prg:pg,ld,sal});
+  }
+  return{rows:out,si,key,mg};
+}
+const plF=(v,p,d)=>v==null?'—':fmt(v,d==null?plDg(p):d);
+function plDefault(){const p=PS.prod,r=plReal(p);let l=r.size?Math.max(...r.keys()):(Date.now()/D|0);const t=new Date(l*D);
+  if(PS.a==null){PS.a=Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),1)/D;PS.b=Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,0)/D}}
+function plBuild(){
+  const p=PS.prod,u=plUn(p),cl=plClients(p),a=PS.a,b=PS.b;
+  const ok=a!=null&&b!=null&&b>=a&&b-a<=400;
+  const C=ok?plCalc(p,a,b):{rows:[],si:0,key:'',mg:0};
+  const R=C.rows,sum=k=>R.reduce((t,r)=>t+r[k],0),last=R.length?R[R.length-1]:null,pr=R.filter(r=>r.prg>0);
+  const lst=PL.rows.filter(r=>r.p===p&&r.d>=a&&r.d<=b).sort((x,y)=>x.d-y.d||x.c.localeCompare(y.c));
+  const cli=new Map();lst.forEach(r=>{const k=norm(r.c);if(!cli.has(k))cli.set(k,{c:r.c,t:0,by:new Map()});const o=cli.get(k);o.t+=r.v;o.by.set(r.d,(o.by.get(r.d)||0)+r.v)});
+  const rl=plLoadedCli(p,a,b);
+  return{p,u,cl,a,b,ok,C,R,last,lst,cli,rl,tot:{lib:sum('lib'),prod:sum('prod'),prg:sum('prg'),ld:sum('ld')}};
+}
+function drawPl(){
+  const H=$('#pl-root');if(!H)return;
+  plDefault();const V=plBuild(),p=V.p,u=V.u,cf=PL.cfg[p];
+  const K=(t,v,s)=>`<div class="card kpi2"><div class="kl">${t}</div><div class="kb">${v}</div><div class="kp">${s||''}</div></div>`;
+  const dtl=V.cl.map(c=>`<option value="${esc(c)}">`).join('');
+  const mn=V.C.key?MS[+V.C.key.slice(5)-1]+'/'+V.C.key.slice(0,4):'';
+  let h=`<div class="card"><h2>Planejamento · Demanda de Produção</h2>
+   <div class="pjbar"><div class="seg" role="radiogroup" aria-label="Produto"><label><input type="radio" name="plp" value="bio"${p==='bio'?' checked':''}> Biometano</label> <label style="margin-left:14px"><input type="radio" name="plp" value="co2"${p==='co2'?' checked':''}> CO₂</label></div></div>
+   <p class="muted" style="margin:2px 0 0;font-size:.8rem">Produção liberada = produção real × (1 − margem). Dias sem produção lançada usam a média móvel de 3 dias. Saldo = produção disponível acumulada − (volume carregado, ou o programado quando ainda não carregou). Volumes de ${plNm(p)} em <b>${u}</b>.</p></div>
+  <div class="card"><h2>Lançar volume previsto · Diretoria Comercial</h2>
+   <form id="pl-f" class="pjbar" autocomplete="off" style="gap:10px">
+    <label>Data <input type="date" id="pl-d" required></label>
+    <label>Cliente <input id="pl-c" list="pl-dl" placeholder="Nome do cliente" required style="min-width:200px"></label><datalist id="pl-dl">${dtl}</datalist>
+    <label>Volume (${u}) <input id="pl-v" type="number" step="${p==='co2'?'0.1':'1'}" min="0" placeholder="0" required style="width:130px"></label>
+    <button type="submit" class="btn" id="pl-add">Adicionar</button>
+    <span class="muted" id="pl-msg" style="font-size:.8rem"></span>
+   </form>
+   <div class="pjbar" style="margin-top:2px"><label>Margem de congelamento (%) <input id="pl-m" type="number" step="0.5" min="0" max="100" value="${cf.m}" style="width:80px"></label>
+</div></div>
+  <div class="card"><h2>Visão para o Comercial</h2>
+   <div class="pjbar"><label>Data início <input type="date" id="pl-a" value="${n2i(V.a)}"></label><label>Data fim <input type="date" id="pl-b" value="${n2i(V.b)}"></label>
+    <button class="btn" id="pl-x" type="button">Exportar para Excel</button> <button class="btn" id="pl-pdf" type="button">Gerar Formulário PDF</button>
+    <span class="muted" id="pl-w" style="font-size:.8rem"></span></div>`;
+  if(!V.ok){h+=`<p class="muted">Informe um período válido (até 400 dias).</p></div>`}
+  else{
+   const prodNote=plReal(p).size?'':'<p class="muted">Sem produção lançada para '+plNm(p)+' — carregue a planilha em <a href="#upload">Upload dos arquivos</a>.</p>';
+   h+=`<div class="pjkpi">${K('Produção liberada',plF(V.tot.lib,p)+' <small>'+u+'</small>','real + projeção · margem '+fmt(cf.m,1)+'%')}${K('Demanda programada',plF(V.tot.prg,p)+' <small>'+u+'</small>',V.lst.length+' lançamento(s)')}${K('Real carregado',plF(V.tot.ld,p)+' <small>'+u+'</small>','arquivos de logística')}${K('Saldo no fim do período',V.last?plF(V.last.sal,p)+' <small>'+u+'</small>':'—','a programar pelo comercial')}</div>${prodNote}
+   <div class="tw pjtw"><table><thead><tr><th>Data</th><th>Dia</th><th style="text-align:right">Produção (${u})</th><th style="text-align:right">Liberado</th><th style="text-align:right">Previsão carregamento</th><th style="text-align:right">Demanda comercial</th><th style="text-align:right">Real carregado</th><th style="text-align:right">Saldo</th></tr></thead><tbody>`;
+   V.R.forEach(r=>{const dw=new Date(r.n*D).getUTCDay(),iso=n2i(r.n);
+     h+=`<tr${r.real?'':' style="opacity:.82"'}><td>${isoBR(iso).slice(0,5)}</td><td>${DSEM[dw]}</td><td style="text-align:right">${r.none?'—':plF(r.prod,p)}${r.real||r.none?'':' <small title="projeção: média móvel 3 dias">proj.</small>'}</td><td style="text-align:right">${plF(r.lib,p)}</td><td style="text-align:right">${plF(r.disp,p)}</td><td style="text-align:right">${r.prg?plF(r.prg,p):'—'}</td><td style="text-align:right">${r.ld?plF(r.ld,p):'—'}</td><td style="text-align:right;font-weight:700;color:${r.sal<0?'#e5192c':'inherit'}">${plF(r.sal,p)}</td></tr>`});
+   h+=`</tbody><tfoot><tr><th colspan="2">Total</th><th style="text-align:right">${plF(V.tot.prod,p)}</th><th style="text-align:right">${plF(V.tot.lib,p)}</th><th></th><th style="text-align:right">${plF(V.tot.prg,p)}</th><th style="text-align:right">${plF(V.tot.ld,p)}</th><th style="text-align:right">${V.last?plF(V.last.sal,p):'—'}</th></tr></tfoot></table></div></div>`;
+   h+=`<div class="card"><h2>Programação por cliente</h2>`;
+   if(!V.cli.size)h+=`<p class="muted">Nenhum volume programado no período.</p>`;
+   else{
+    const days=V.b-V.a<=31?V.R.map(r=>r.n):[],cs=[...V.cli.values()].sort((x,y)=>y.t-x.t);
+    h+=`<div class="tw pjtw"><table><thead><tr><th>Cliente</th>${days.map(n=>`<th style="text-align:right">${pad(new Date(n*D).getUTCDate())}</th>`).join('')}<th style="text-align:right">Programado</th><th style="text-align:right">Carregado</th><th style="text-align:right">Pendente</th></tr></thead><tbody>`;
+    cs.forEach(c=>{const rl=V.rl[norm(c.c)]||0;h+=`<tr><td>${esc(c.c)}</td>${days.map(n=>`<td style="text-align:right">${c.by.get(n)?plF(c.by.get(n),p):''}</td>`).join('')}<td style="text-align:right;font-weight:700">${plF(c.t,p)}</td><td style="text-align:right">${plF(rl,p)}</td><td style="text-align:right">${plF(Math.max(0,c.t-rl),p)}</td></tr>`});
+    h+=`</tbody></table></div><p class="muted" style="font-size:.75rem;margin:6px 0 0">Pendente = programado − carregado (mínimo 0). “Carregado” soma o período inteiro da visão, por cliente.</p>`}
+   h+=`</div>
+   <div class="card"><h2>Lançamentos do período</h2>${V.lst.length?`<div class="tw pjtw"><table><thead><tr><th>Data</th><th>Cliente</th><th style="text-align:right">Volume (${u})</th><th></th></tr></thead><tbody>${V.lst.map(r=>`<tr><td>${isoBR(n2i(r.d))}</td><td>${esc(r.c)}</td><td style="text-align:right">${plF(r.v,p)}</td><td style="text-align:right"><button class="btn" data-pldel="${r.i}" title="Excluir" style="padding:2px 8px">✕</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Nenhum lançamento no período.</p>'}</div>`}
+  h+=`<div class="card" id="pl-foot" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between"><span class="muted" id="pl-sv" style="font-size:.82rem">${PL.rows.length} lançamento(s) no total · ${PL.rows.filter(r=>r.p===p).length} de ${plNm(p)}</span><button class="btn" id="pl-save" type="button" style="background:#12a66b;color:#fff;padding:10px 22px">Salvar lançamentos</button></div>`;
+  H.innerHTML=h;
+  const dd=$('#pl-d');if(dd&&!dd.value)dd.value=n2i(Math.max(V.a,Math.min(V.b,Date.now()/D|0)));
+}
+const LIBS={};
+function loadLib(u,t){return LIBS[u]||(LIBS[u]=new Promise((ok,er)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{delete LIBS[u];er(new Error('não consegui carregar '+t))};document.head.appendChild(s)}))}
+async function saveFile(name,blob){
+  let dl=null;try{dl=self.claude&&claude.use?await claude.use('downloads'):null}catch(e){dl=null}
+  if(dl){await dl.save({filename:name,data:blob});return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+const plMsg=t=>{const e=$('#pl-w');if(e)e.textContent=t||''};
+function plFile(V,ext,pre){return pre+'_'+plNm(V.p).replace('₂','2')+'_'+n2i(V.a)+'_a_'+n2i(V.b)+'.'+ext}
+async function plExport(){
+  const V=plBuild();if(!V.ok){plMsg('Informe um período válido.');return}
+  plMsg('Gerando Excel…');
+  await loadLib('https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js','ExcelJS');
+  const p=V.p,u=V.u,nm=plNm(p),cf=PL.cfg[p],dg=plDg(p),NF=dg?'#,##0.0;[Red]-#,##0.0':'#,##0;[Red]-#,##0',per=isoBR(n2i(V.a))+' a '+isoBR(n2i(V.b));
+  const GR='FF0B7A5A',LG='FFE6F2EE',YL='FFFFF4CC',GY='FFF2F2F2',F='Calibri';
+  const wb=new ExcelJS.Workbook();wb.creator='Gás Verde · Grupo Urca Energia';wb.created=new Date();
+  const bd={top:{style:'thin',color:{argb:'FFBFD6CE'}},left:{style:'thin',color:{argb:'FFBFD6CE'}},bottom:{style:'thin',color:{argb:'FFBFD6CE'}},right:{style:'thin',color:{argb:'FFBFD6CE'}}};
+  const head=(row,from)=>{row.eachCell({includeEmpty:true},(c,i)=>{if(i<from)return;c.fill={type:'pattern',pattern:'solid',fgColor:{argb:GR}};c.font={name:F,bold:true,color:{argb:'FFFFFFFF'},size:10};c.alignment={vertical:'middle',horizontal:'center',wrapText:true};c.border=bd});row.height=30};
+  const title=(ws,txt,ncol)=>{ws.mergeCells(1,1,1,ncol);const c=ws.getCell(1,1);c.value=txt;c.font={name:F,bold:true,size:14,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:GR}};c.alignment={vertical:'middle',horizontal:'left',indent:1};ws.getRow(1).height=30;
+    ws.mergeCells(2,1,2,ncol);const d=ws.getCell(2,1);d.value='Período: '+per+'  ·  Unidade: '+u+'  ·  Margem de congelamento: '+fmt(+cf.m||0,1)+'%';d.font={name:F,size:10,italic:true,color:{argb:'FF555555'}};d.alignment={indent:1};ws.getRow(2).height=18;};
+  // ---- Resumo
+  {const ws=wb.addWorksheet('Resumo',{views:[{showGridLines:false}]});ws.columns=[{width:42},{width:22}];title(ws,'PLANEJAMENTO DE DEMANDA · '+nm.toUpperCase(),2);
+   const it=[['Produção liberada no período ('+u+')',V.tot.lib],['Demanda programada · Comercial ('+u+')',V.tot.prg],['Real carregado ('+u+')',V.tot.ld],['Saldo no fim do período ('+u+')',V.last?V.last.sal:null]];
+   it.forEach((x,i)=>{const r=ws.getRow(4+i);r.getCell(1).value=x[0];r.getCell(2).value=x[1];r.getCell(1).font={name:F,bold:true,size:11};r.getCell(1).fill={type:'pattern',pattern:'solid',fgColor:{argb:LG}};r.getCell(2).font={name:F,bold:true,size:12};r.getCell(2).numFmt=NF;r.getCell(1).border=bd;r.getCell(2).border=bd;r.height=22;r.getCell(2).alignment={horizontal:'right'}});
+   ws.getCell('A9').value='Linhas “Projeção” = média móvel de 3 dias (produção ainda não lançada). Saldo = previsão de carregamento − (real carregado, ou programado quando ainda não carregou).';ws.getCell('A9').font={name:F,size:9,italic:true,color:{argb:'FF666666'}};ws.mergeCells('A9:B10');ws.getCell('A9').alignment={wrapText:true,vertical:'top'};
+   ws.pageSetup={orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:0}}
+  // ---- Diário
+  {const ws=wb.addWorksheet('Diário',{views:[{state:'frozen',ySplit:4,showGridLines:false}]});
+   const H=['Data','Dia','Produção ('+u+')','Tipo','Liberado ('+u+')','Previsão carregamento','Demanda comercial','Real carregado','Saldo'],W=[11,7,16,13,15,20,18,16,15];
+   ws.columns=W.map(w=>({width:w}));title(ws,'DIÁRIO · '+nm.toUpperCase(),9);
+   const hr=ws.getRow(4);H.forEach((t,i)=>hr.getCell(i+1).value=t);head(hr,1);
+   V.R.forEach((r,i)=>{const row=ws.getRow(5+i),dt=new Date(r.n*D);
+     const vals=[new Date(Date.UTC(dt.getUTCFullYear(),dt.getUTCMonth(),dt.getUTCDate())),DSEM[dt.getUTCDay()],r.none?null:+r.prod.toFixed(2),r.real?'Real':(r.none?'Sem produção':'Projeção'),+r.lib.toFixed(2),+r.disp.toFixed(2),r.prg||null,r.ld?+r.ld.toFixed(2):null,+r.sal.toFixed(2)];
+     vals.forEach((v,j)=>{const c=row.getCell(j+1);c.value=v;c.border=bd;c.font={name:F,size:10,italic:!r.real,color:{argb:r.real?'FF000000':'FF666666'}};if(j===0){c.numFmt='dd/mm/yyyy';c.alignment={horizontal:'center'}}else if(j===1||j===3)c.alignment={horizontal:'center'};else c.numFmt=NF;
+       if(!r.real)c.fill={type:'pattern',pattern:'solid',fgColor:{argb:GY}};if(j===6&&r.prg)c.fill={type:'pattern',pattern:'solid',fgColor:{argb:YL}};if(j===8)c.font={name:F,size:10,bold:true,color:{argb:r.sal<0?'FFE5192C':'FF0B5A45'}}})});
+   const t0=5,t1=4+V.R.length,tr=ws.getRow(t1+1);tr.getCell(1).value='Total';ws.mergeCells(t1+1,1,t1+1,2);
+   [[3,V.tot.prod],[5,V.tot.lib],[7,V.tot.prg],[8,V.tot.ld],[9,V.last?V.last.sal:0]].forEach(([c,v])=>{const L=String.fromCharCode(64+c);tr.getCell(c).value=c===9?{formula:L+t1,result:v}:{formula:'SUM('+L+t0+':'+L+t1+')',result:v};tr.getCell(c).numFmt=NF});
+   for(let c=1;c<=9;c++){const x=tr.getCell(c);x.font={name:F,bold:true,size:10};x.fill={type:'pattern',pattern:'solid',fgColor:{argb:LG}};x.border={...bd,top:{style:'medium',color:{argb:GR}}}}
+   ws.pageSetup={orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,printTitlesRow:'4:4'};ws.autoFilter={from:{row:4,column:1},to:{row:4,column:9}}}
+  // ---- Por cliente
+  {const ws=wb.addWorksheet('Por cliente',{views:[{state:'frozen',xSplit:1,ySplit:4,showGridLines:false}]});
+   const days=V.b-V.a<=31?V.R.map(r=>r.n):[],cs=[...V.cli.values()].sort((x,y)=>y.t-x.t),nc=1+days.length+3;
+   ws.columns=[{width:28},...days.map(()=>({width:8})),{width:14},{width:14},{width:14}];title(ws,'PROGRAMAÇÃO POR CLIENTE · '+nm.toUpperCase(),nc);
+   const hr=ws.getRow(4);hr.getCell(1).value='Cliente';days.forEach((n,i)=>hr.getCell(2+i).value=pad(new Date(n*D).getUTCDate())+'/'+pad(new Date(n*D).getUTCMonth()+1));[['Programado'],['Carregado'],['Pendente']].forEach((t,i)=>hr.getCell(2+days.length+i).value=t[0]);head(hr,1);
+   cs.forEach((c,i)=>{const row=ws.getRow(5+i),rl=V.rl[norm(c.c)]||0,a=[c.c,...days.map(n=>c.by.get(n)||null),c.t,+rl.toFixed(2),+Math.max(0,c.t-rl).toFixed(2)];
+     a.forEach((v,j)=>{const x=row.getCell(j+1);x.value=v;x.border=bd;x.font={name:F,size:10,bold:j===1+days.length};if(j>0)x.numFmt=NF;if(j>0&&j<=days.length&&v)x.fill={type:'pattern',pattern:'solid',fgColor:{argb:YL}}})});
+   if(!cs.length){ws.getCell(5,1).value='Nenhum volume programado no período.';ws.getCell(5,1).font={name:F,italic:true,color:{argb:'FF777777'}}}
+   ws.pageSetup={orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0}}
+  const buf=await wb.xlsx.writeBuffer();
+  await saveFile(plFile(V,'xlsx','Planejamento'),new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+  plMsg('✓ Excel gerado.');
+}
+async function plPdf(){
+  const V=plBuild();if(!V.ok){plMsg('Informe um período válido.');return}
+  plMsg('Gerando PDF…');
+  await loadLib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','jsPDF');
+  await loadLib('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js','jsPDF-AutoTable');
+  const {jsPDF}=window.jspdf,p=V.p,u=V.u,dg=plDg(p),cf=PL.cfg[p],nm=p==='co2'?'CO2':'BIOMETANO',per=isoBR(n2i(V.a))+' a '+isoBR(n2i(V.b)),N=v=>v==null?'-':fmt(v,dg);
+  const doc=new jsPDF({unit:'mm',format:'a4'}),W=doc.internal.pageSize.getWidth(),G=[11,122,90],DG=[10,90,69];
+  doc.setFillColor(...G);doc.rect(0,0,W,24,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text('FORMULARIO DE PLANEJAMENTO · '+nm,12,11);
+  doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.text('Gas Verde · Grupo Urca Energia  |  Periodo: '+per+'  |  Unidade: '+u+'  |  Margem de congelamento: '+fmt(+cf.m||0,1)+'%',12,18);
+  doc.setTextColor(30);
+  const kp=[['Producao liberada',N(V.tot.lib)],['Demanda programada',N(V.tot.prg)],['Real carregado',N(V.tot.ld)],['Saldo no fim do periodo',V.last?N(V.last.sal):'-']],bw=(W-24-9)/4;
+  kp.forEach((k,i)=>{const x=12+i*(bw+3);doc.setDrawColor(...G);doc.setFillColor(230,242,238);doc.roundedRect(x,29,bw,16,2,2,'FD');doc.setFontSize(8);doc.setTextColor(...DG);doc.setFont('helvetica','bold');doc.text(k[0].toUpperCase(),x+bw/2,34,{align:'center'});doc.setFontSize(13);doc.setTextColor(20);doc.text(k[1]+' '+u,x+bw/2,41.5,{align:'center'})});
+  doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(...DG);doc.text('1. Producao disponivel e saldo por dia',12,53);
+  const rows=V.R.map(r=>{const dt=new Date(r.n*D);return[pad(dt.getUTCDate())+'/'+pad(dt.getUTCMonth()+1),DSEM[dt.getUTCDay()],r.none?'-':N(r.prod)+(r.real?'':' (proj.)'),N(r.lib),N(r.disp),r.prg?N(r.prg):'-',r.ld?N(r.ld):'-',N(r.sal)]});
+  const sals=V.R.map(r=>r.sal);
+  doc.autoTable({startY:55,head:[['Data','Dia','Producao ('+u+')','Liberado','Previsao carreg.','Demanda comercial','Real carregado','Saldo']],body:rows,foot:[['Total','',N(V.tot.prod),N(V.tot.lib),'',N(V.tot.prg),N(V.tot.ld),V.last?N(V.last.sal):'-']],theme:'grid',margin:{left:12,right:12,bottom:14},
+    styles:{fontSize:7.6,cellPadding:1.3,lineColor:[191,214,206],lineWidth:.15,textColor:30},headStyles:{fillColor:G,textColor:255,halign:'center',fontStyle:'bold'},footStyles:{fillColor:[230,242,238],textColor:20,fontStyle:'bold'},
+    columnStyles:{0:{halign:'center',cellWidth:16},1:{halign:'center',cellWidth:12},2:{halign:'right'},3:{halign:'right'},4:{halign:'right'},5:{halign:'right'},6:{halign:'right'},7:{halign:'right',fontStyle:'bold'}},
+    didParseCell:d=>{if(d.section==='body'){const r=V.R[d.row.index];if(r&&!r.real)d.cell.styles.fillColor=[245,245,245];if(r&&d.column.index===5&&r.prg)d.cell.styles.fillColor=[255,244,204];if(d.column.index===7&&sals[d.row.index]<0)d.cell.styles.textColor=[229,25,44]}}});
+  let y=doc.lastAutoTable.finalY+8;if(y>235){doc.addPage();y=16}
+  doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(...DG);doc.text('2. Programacao da Diretoria Comercial (preencher)',12,y);
+  doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(90);doc.text('Informe data, cliente e volume ('+u+') a ser transportado. Respeite o saldo disponivel da tabela acima.',12,y+4.5);
+  const pre=V.lst.map(r=>[isoBR(n2i(r.d)),r.c,N(r.v),'']),blank=Math.max(8,18-pre.length),body=pre.concat(Array.from({length:blank},()=>['','','','']));
+  doc.autoTable({startY:y+7,head:[['Data','Cliente','Volume ('+u+')','Observacao']],body,theme:'grid',margin:{left:12,right:12,bottom:30},styles:{fontSize:9,cellPadding:{top:3.2,bottom:3.2,left:2,right:2},lineColor:[150,170,162],lineWidth:.2,textColor:20,minCellHeight:8},headStyles:{fillColor:G,textColor:255,halign:'center',fontStyle:'bold'},columnStyles:{0:{cellWidth:26,halign:'center'},1:{cellWidth:70},2:{cellWidth:32,halign:'right'},3:{}}});
+  const n=doc.internal.getNumberOfPages();
+  for(let i=1;i<=n;i++){doc.setPage(i);const H=doc.internal.pageSize.getHeight();doc.setDrawColor(120);doc.setLineWidth(.2);
+    if(i===n){doc.line(12,H-20,92,H-20);doc.line(112,H-20,W-12,H-20);doc.setFontSize(8);doc.setTextColor(90);doc.text('Responsavel (Comercial)',12,H-16);doc.text('Data / Assinatura',112,H-16)}
+    doc.setFontSize(7.5);doc.setTextColor(130);doc.text('Gerado em '+new Date().toLocaleString('pt-BR')+'  |  Producao projetada = media movel de 3 dias  |  Pagina '+i+'/'+n,W/2,H-6,{align:'center'})}
+  await saveFile(plFile(V,'pdf','Formulario_Planejamento'),doc.output('blob'));
+  plMsg('✓ PDF gerado.');
+}
+document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closest('#pg-planejamento'))return;
+  if(t.name==='plp'){PS.prod=t.value;PS.a=null;drawPl()}
+  else if(t.id==='pl-a'||t.id==='pl-b'){if(t.value){PS[t.id==='pl-a'?'a':'b']=i2n(t.value);if(PS.b<PS.a){if(t.id==='pl-a')PS.b=PS.a;else PS.a=PS.b}drawPl()}}
+  else if(t.id==='pl-m'){PL.cfg[PS.prod].m=Math.max(0,Math.min(100,+t.value||0));plPersist();drawPl()}
+  else if(t.id==='pl-si'){const V=plBuild();PL.cfg[PS.prod].si[V.C.key]=+t.value||0;plPersist();drawPl()}});
+document.addEventListener('submit',e=>{if(e.target.id!=='pl-f')return;e.preventDefault();
+  const d=$('#pl-d').value,c=$('#pl-c').value.trim(),v=parseFloat($('#pl-v').value);
+  if(!d||!c||!(v>=0)){$('#pl-msg').textContent='Preencha data, cliente e volume.';return}
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  PL.rows.push({i:id,p:PS.prod,d:i2n(d),c,v});plPersist();
+  const dn=i2n(d);if(dn<PS.a)PS.a=dn;if(dn>PS.b)PS.b=dn;
+  drawPl();$('#pl-msg').textContent='✓ Lançado: '+isoBR(d).slice(0,5)+' · '+c+' · '+fmt(v,plDg(PS.prod))+' '+plUn(PS.prod);$('#pl-d').value=d;$('#pl-c').focus()});
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#pg-planejamento button');if(!t)return;
+  if(t.id==='pl-save'){plSave()}
+  else if(t.id==='pl-x'){plExport().catch(er=>plMsg('Não foi possível gerar o Excel: '+(er&&er.message||er)))}
+  else if(t.id==='pl-pdf'){plPdf().catch(er=>plMsg('Não foi possível gerar o PDF: '+(er&&er.message||er)))}
+  else if(t.dataset.pldel){PL.rows=PL.rows.filter(r=>r.i!==t.dataset.pldel);plPersist();drawPl()}});
 function drawPj(){
   const k=$('#pj-k'),t=$('#pj-t'),note=$('#pj-note');
   if(!PJ||!PJ.size){note.innerHTML='Nenhuma planilha de Projeção Mensal carregada. Use <a href="#upload">Upload dos arquivos</a>.';k.innerHTML='';t.innerHTML='';$('#pj-y').innerHTML='';CH.pj1?.destroy();return}
@@ -1138,7 +1330,7 @@ function render(){
   $('#home').hidden=hub;
   {const ps=$('#psub');if(ps)ps.hidden=S.page!=='producao';const ls=$('#lsub');if(ls)ls.hidden=S.page!=='logistica'}
   ['.bar','#info'].forEach(s=>{$(s).hidden=home});
-  $('#pg-inicio').hidden=S.page!=='inicio';$('#pg-hub').hidden=!hub;$('#pg-projecao').hidden=!pj;$('#pg-planejamento').hidden=!pln;if(pj)drawPj();
+  $('#pg-inicio').hidden=S.page!=='inicio';$('#pg-hub').hidden=!hub;$('#pg-projecao').hidden=!pj;$('#pg-planejamento').hidden=!pln;if(pln)drawPl();if(pj)drawPj();
   $('#tema').hidden=S.page==='inicio';
   if(home){['#empty','#pg-producao','#pg-co2','#pg-logistica'].forEach(s=>{$(s).hidden=true});syncDiary();return}
   const has=!!cur()&&cur().size>0,lkmsg=S.page==='logistica'&&S.lsec!=='carregamento'&&!has;
@@ -2553,10 +2745,11 @@ async function loginOk(e,p){
   try{if(window.crypto&&crypto.subtle){const[a,b]=await Promise.all([shaHex(e),shaHex(p)]);return a===AUTHK.e&&b===AUTHK.p}}catch(x){}
   return fnv(e)===AUTHK.fe&&fnv(p)===AUTHK.fp;
 }
-function abrirLogin(){const m=$('#lg');m.hidden=false;$('#lg-err').textContent='';$('#lg-p').value='';setTimeout(()=>$('#lg-e').focus(),30)}
+let LOGNEXT='#upload';
+function abrirLogin(){$('#lg-m').textContent=LOGNEXT==='#planejamento'?'Informe e-mail e senha para acessar o Planejamento.':'Informe e-mail e senha para carregar arquivos.';const m=$('#lg');m.hidden=false;$('#lg-err').textContent='';$('#lg-p').value='';setTimeout(()=>$('#lg-e').focus(),30)}
 function fecharLogin(){$('#lg').hidden=true}
 $('#lg-f').onsubmit=async ev=>{ev.preventDefault();
-  if(await loginOk($('#lg-e').value,$('#lg-p').value)){AUTH=true;try{sessionStorage.setItem('gv_auth','1')}catch(e){}fecharLogin();location.hash==='#upload'?route():(location.hash='#upload')}
+  if(await loginOk($('#lg-e').value,$('#lg-p').value)){AUTH=true;try{sessionStorage.setItem('gv_auth','1')}catch(e){}fecharLogin();location.hash===LOGNEXT?route():(location.hash=LOGNEXT)}
   else{$('#lg-err').textContent='E-mail ou senha incorretos.';$('#lg-p').value='';$('#lg-p').focus()}};
 $('#lg-c').onclick=()=>{fecharLogin();history.replaceState(null,'',location.pathname+location.search+'#inicio');route()};
 $('#lg').addEventListener('keydown',e=>{if(e.key==='Escape')$('#lg-c').click()});
@@ -2564,7 +2757,7 @@ $('#lg').addEventListener('keydown',e=>{if(e.key==='Escape')$('#lg-c').click()})
 (function(){const f=document.getElementById('fz');if(!f)return;const set=()=>document.documentElement.style.setProperty('--fzh',f.offsetHeight+'px');set();try{new ResizeObserver(set).observe(f)}catch(e){addEventListener('resize',set)}})();
 function route(){
   let pg;const h=location.hash.slice(1);pg=h==='co2'?'co2':h.indexOf('producao')===0?'producao':h.indexOf('logistica')===0?'logistica':h==='projecao'?'projecao':h==='planejamento'?'planejamento':h==='upload'?'inicio':'hub';const sec=pg==='producao'&&h.length>9?h.slice(9):'',same=S.routed&&pg===S.page;
-  if(pg==='inicio'&&!AUTH){pg='hub';abrirLogin()}else fecharLogin();
+  if((pg==='inicio'||pg==='planejamento')&&!AUTH){LOGNEXT=pg==='inicio'?'#upload':'#planejamento';pg='hub';abrirLogin()}else fecharLogin();
   S.page=pg;S.routed=true;
   const nl=pg==='logistica'?(['carregamento','kpis','fatos'].includes(h.slice(10))?h.slice(10):'carregamento'):S.lsec,chl=nl!==S.lsec;S.lsec=nl;
   const ns=pg==='producao'?(['avanco','kpis','ocorrencias'].includes(sec)?sec:'avanco'):S.sec,chg=ns!==S.sec;
