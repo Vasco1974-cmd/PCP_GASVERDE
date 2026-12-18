@@ -1193,7 +1193,7 @@ function drawPl(){
    const QI=(t,v,sb)=>`<div class="qi"><div class="qt">${t}</div><div class="qb">${v}</div><div class="qs">${sb||''}</div></div>`,SY=x=>`<div class="qo">${x}</div>`,VU=v=>plF(v,p)+' <small>'+u+'</small>',tt=V.tot.libR+V.tot.libP;
    h+=`<div class="pjkpi pleqg"><div class="card kpi2"><div class="kl">Produção disponível</div><div class="pleq">${QI('Produção liberada',VU(V.tot.libR),'real · margem '+fmt(cf.m,1)+'%')}${SY('+')}${QI('Projeção',VU(V.tot.libP),'média móvel 3 dias')}${SY('=')}${QI('Total',VU(tt),'liberado + projetado')}</div></div>
    <div class="card kpi2"><div class="kl">Demanda a carregar</div><div class="pleq">${QI('Demanda programada',VU(V.tot.prg),'Gerência Comercial · '+V.lst.length+' lançamento(s)')}${SY('−')}${QI('Real carregado',VU(V.tot.ld),'arquivos de logística')}${SY('=')}${QI('A carregar',VU(V.tot.prg-V.tot.ld),'programado − carregado')}</div></div>
-   <div class="card kpi2 pley"><div class="kl">Estoque</div><div class="pleq">${QI('Estoque fim do período',V.last?VU(V.last.sal):'—','a programar pelo comercial')}</div></div></div>`;
+   <div class="card kpi2 pley"><div class="kl">Estoque</div><div class="pleq">${QI('Estoque fim do período',VU(tt-V.tot.ld),'produção disponível − carregado')}</div></div></div>`;
    h+=`<div class="card"><h2>Programação por cliente</h2>`;
    if(!V.cli.size)h+=`<p class="muted">Nenhum volume programado no período.</p>`;
    else{
@@ -1233,7 +1233,7 @@ async function plPdf(){
     doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(214,31,44);doc.text('Ordem de Serviço: '+os.num,M,31.5)};
   head();
   const AV=W-2*M-10,BWS=[AV*.35,AV*.44,AV*.21],cy=35,bh=23,tt=V.tot.libR+V.tot.libP,
-   BX=[[['Produção liberada',N(V.tot.libR)],['Projeção',N(V.tot.libP)],['Total',N(tt)]],[['Demanda programada [Gerência Comercial]',N(V.tot.prg)],['Real carregado',N(V.tot.ld)],['A carregar',N(V.tot.prg-V.tot.ld)]],[['Estoque fim do período',V.last?N(V.last.sal):'-']]];
+   BX=[[['Produção liberada',N(V.tot.libR)],['Projeção',N(V.tot.libP)],['Total',N(tt)]],[['Demanda programada [Gerência Comercial]',N(V.tot.prg)],['Real carregado',N(V.tot.ld)],['A carregar',N(V.tot.prg-V.tot.ld)]],[['Estoque fim do período',N(tt-V.tot.ld)]]];
   let bx0=M;BX.forEach((bx,bi)=>{const bw=BWS[bi],x0=bx0,og=bx.length>1?6:0,n=bx.length,cw=(bw-4-(n-1)*og)/n;bx0+=bw+5;doc.setDrawColor(...G);doc.setLineWidth(.25);if(bi===2){doc.setDrawColor(230,180,0);doc.setFillColor(255,244,184)}else doc.setFillColor(230,242,238);doc.roundedRect(x0,cy,bw,bh,2.5,2.5,'FD');
     bx.forEach((k,i)=>{const cx=x0+2+i*(cw+og);doc.setFont('helvetica','bold');doc.setFontSize(6);if(bi===2)doc.setTextColor(90,70,0);else doc.setTextColor(...DG);const ls=doc.splitTextToSize(k[0].toUpperCase(),cw-1);doc.text(ls,cx+cw/2,cy+5,{align:'center',lineHeightFactor:1.1});
       doc.setFontSize(land?11.5:10);if(bi===2)doc.setTextColor(90,70,0);else if(i===n-1)doc.setTextColor(10,90,69);else doc.setTextColor(20,20,20);doc.text(k[1]+' '+u,cx+cw/2,cy+bh-5,{align:'center'});
