@@ -415,6 +415,7 @@ summary{cursor:pointer;font-weight:600}
       <ul>
         <li><a href="#producao" data-p="producao">Biometano</a></li>
         <li><a href="#co2" data-p="co2">CO₂</a></li>
+        <li><a href="#producao-ocorrencias" data-p="producao-oc">Fatos Relevantes</a></li>
       </ul>
     </li>
     <li><a href="#logistica" data-p="logistica">Logística</a></li>
@@ -433,8 +434,8 @@ summary{cursor:pointer;font-weight:600}
     </div>
     <label>Ano <select id="sy"></select></label>
     <label id="lm"><span id="lmt">Mês</span> <select id="sm"></select></label>
-    <nav class="psub" id="psub" aria-label="Seções da Produção"><a href="#producao-avanco" data-s="avanco">Avanço Físico</a><a href="#producao-kpis" data-s="kpis">KPI’s</a><a href="#producao-ocorrencias" data-s="ocorrencias">Fatos Relevantes</a></nav>
-    <nav class="psub" id="lsub" aria-label="Seções da Logística" hidden><a href="#logistica-carregamento" data-s="carregamento">Carregamento</a><a href="#logistica-kpis" data-s="kpis">KPI’s</a><a href="#logistica-fatos" data-s="fatos">Fatos Relevantes</a></nav>
+    <nav class="psub" id="psub" aria-label="Seções da Produção"><a href="#producao-avanco" data-s="avanco">Avanço Físico</a><a href="#producao-kpis" data-s="kpis">KPI’s</a></nav>
+    <nav class="psub" id="lsub" aria-label="Seções da Logística" hidden><a href="#logistica-carregamento" data-s="carregamento">Carregamento</a><a href="#logistica-kpis" data-s="kpis">KPI’s</a></nav>
   </section>
   <div class="info" id="info" aria-live="polite"></div>
   </div>
@@ -2716,7 +2717,7 @@ function applySec(){
   ['avanco','kpis','ocorrencias'].forEach(i=>{const e=$('#sec-'+i);if(e)e.style.display=(S.secAll||i===S.sec)?'':'none'});
   ['carregamento','kpis','fatos'].forEach(i=>{const e=$('#lsec-'+i);if(e)e.style.display=i===S.lsec?'':'none'});
 }
-function navMark(){document.querySelectorAll('#tnav a[data-p]').forEach(a=>a.setAttribute('aria-current',a.dataset.p===S.page?'true':'false'))}
+function navMark(){document.querySelectorAll('#tnav a[data-p]').forEach(a=>a.setAttribute('aria-current',a.dataset.p===(S.page==='producao'&&S.sec==='ocorrencias'?'producao-oc':S.page==='logistica'&&S.lsec==='fatos'?'logistica-fa':S.page)?'true':'false'))}
 function spy(){navMark();
   if(S.page==='logistica'){document.querySelectorAll('#lsub a[data-s]').forEach(a=>a.setAttribute('aria-current',a.dataset.s===S.lsec?'true':'false'));return}
   if(S.page!=='producao')return;
