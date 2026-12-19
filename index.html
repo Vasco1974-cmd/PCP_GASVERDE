@@ -1238,7 +1238,7 @@ async function plPdf(){
     {const y2=10.5+12.5*0.3528*1.15,t2='Carregamento Logístico – '+(p==='co2'?'CO':'Biometano');
      if(p==='co2'){const w1=doc.getTextWidth(t2);doc.setFontSize(8.5);const w2=doc.getTextWidth('2');doc.setFontSize(12.5);const x0=W-M-w1-w2;doc.text(t2,x0,y2);doc.setFontSize(8.5);doc.text('2',x0+w1,y2+1.1);doc.setFontSize(12.5)}
      else doc.text(t2,W-M,y2,{align:'right'})}
-    doc.setFont('helvetica','normal');doc.setFontSize(8.2);doc.setTextColor(80);doc.text('Período: '+per+'   |   Unidade: '+u+'   |   Margem de congelamento: '+fmt(+cf.m||0,1)+'%',W-M,21,{align:'right'});
+    doc.setFont('helvetica','bold');doc.setFontSize(8.2);doc.setTextColor(126,238,104);doc.text('Período: '+per+'   |   Unidade: '+u+'   |   Margem de congelamento: '+fmt(+cf.m||0,1)+'%',W-M,21,{align:'right'});
     doc.setDrawColor(...G);doc.setLineWidth(.7);doc.line(M,24.5,W-M,24.5);
     doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(214,31,44);doc.text('Ordem de Serviço: '+os.num,M,31.5)};
   head();
