@@ -37,7 +37,7 @@ h1,h2,.kv{font-family:Sora,"Source Sans 3",system-ui,sans-serif}
 .ho a:focus-visible{outline:3px solid var(--g1);outline-offset:2px}
 .ho h2{margin:0 0 6px;font-size:1.3rem}
 .ho p{margin:0;color:var(--muted)}
-.ho .upc{border-top:6px solid var(--g1);padding:22px;display:grid;gap:10px;align-content:start}
+.ho .upc{border-top:6px solid var(--g1);padding:22px;display:grid;gap:10px 28px;align-content:start;grid-template-columns:repeat(3,minmax(0,1fr))}#pg-inicio .ho{grid-template-columns:1fr}#pg-inicio .ho{gap:10px}#pg-inicio .ho .upc{padding:10px 16px 12px;gap:4px 22px;border-top-width:4px}#pg-inicio .ho .upc h2{font-size:1rem}#pg-inicio .ho .upc p{font-size:.76rem}#pg-inicio .ho .upc .sub-up{gap:3px;padding-left:14px}#pg-inicio .ho .upc .btn{padding:5px 11px;font-size:.74rem}#pg-inicio .ho .upc .upd{font-size:.68rem;padding:2px 9px}#pg-inicio .ho .upc .muted{font-size:.68rem;line-height:1.3}#pg-inicio h2.st{font-size:.9rem;padding:5px 18px;margin:6px 0 8px}#pg-inicio .ho .upc .sub-up:first-of-type{padding-left:0;border-left:0}.ho .upc>h2,.ho .upc>p{grid-column:1/-1}.ho .upc .sub-up{border-top:0!important;padding-top:0!important;margin-top:0!important;border-left:1px dashed var(--line);padding-left:18px}.ho .upc .sub-up:first-of-type{border-left:0;padding-left:0}@media(max-width:900px){.ho .upc{grid-template-columns:1fr}.ho .upc .sub-up{border-left:0;padding-left:0;border-top:1px dashed var(--line)!important;padding-top:12px!important}}
 .ho .upc.over{border-top-color:var(--g2);background:var(--field)}
 .ho .upc h2{margin:0;font-size:1.3rem}
 .ho .upc p{margin:0;color:var(--muted)}
@@ -420,7 +420,12 @@ summary{cursor:pointer;font-weight:600}
     </li>
     <li><a href="#logistica" data-p="logistica">Logística</a></li>
     <li><a href="#planejamento" data-p="planejamento">Planejamento</a></li>
-    <li><a href="#upload" data-p="inicio">Upload dos arquivos</a></li>
+    <li class="g"><span class="tj">Upload dos arquivos</span>
+      <ul>
+        <li><a href="#upload" data-p="inicio">Uploads</a></li>
+        <li><a href="#gerar-programacao" data-p="gerar">Gerar Programação</a></li>
+      </ul>
+    </li>
     <li><a href="#projecao" data-p="projecao">Projeção</a></li>
   </ul>
 </aside>
@@ -457,7 +462,9 @@ summary{cursor:pointer;font-weight:600}
   </section>
 
   <section id="pg-inicio" hidden>
+    <div id="up-sec-up">
     <p class="muted">Carregue as planilhas abaixo. Depois, use o botão Início para voltar ao menu de páginas.</p>
+    <h2 class="st" style="margin-top:8px">Uploads</h2>
     <div class="ho">
       <div class="card upc" id="up-p"><h2>Biometano</h2><p>Planilhas da página Produção Biometano: dados de produção, KPI’s e ocorrências.</p>
         <div class="sub-up" id="ub-p"><div class="upd" id="upd-p">Sem atualização ainda</div><input type="file" id="fp" accept=".xlsx,.xls,.csv" hidden><button class="btn" id="bp" type="button">Carregar Planilha Produção</button><div class="muted" id="stp" aria-live="polite">Nenhum arquivo carregado.</div></div>
@@ -466,14 +473,14 @@ summary{cursor:pointer;font-weight:600}
       <div class="card upc" id="up-c"><h2>Produção CO₂</h2><p>Planilhas da página Produção CO₂.</p>
         <div class="sub-up" id="ub-pc"><div class="upd" id="upd-pc">Sem atualização ainda</div><input type="file" id="fpc" accept=".xlsx,.xls,.csv" hidden><button class="btn" id="bpc" type="button">Carregar Planilha Produção CO₂</button><div class="muted" id="stpc" aria-live="polite">Nenhum arquivo carregado.</div></div>
         <div class="sub-up" id="ub-kc"><div class="upd" id="upd-kc">Sem atualização ainda</div><input type="file" id="fkc" accept=".xlsx,.xls,.csv" hidden><button class="btn" id="bkc" type="button">Carregar Planilha KPI’s CO₂</button><div class="muted" id="stkc" aria-live="polite">Nenhum arquivo carregado.</div></div></div>
-      <div class="card upc" id="up-l"><h2>Logística</h2><div class="upd" id="upd-l">Sem atualização ainda</div><p>Planilha com a aba de logística (volume carregado por cliente).</p><input type="file" id="fl" accept=".xlsx,.xls,.csv" hidden><button class="btn" id="bl" type="button">Carregar planilha de Logística</button><div class="muted" id="stl" aria-live="polite">Nenhum arquivo carregado.</div><div class="sub-up" id="ub-lk" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)"><div class="upd" id="upd-lk">Sem atualização ainda</div><input type="file" id="flk" accept=".xlsx,.xls,.csv" hidden><button class="btn" id="blk" type="button">Carregar Planilha KPI’s de Logística</button><div class="muted" id="stlk" aria-live="polite">Nenhum arquivo carregado.</div></div><div class="sub-up" id="ub-vd" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)"><div class="upd" id="upd-vd">Sem atualização ainda</div><input type="file" id="fvd" accept=".xlsx,.xls,.csv" hidden><button class="btn" id="bvd" type="button">Carregar planilha de Vendas</button><div class="muted" id="stvd" aria-live="polite">Nenhum arquivo carregado.</div></div></div>
-      <div class="card upc" id="up-j"><h2>Projeção Mensal</h2><div class="upd" id="upd-j">Sem atualização ainda</div><p>Planilha de projeção (aba Projeção, valores por dia). Alimenta os comparativos Real x Projetado.</p><input type="file" id="fj" accept=".xlsx,.xls,.csv" hidden><button class="btn" id="bj" type="button">Carregar planilha de Projeção Mensal</button><div class="muted" id="stj" aria-live="polite">Nenhum arquivo carregado.</div></div>
+      <div class="card upc" id="up-l"><h2>Logística</h2><p>Planilha com a aba de logística (volume carregado por cliente), KPI’s de Logística e Vendas.</p><div class="sub-up" id="ub-l"><div class="upd" id="upd-l">Sem atualização ainda</div><input type="file" id="fl" accept=".xlsx,.xls,.csv" hidden><button class="btn" id="bl" type="button">Carregar planilha de Logística</button><div class="muted" id="stl" aria-live="polite">Nenhum arquivo carregado.</div></div><div class="sub-up" id="ub-lk" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)"><div class="upd" id="upd-lk">Sem atualização ainda</div><input type="file" id="flk" accept=".xlsx,.xls,.csv" hidden><button class="btn" id="blk" type="button">Carregar Planilha KPI’s de Logística</button><div class="muted" id="stlk" aria-live="polite">Nenhum arquivo carregado.</div></div><div class="sub-up" id="ub-vd" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)"><div class="upd" id="upd-vd">Sem atualização ainda</div><input type="file" id="fvd" accept=".xlsx,.xls,.csv" hidden><button class="btn" id="bvd" type="button">Carregar planilha de Vendas</button><div class="muted" id="stvd" aria-live="polite">Nenhum arquivo carregado.</div></div></div>
+      <div class="card upc" id="up-j"><h2>Projeção Mensal</h2><p>Planilha de projeção (aba Projeção, valores por dia). Alimenta os comparativos Real x Projetado.</p><div class="sub-up" id="ub-j"><div class="upd" id="upd-j">Sem atualização ainda</div><input type="file" id="fj" accept=".xlsx,.xls,.csv" hidden><button class="btn" id="bj" type="button">Carregar planilha de Projeção Mensal</button><div class="muted" id="stj" aria-live="polite">Nenhum arquivo carregado.</div></div></div>
     </div>
-    <div class="card repc">
-      <div><h2>Relatório executivo</h2><p class="muted">Gera uma apresentação em PowerPoint (.pptx) para reuniões executivas, com a logo da Gás Verde em todos os slides.</p><p class="muted" id="repInfo"></p></div>
-      <div class="repa"><button class="btn" id="repBtn" type="button">Baixar relatório (.pptx)</button><button class="btn" id="repHtml" type="button">Gerar relatório HTML (para compartilhar)</button><div class="muted" id="repSt" aria-live="polite"></div></div>
     </div>
+    <div id="up-sec-gp" hidden>
+    <h2 class="st" style="margin-top:8px">Gerar Programação</h2>
     <div id="pl-ed" class="pled"></div>
+    </div>
   </section>
 
   <section id="pg-producao" hidden>
@@ -1194,7 +1201,7 @@ function plHtml(mode){
     ${E?`<button class="btn" id="pl-osn" type="button"${PS.edit?' disabled':''} style="background:#12a66b;color:#fff">Gerar OS</button>
     <button class="btn" id="pl-osa" type="button"${osc?'':' disabled'}${PS.edit?' style="background:#12a66b;color:#fff"':''}>${PS.edit?'Salvar alteração':'Alterar'}</button>${PS.edit?'<button class="btn" id="pl-osc" type="button">Cancelar</button>':''}
     <button class="btn" id="pl-osd" type="button"${osc&&!PS.edit?'':' disabled'}${PS.arm?' style="background:#e5192c;color:#fff"':''}>${PS.arm?'Confirmar exclusão':'Excluir'}</button>`:`<button class="btn" id="pl-pdf" type="button"${osc?'':' disabled'}>Baixar formulário em PDF</button>`}</div>
-   <p class="muted" style="margin:2px 0 6px;font-size:.78rem">${E?(osc?'OS selecionada: <b>'+osc.num+'</b> · período '+isoBR(n2i(osc.a))+' a '+isoBR(n2i(osc.b))+'. “Alterar” libera a edição dos volumes em vermelho na tabela “Programação por cliente”.':'“Gerar OS” cria a próxima Ordem de Serviço (Sem-NN-Mês-Ano) com o período acima; a numeração volta a 01 a cada mês.'):(osc?'OS selecionada: <b>'+osc.num+'</b> · período '+isoBR(n2i(osc.a))+' a '+isoBR(n2i(osc.b))+'.':'Selecione uma Ordem de Serviço para baixar o formulário em PDF. As Ordens são geradas em Upload dos arquivos.')}</p>`;
+   <p class="muted" style="margin:2px 0 6px;font-size:.78rem">${E?(osc?'OS selecionada: <b>'+osc.num+'</b> · período '+isoBR(n2i(osc.a))+' a '+isoBR(n2i(osc.b))+'. “Alterar” libera a edição dos volumes em vermelho na tabela “Programação por cliente”.':'“Gerar OS” cria a próxima Ordem de Serviço (Sem-NN-Mês-Ano) com o período acima; a numeração volta a 01 a cada mês.'):(osc?'OS selecionada: <b>'+osc.num+'</b> · período '+isoBR(n2i(osc.a))+' a '+isoBR(n2i(osc.b))+'.':'Selecione uma Ordem de Serviço para baixar o formulário em PDF. As Ordens são geradas em Upload dos arquivos › Gerar Programação.')}</p>`;
   if(!V.ok){h+=`<p class="muted">Informe um período válido (até 400 dias).</p></div>`}
   else{
    const prodNote=plReal(p).size?'':'<p class="muted">Sem produção lançada para '+plNm(p)+' — carregue a planilha em <a href="#upload">Upload dos arquivos</a>.</p>';
@@ -2728,7 +2735,7 @@ function applySec(){
   ['avanco','kpis','ocorrencias'].forEach(i=>{const e=$('#sec-'+i);if(e)e.style.display=(S.secAll||i===S.sec)?'':'none'});
   ['carregamento','kpis','fatos'].forEach(i=>{const e=$('#lsec-'+i);if(e)e.style.display=i===S.lsec?'':'none'});
 }
-function navMark(){document.querySelectorAll('#tnav a[data-p]').forEach(a=>a.setAttribute('aria-current',a.dataset.p===(S.page==='producao'&&S.sec==='ocorrencias'?'producao-oc':S.page==='logistica'&&S.lsec==='fatos'?'logistica-fa':S.page)?'true':'false'))}
+function navMark(){document.querySelectorAll('#tnav a[data-p]').forEach(a=>a.setAttribute('aria-current',a.dataset.p===(S.page==='producao'&&S.sec==='ocorrencias'?'producao-oc':S.page==='logistica'&&S.lsec==='fatos'?'logistica-fa':S.page==='inicio'&&S.up==='gerar'?'gerar':S.page)?'true':'false'))}
 function spy(){navMark();
   if(S.page==='logistica'){document.querySelectorAll('#lsub a[data-s]').forEach(a=>a.setAttribute('aria-current',a.dataset.s===S.lsec?'true':'false'));return}
   if(S.page!=='producao')return;
@@ -2755,8 +2762,8 @@ $('#lg').addEventListener('keydown',e=>{if(e.key==='Escape')$('#lg-c').click()})
 (function(){const h=document.querySelector('header.hd'),sh=()=>document.documentElement.style.setProperty('--hdh',(h?h.offsetHeight:0)+'px');sh();try{new ResizeObserver(sh).observe(h)}catch(e){addEventListener('resize',sh)}})();
 (function(){const f=document.getElementById('fz');if(!f)return;const set=()=>document.documentElement.style.setProperty('--fzh',f.offsetHeight+'px');set();try{new ResizeObserver(set).observe(f)}catch(e){addEventListener('resize',set)}})();
 function route(){
-  let pg;const h=location.hash.slice(1);pg=h==='co2'?'co2':h.indexOf('producao')===0?'producao':h.indexOf('logistica')===0?'logistica':h==='projecao'?'projecao':h==='planejamento'?'planejamento':h==='upload'?'inicio':'hub';const sec=pg==='producao'&&h.length>9?h.slice(9):'',same=S.routed&&pg===S.page;
-  if(pg==='inicio'&&!AUTH){LOGNEXT='#upload';pg='hub';abrirLogin()}else fecharLogin();
+  let pg;const h=location.hash.slice(1);pg=h==='co2'?'co2':h.indexOf('producao')===0?'producao':h.indexOf('logistica')===0?'logistica':h==='projecao'?'projecao':h==='planejamento'?'planejamento':(h==='upload'||h==='gerar-programacao')?'inicio':'hub';const sec=pg==='producao'&&h.length>9?h.slice(9):'',same=S.routed&&pg===S.page;
+  S.up=h==='gerar-programacao'?'gerar':'upload';if(pg==='inicio'&&!AUTH){LOGNEXT='#'+(S.up==='gerar'?'gerar-programacao':'upload');pg='hub';abrirLogin()}else fecharLogin();{const a=$('#up-sec-up'),b=$('#up-sec-gp');if(a)a.hidden=S.up==='gerar';if(b)b.hidden=S.up!=='gerar'}
   S.page=pg;S.routed=true;
   const nl=pg==='logistica'?(['carregamento','kpis','fatos'].includes(h.slice(10))?h.slice(10):'carregamento'):S.lsec,chl=nl!==S.lsec;S.lsec=nl;
   const ns=pg==='producao'?(['avanco','kpis','ocorrencias'].includes(sec)?sec:'avanco'):S.sec,chg=ns!==S.sec;
@@ -2778,7 +2785,7 @@ function setTema(t,save){
 }
 $('#tema').addEventListener('click',e=>{const b=e.target.closest('.sw');if(b)setTema(b.dataset.t,true)});
 {let t='light';try{t=localStorage.getItem('gv_tema')||'light'}catch(e){}setTema(t,false)}
-$('#repBtn').onclick=gerarRelatorio;$('#repHtml').onclick=gerarHtml;
+
 showMeta();route();initStore();
 </script>
 </body>
