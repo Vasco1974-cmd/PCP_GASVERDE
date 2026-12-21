@@ -111,6 +111,8 @@ select,input,textarea{font:inherit;color:var(--ink);background:var(--field);bord
 .kj{width:100%;border-top:1px dashed var(--line);margin-top:6px;padding-top:5px}
 .kc.n1{grid-template-columns:1fr}
 .kc.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px}
+.kc.n4{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 8px}
+#klt .kpi2 .kl,#klt2 .kpi2 .kl{font-weight:700!important}
 .kfull{text-align:center;margin-top:5px}
 .kr{flex-direction:column;align-items:center;gap:3px}
 .kpis.k2{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -125,6 +127,9 @@ select,input,textarea{font:inherit;color:var(--ink);background:var(--field);bord
 .kr .dl{font-size:.74rem;padding:0 7px}
 @media (max-width:860px){.kpis.k2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
 .kpis.k2.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpis.k2.n2{grid-template-columns:repeat(2,minmax(0,1fr))}@media (max-width:560px){.kpis.k2.n2{grid-template-columns:minmax(0,1fr)}}
+.ltm{width:100%;border-collapse:collapse;font-size:.82rem}.ltm th,.ltm td{text-align:left!important}.ltm th{background:rgba(10,122,90,.1);text-align:left;padding:7px 9px;font-size:.72rem;letter-spacing:.3px;border-bottom:1px solid #cfe0d7}.ltm td{padding:7px 9px;border-bottom:1px solid #e3ece7}.ltm tr.tt td{font-weight:700;background:rgba(10,122,90,.07)}.ltm .tg{padding:2px 9px;border-radius:10px;font-weight:700;font-size:.72rem;white-space:nowrap}.ltm .tg.ok{background:#d8f3e4;color:#0a7a40}.ltm .tg.bad{background:#fde0e0;color:#b3141f}.ltm .tg.warn{background:#fff1c2;color:#7a5a00}
+@media (max-width:560px){.kpis.k2.n2{grid-template-columns:minmax(0,1fr)}}
 .kpis.k2.n6{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}@media (max-width:1100px){.kpis.k2.n6{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:560px){.kpis.k2.n6{grid-template-columns:minmax(0,1fr)}}
 .kpis.k2.n5{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}@media (max-width:1000px){.kpis.k2.n5{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:560px){.kpis.k2.n5{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:1000px){.kpis.k2.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -323,7 +328,7 @@ summary{cursor:pointer;font-weight:600}
 @media (max-width:760px){.ockpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 .okc{padding:0 12px 10px;border-top:4px solid var(--g1);text-align:center;display:flex;flex-direction:column}.okc::before{display:none}.okc .ol,.cgc>b{background:var(--g1);color:#fff;width:calc(100% + 24px);margin:0 -12px 8px;padding:7px 6px;font-size:.92rem;font-weight:700;letter-spacing:.04em;line-height:1.2;box-sizing:border-box;max-height:none;overflow:visible;display:flex;align-items:center;justify-content:center;min-height:2.6em}.okc .ov{justify-content:center;margin:2px 0 8px}.okc .ov>span:first-child{font-size:clamp(1.2rem,1.8vw,1.55rem)}.okc .of{justify-content:center;text-align:center;margin-top:auto;font-size:.78rem;flex-direction:column;align-items:center}
 /* tarja verde em todos os títulos de gráficos */
-.card:has(canvas)>h2,.card:has(#lfTb)>h2,.card:has(canvas)>h3,.card:has(#gg)>h2,#cgRes>h2,.och h3{background:var(--g1);color:#fff;padding:8px 14px;border-radius:8px;font-size:.86rem!important;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1.25;margin:0 0 10px!important}
+.card:has(canvas)>h2,.card:has(#ltMx)>h2,.card:has(#lfTb)>h2,.card:has(canvas)>h3,.card:has(#gg)>h2,#cgRes>h2,.och h3{background:var(--g1);color:#fff;padding:8px 14px;border-radius:8px;font-size:.86rem!important;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1.25;margin:0 0 10px!important}
 /* temas escuros: texto das tarjas escuro e rótulos mais claros (contraste) */
 :root[data-theme="navy"] #kp .kpi2 .kl,:root[data-theme="navy"] #kl .kpi2 .kl,:root[data-theme="navy"] #klk .kpi2 .kl,:root[data-theme="navy"] #kEf .kcd .kl,:root[data-theme="navy"] #kQl .kcd .kl,:root[data-theme="navy"] .okc .ol,:root[data-theme="navy"] .cgc>b,:root[data-theme="navy"] .ksec,:root[data-theme="navy"] .gtt,:root[data-theme="navy"] .card:has(canvas)>h2,:root[data-theme="navy"] .card:has(#lfTb)>h2,:root[data-theme="navy"] .card:has(canvas)>h3,:root[data-theme="navy"] .card:has(#gg)>h2,:root[data-theme="navy"] #cgRes>h2,:root[data-theme="navy"] .och h3{color:#04121f!important}
 :root[data-theme="black"] #kp .kpi2 .kl,:root[data-theme="black"] #kl .kpi2 .kl,:root[data-theme="black"] #klk .kpi2 .kl,:root[data-theme="black"] #kEf .kcd .kl,:root[data-theme="black"] #kQl .kcd .kl,:root[data-theme="black"] .okc .ol,:root[data-theme="black"] .cgc>b,:root[data-theme="black"] .ksec,:root[data-theme="black"] .gtt,:root[data-theme="black"] .card:has(canvas)>h2,:root[data-theme="black"] .card:has(#lfTb)>h2,:root[data-theme="black"] .card:has(canvas)>h3,:root[data-theme="black"] .card:has(#gg)>h2,:root[data-theme="black"] #cgRes>h2,:root[data-theme="black"] .och h3{color:#04121f!important}
@@ -591,12 +596,16 @@ summary{cursor:pointer;font-weight:600}
       <div style="display:flex;justify-content:flex-end;margin:0 0 8px"><button class="btn" id="ltRel" type="button">Baixar relatório em PDF</button></div>
       <p class="muted" id="ltMsg" hidden style="margin:6px 0"></p>
       <div class="kpis" id="klt"></div>
+      <div class="kpis" id="klt2" style="margin-top:10px"></div>
+      <div class="card" hidden style="display:none"><h2 id="ltC6T">TEMPO MÉDIO DIÁRIO E NÚMERO DE CARRETAS</h2><div style="display:flex;justify-content:flex-end;margin:0 0 6px"><label class="muted" style="font-size:.8rem">Tempo&nbsp;<select id="ltSelX"><option value="L">Carregamento na mesa</option><option value="T">Tempo total da carreta</option><option value="W">Espera até iniciar</option><option value="S">Saída da base</option></select></label></div><div class="ch" style="height:340px"><canvas id="ltC6"></canvas></div><p class="muted" id="ltC6N" style="margin:6px 0 0;font-size:.78rem"></p></div>
       <div class="card"><h2 id="ltC1T">TEMPO MÉDIO NA BASE POR DIA (h)</h2><div class="ch" style="height:330px"><canvas id="ltC1"></canvas></div><p class="muted" id="ltC1N" style="margin:6px 0 0;font-size:.78rem"></p></div>
-      <div class="g2l">
+      <div class="g2l" hidden style="display:none">
         <div class="card"><h2>CARREGAMENTO POR MESA (h)</h2><div class="ch" style="height:320px"><canvas id="ltC2"></canvas></div><p class="muted" id="ltC2N" style="margin:6px 0 0;font-size:.78rem"></p></div>
         <div class="card"><h2>CHEGADAS NA BASE POR HORA DO DIA</h2><div class="ch" style="height:320px"><canvas id="ltC3"></canvas></div><p class="muted" id="ltC3N" style="margin:6px 0 0;font-size:.78rem"></p></div>
       </div>
-      <div class="card"><h2>PROBLEMAS E AJUSTES REGISTRADOS</h2><div class="ch" style="height:300px"><canvas id="ltC4"></canvas></div><p class="muted" id="ltC4N" style="margin:6px 0 0;font-size:.78rem"></p></div>
+      <div class="card"><h2>COMPOSIÇÃO DOS TEMPOS POR TURNO</h2><p class="muted" style="margin:0 0 6px;font-size:.88rem">Participação de cada etapa na soma das médias</p><div class="ch" style="height:280px"><canvas id="ltC5"></canvas></div><p class="muted" id="ltC5N" style="margin:6px 0 0;font-size:.78rem"></p></div>
+      <div class="card"><h2>MATRIZ DE EFICIÊNCIA POR MESA</h2><div id="ltMx" style="overflow-x:auto"></div><p class="muted" id="ltMxN" style="margin:6px 0 0;font-size:.78rem"></p></div>
+      <div class="card" hidden style="display:none"><h2>PROBLEMAS E AJUSTES REGISTRADOS</h2><div class="ch" style="height:300px"><canvas id="ltC4"></canvas></div><p class="muted" id="ltC4N" style="margin:6px 0 0;font-size:.78rem"></p></div>
     </div>
     </div>
     <div class="secw" id="lsec-fatos"><h2 class="st">Fatos Relevantes</h2>
@@ -1077,7 +1086,7 @@ function kpis2(el,list){
     const ft=o.foot?`<div class="kh kfull"${o.fm?' style="font-size:.68rem;font-weight:400;opacity:.65"':''}>${o.foot}</div>`:'';
     const big=o.txt!=null?esc(o.txt):fmt(c,o.d||0);
     const one=ano&&!o.two,cols=[];
-    if(o.split)o.split.forEach(x=>cols.push(`<div><div class="kh">${x.h}</div><div class="kr"><span>${x.v==null?'—':fmt(x.v,0)}</span>${x.ch!=null?x.ch:`<span class="dl neu">${x.pc==null?'—':fmt(x.pc,1)+'%'}</span>`}</div></div>`));else{
+    if(o.split)o.split.forEach(x=>cols.push(`<div><div class="kh">${x.h}</div><div class="kr"><span>${x.v==null?'—':fmt(x.v,x.d||0)}</span>${x.ch!=null?x.ch:`<span class="dl neu">${x.pc==null?'—':fmt(x.pc,1)+'%'}</span>`}</div></div>`));else{
     if(!one&&!o.noy)cols.push(cell('Ano '+(S.y-1),y,c,o));
     cols.push(cell(one?'Ano '+(S.y-1):'Anterior',p,c,o));
     if(j&&j.v!=null)cols.push(cell('Projetado',j.v,c,o));}
@@ -2645,32 +2654,55 @@ function ltAgg(a,b,mesa){
   o.W=o.nW?o.sW/o.nW:null;o.L=o.nL?o.sL/o.nL:null;o.S=o.nS?o.sS/o.nS:null;o.T=o.nT?o.sT/o.nT:null;return o;
 }
 const ltHm=h=>{if(h==null)return '—';const m=Math.round(h*60);return Math.floor(m/60)+'h'+String(m%60).padStart(2,'0')};
-let LTR=null;
+let LTR=null,LTSEL='L';
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='ltSelX'){LTSEL=e.target.value;if(LTR)drawLt(LTR)}});
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='ltRel')ltRelPdf()});
+function ltDay(a,b){
+  const o={W:[],L:[],S:[],T:[],n:[],pa:[]};
+  if(LKT)for(let d=a;d<=b;d++){const m=LKT.get(d);if(!m)continue;let n=0,nW=0,sW=0,nL=0,sL=0,nS=0,sS=0,nT=0,sT=0,pa=0;
+    m.forEach(x=>{n+=x[2];nW+=x[3];sW+=x[4];nL+=x[5];sL+=x[6];nS+=x[7];sS+=x[8];nT+=x[9];sT+=x[10];pa+=x[17]});
+    if(!n)continue;o.n.push(n);o.pa.push(pa);if(nW)o.W.push(sW/nW);if(nL)o.L.push(sL/nL);if(nS)o.S.push(sS/nS);if(nT)o.T.push(sT/nT)}
+  const mn=v=>v.length?v.reduce((t,x)=>t+x,0)/v.length:null;return{W:mn(o.W),L:mn(o.L),S:mn(o.S),T:mn(o.T),n:mn(o.n),pa:mn(o.pa)}
+}
 function drawLt(r){LTR=r;
   const msg=$('#ltMsg'),has=!!LKT;
-  msg.hidden=has;if(!has){msg.textContent='Sem dados de tempo. Carregue em “Upload dos arquivos” a planilha KPI Logística atualizada, com a aba Base contendo chegada na base, início/fim do abastecimento e saída da base.';$('#klt').innerHTML='';['ltC1','ltC2','ltC3','ltC4'].forEach(i=>{if(CH[i]){CH[i].destroy();delete CH[i]}});return}
+  msg.hidden=has;if(!has){msg.textContent='Sem dados de tempo. Carregue em “Upload dos arquivos” a planilha KPI Logística atualizada, com a aba Base contendo chegada na base, início/fim do abastecimento e saída da base.';$('#klt').innerHTML='';$('#klt2').innerHTML='';['ltC1','ltC2','ltC3','ltC4'].forEach(i=>{if(CH[i]){CH[i].destroy();delete CH[i]}});return}
   const a=ltAgg(r.s,r.ce),pv=ltAgg(r.ps,r.cpe),pn=pv.n?pv:null;
-  kpis2('#klt',[
-    ['Tempo total da carreta','h',a.T,pn&&pn.T,{d:1,inv:1,noy:1,foot:'<span class="kfm">Chegada na base → saída da base<span class="fl">'+ltHm(a.T)+' · '+fmt(a.nT,0)+' cargas com os 3 tempos</span></span>'}],
-    ['Cargas analisadas','cargas',a.n,pn&&pn.n,{noy:1,foot:'<span class="kfm">Abastecimentos da aba Base</span>'}],
-    ['Espera até iniciar','h',a.W,pn&&pn.W,{d:1,inv:1,noy:1,foot:'<span class="kfm">Chegada na base → início do abastecimento<span class="fl">'+ltHm(a.W)+' · '+fmt(a.nW,0)+' cargas válidas</span></span>'}],
-    ['Carregamento na mesa','h',a.L,pn&&pn.L,{d:1,inv:1,noy:1,foot:'<span class="kfm">Início → fim do carregamento na mesa<span class="fl">'+ltHm(a.L)+' · '+fmt(a.nL,0)+' cargas válidas</span></span>'}],
-    ['Tempo de saída','h',a.S,pn&&pn.S,{d:1,inv:1,noy:1,foot:'<span class="kfm">Fim do abastecimento → saída da base<span class="fl">'+ltHm(a.S)+' · '+fmt(a.nS,0)+' cargas válidas</span></span>'}],
-    ['Cargas com problema','cargas',a.pa,pn&&pn.pa,{inv:1,noy:1,foot:'<span class="kfm">'+(a.n?fmt(a.pa/a.n*100,1):'—')+'% das cargas<span class="fl">ajustes e observações da aba Base</span></span>'}]
-  ]);
+  const dy=ltDay(r.s,r.ce);
+  const LT6=[
+    ['Tempo total da carreta','h',a.T,pn&&pn.T,{split:[{h:'Média/dia',v:dy.T,d:1,ch:'<span></span>'},{h:'Anterior',v:pn&&pn.T,d:1,ch:delta(a.T,pn&&pn.T,{d:1,inv:1})}],d:1,inv:1,noy:1,foot:'<span class="kfm">Chegada na base → saída da base<span class="fl">'+ltHm(a.T)+' · '+fmt(a.nT,0)+' cargas com os 3 tempos</span></span>'}],
+    ['Cargas realizadas','cargas',a.n,pn&&pn.n,{split:[{h:'Cargas/dia',v:dy.n,d:0,ch:'<span></span>'},{h:'Espera',v:dy.W,d:1,ch:'<span></span>'},{h:'Mesa',v:dy.L,d:1,ch:'<span></span>'},{h:'Saída',v:dy.S,d:1,ch:'<span></span>'}],noy:1,foot:'<span class="kfm">Médias por dia · tempos em horas</span>'}],
+    ['Espera até iniciar','h',a.W,pn&&pn.W,{split:[{h:'Anterior',v:pn&&pn.W,d:1,ch:delta(a.W,pn&&pn.W,{d:1,inv:1})}],d:1,inv:1,noy:1,foot:'<span class="kfm">Chegada na base → início do abastecimento<span class="fl">'+ltHm(a.W)+' · '+fmt(a.nW,0)+' cargas válidas</span></span>'}],
+    ['Carregamento na mesa','h',a.L,pn&&pn.L,{split:[{h:'Anterior',v:pn&&pn.L,d:1,ch:delta(a.L,pn&&pn.L,{d:1,inv:1})}],d:1,inv:1,noy:1,foot:'<span class="kfm">Início → fim do carregamento na mesa<span class="fl">'+ltHm(a.L)+' · '+fmt(a.nL,0)+' cargas válidas</span></span>'}],
+    ['Tempo de saída','h',a.S,pn&&pn.S,{split:[{h:'Anterior',v:pn&&pn.S,d:1,ch:delta(a.S,pn&&pn.S,{d:1,inv:1})}],d:1,inv:1,noy:1,foot:'<span class="kfm">Fim do abastecimento → saída da base<span class="fl">'+ltHm(a.S)+' · '+fmt(a.nS,0)+' cargas válidas</span></span>'}],
+    ['Cargas com problema','cargas',a.pa,pn&&pn.pa,{split:[{h:'Média/dia',v:dy.pa,d:0,ch:'<span></span>'},{h:'Anterior',v:pn&&pn.pa,d:0,ch:delta(a.pa,pn&&pn.pa,{d:0,inv:1})}],inv:1,noy:1,foot:'<span class="kfm">'+(a.n?fmt(a.pa/a.n*100,1):'—')+'% das cargas<span class="fl">ajustes e observações da aba Base</span></span>'}]
+  ];kpis2('#klt',[LT6[1],LT6[5],LT6[2],LT6[3],LT6[4]]);$('#klt2').innerHTML='';
   const ano=S.per==='ano',ink=cv('--ink'),GR=cv('--g1'),RED='#e5192c',AM='#f5b800',BL='#2f80ed';
+
+  /* 0 · linha: tempo médio diário e nº de carretas */
+  {const sel=$('#ltSelX');if(sel)sel.value=LTSEL;const K=LTSEL,NM={L:'Carregamento na mesa',T:'Tempo total da carreta',W:'Espera até iniciar',S:'Saída da base'}[K],ano0=S.per==='ano';
+   const lb0=[],tv=[],nv=[],push=g=>{tv.push(g[K]);nv.push(g.n)};
+   if(!ano0){for(let n=r.s;n<=r.e;n++){lb0.push(String(new Date(n*D).getUTCDate()));if(n<=r.ce){const g=ltAgg(n,n);push(g.n?g:{n:null,[K]:null})}else{tv.push(null);nv.push(null)}}}
+   else{MS.forEach((m,k)=>{lb0.push(m);const a0=Date.UTC(S.y,k,1)/D,b0=Math.min(Date.UTC(S.y,k+1,0)/D,r.ce);if(a0<=b0){const g=ltAgg(a0,b0);push(g.n?g:{n:null,[K]:null})}else{tv.push(null);nv.push(null)}})}
+   const nmax=Math.max(1,...nv.filter(v=>v!=null)),tmax=Math.max(1,...tv.filter(v=>v!=null));
+   $('#ltC6T').textContent='TEMPO MÉDIO DIÁRIO E NÚMERO DE CARRETAS · '+NM.toUpperCase();
+   mk('ltC6',{type:'line',data:{labels:lb0,datasets:[
+    {label:NM+' (h)',data:tv,borderColor:GR,backgroundColor:GR,borderWidth:2.6,pointRadius:3.5,pointBackgroundColor:GR,pointBorderColor:'#fff',pointBorderWidth:1,tension:0,spanGaps:false,noglow:true,yAxisID:'y',order:1,lbl:true,lblRot:true,lblSize:ano0?12:10,lblColor:ink,lblFmt:v=>v==null?null:fmt(v,1),lblText:tv.map((v,i)=>v==null?null:fmt(v,1)+' h · '+fmt(nv[i],0)+' carretas')},
+    {label:'Carretas',data:nv,borderColor:BL,backgroundColor:BL,borderWidth:2.2,pointRadius:3,pointBackgroundColor:BL,pointBorderColor:'#fff',pointBorderWidth:1,tension:0,spanGaps:false,noglow:true,yAxisID:'y2',order:2}]},
+    options:{layout:{padding:{top:95}},plugins:{legend:{position:'bottom',labels:{color:ink,usePointStyle:true,pointStyle:'rect'}},tooltip:{callbacks:{label:q=>' '+q.dataset.label+': '+(q.datasetIndex===0?fmt(q.parsed.y,1)+' h':fmt(q.parsed.y,0)+' carretas')}}},scales:{y:{min:-Math.ceil(tmax*0.95/(tmax>8?4:2))*(tmax>8?4:2),max:Math.ceil(tmax*1.4/(tmax>8?4:2))*(tmax>8?4:2),ticks:{stepSize:tmax>8?4:2,callback:v=>v>=0?v:''},grid:{color:c=>c.tick.value<0?'transparent':'rgba(0,0,0,.08)'},title:{display:true,text:'horas',color:cv('--muted')}},y2:{position:'right',min:0,suggestedMax:nmax*2.3,grid:{drawOnChartArea:false},title:{display:true,text:'carretas',color:cv('--muted')}},x:{grid:{display:false}}}}});
+   $('#ltC6N').textContent='Linha verde: tempo médio de '+NM.toLowerCase()+' em cada '+(ano0?'mês':'dia')+' (rótulo: tempo médio e número de carretas). Linha azul: carretas atendidas. Período: '+br(r.s)+' a '+br(r.ce)+'.'}
   /* 1 · tempo por dia */
   let lb=[],W=[],L=[],Sx=[];
   const push=g=>{W.push(g.W);L.push(g.L);Sx.push(g.S)};
-  if(!ano){for(let n=r.s;n<=r.e;n++){lb.push(String(new Date(n*D).getUTCDate()));if(n<=r.ce)push(ltAgg(n,n));else{W.push(null);L.push(null);Sx.push(null)}}}
+  if(!ano){for(let n=r.s;n<=r.ce;n++){lb.push(String(new Date(n*D).getUTCDate()));push(ltAgg(n,n))}}
   else{lb=MS.slice();for(let k=0;k<12;k++){const a0=Date.UTC(S.y,k,1)/D,b0=Math.min(Date.UTC(S.y,k+1,0)/D,r.ce);if(a0<=b0)push(ltAgg(a0,b0));else{W.push(null);L.push(null);Sx.push(null)}}}
   $('#ltC1T').innerHTML='TEMPO MÉDIO NA BASE POR '+(ano?'MÊS':'DIA')+' (<span style="text-transform:none">h</span>)';
   mk('ltC1',{type:'bar',data:{labels:lb,datasets:[
-    {label:LT_NM[0],data:W,backgroundColor:AM,borderRadius:0,noglow:true,stack:'t'},
-    {label:LT_NM[1],data:L,backgroundColor:GR,borderRadius:0,noglow:true,stack:'t'},
-    {label:LT_NM[2],data:Sx,backgroundColor:BL,borderRadius:0,noglow:true,stack:'t'}]},
-    options:{layout:{padding:{top:10}},plugins:{legend:{position:'top',labels:{color:ink,usePointStyle:true,pointStyle:'rect'}},tooltip:{callbacks:{label:q=>' '+q.dataset.label+': '+fmt(q.parsed.y,1)+' h ('+ltHm(q.parsed.y)+')',footer:it=>{const t=it.reduce((s2,q)=>s2+(q.parsed.y||0),0);return 'Total: '+fmt(t,1)+' h ('+ltHm(t)+')'}}}},scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,beginAtZero:true,title:{display:true,text:'horas',color:cv('--muted')}}}}});
+    {label:LT_NM[0],data:W,backgroundColor:AM,borderRadius:0,noglow:true,stack:'t',lbl:true,lblIn:true,lblColor:'#173a2f',lblSize:ano?12:9,lblFmt:v=>v>0.4?fmt(v,1):null},
+    {label:LT_NM[1],data:L,backgroundColor:GR,borderRadius:0,noglow:true,stack:'t',lbl:true,lblIn:true,lblColor:'#fff',lblSize:ano?12:9,lblFmt:v=>v>0.4?fmt(v,1):null},
+    {label:LT_NM[2],data:Sx,backgroundColor:BL,borderRadius:0,noglow:true,stack:'t',lbl:true,lblIn:true,lblColor:'#fff',lblSize:ano?12:9,lblFmt:v=>v>0.4?fmt(v,1):null}]},
+    plugins:[{id:'lt1t',afterDatasetsDraw(c){const g=c.ctx;g.save();g.font='700 '+(ano?13:10)+'px sans-serif';g.fillStyle=ink;g.textAlign='center';g.textBaseline='bottom';c.data.labels.forEach((_,i)=>{const t=c.data.datasets.reduce((s2,d2)=>s2+(d2.data[i]||0),0);if(!t)return;const e=c.getDatasetMeta(2).data[i];if(e)g.fillText(fmt(t,1),e.x,e.y-3)});g.restore()}}],
+    options:{layout:{padding:{top:18}},plugins:{legend:{position:'top',labels:{color:ink,usePointStyle:true,pointStyle:'rect'}},tooltip:{callbacks:{label:q=>' '+q.dataset.label+': '+fmt(q.parsed.y,1)+' h ('+ltHm(q.parsed.y)+')',footer:it=>{const t=it.reduce((s2,q)=>s2+(q.parsed.y||0),0);return 'Total: '+fmt(t,1)+' h ('+ltHm(t)+')'}}}},scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,beginAtZero:true,title:{display:true,text:'horas',color:cv('--muted')}}}}});
   $('#ltC1N').textContent='Média dos tempos válidos de cada '+(ano?'mês':'dia')+', empilhada: espera + abastecimento + saída. Período: '+br(r.s)+' a '+br(r.ce)+'.';
   /* 2 · por mesa */
   const mk2=Object.keys(a.mesas).filter(k=>a.mesas[k].n>0).sort((x,y)=>{const nx=/^mesa (\d+)/i.exec(x),ny=/^mesa (\d+)/i.exec(y);return nx&&ny?nx[1]-ny[1]:nx?-1:ny?1:x.localeCompare(y)});
@@ -2687,6 +2719,27 @@ function drawLt(r){LTR=r;
   mk('ltC3',{type:'bar',data:{labels:hr.map((_,i)=>String(i).padStart(2,'0')+'h'),datasets:[{label:'Chegadas',data:hr,backgroundColor:hr.map(v=>v===mx&&mx>0?RED:GR),borderRadius:2,noglow:true,lbl:true,lblSize:9,lblColor:ink,lblFmt:v=>v>0?fmt(v,0):null}]},
     options:{layout:{padding:{top:14}},plugins:{legend:{display:false},tooltip:{callbacks:{label:q=>' '+fmt(q.parsed.y,0)+' chegadas'+(tot?' ('+fmt(q.parsed.y/tot*100,1)+'%)':'')}}},scales:{x:{grid:{display:false},ticks:{font:{size:10}}},y:{beginAtZero:true}}}});
   $('#ltC3N').textContent=tot?'Horário de chegada na base (hora cheia). Pico às '+String(hr.indexOf(mx)).padStart(2,'0')+'h com '+fmt(mx,0)+' chegadas. Chegadas com registro inconsistente ficam de fora.':'Sem chegadas registradas no período.';
+  /* 5 · por turno + 6 · matriz por mesa (dados por carga) */
+  {const X=LKC?LKC.filter(o=>o.n>=r.s&&o.n<=r.ce):[],mn=v=>{v=v.filter(x=>x!=null);return v.length?v.reduce((t,x)=>t+x,0)/v.length:null},
+   q9=v=>{v=v.filter(x=>x!=null).sort((a,b)=>a-b);if(!v.length)return null;const i=(v.length-1)*.9,lo=Math.floor(i),hi=Math.ceil(i);return v[lo]+(v[hi]-v[lo])*(i-lo)},hmm=h=>{if(h==null)return '—';const m=Math.round(h*60);return Math.floor(m/60)+'h'+String(m%60).padStart(2,'0')};
+   if(!X.length){if(CH.ltC5){CH.ltC5.destroy();delete CH.ltC5}$('#ltMx').innerHTML='<p class="muted">Reenvie a planilha KPI Logística (aba Base) em Upload dos arquivos para ver turno e matriz por mesa.</p>';$('#ltC5N').textContent='';$('#ltMxN').textContent=''}
+   else{
+    const TN=['Manhã (06–14h)','Tarde (14–22h)','Noite (22–06h)'],g=i=>{const A=X.filter(o=>o.t===i);return{w:mn(A.map(o=>o.w)),l:mn(A.map(o=>o.l)),s:mn(A.map(o=>o.s)),n:A.length,nw:A.filter(o=>o.w!=null).length,nl:A.filter(o=>o.l!=null).length,ns:A.filter(o=>o.s!=null).length}},G3=[0,1,2].map(g);
+    const PC=G3.map(x=>{const t=(x.w||0)+(x.l||0)+(x.s||0);return t?[x.w/t*100,x.l/t*100,x.s/t*100]:[null,null,null]});
+    mk('ltC5',{type:'bar',data:{labels:['Manhã','Tarde','Noite'],datasets:[
+      {label:'Espera',data:PC.map(x=>x[0]),backgroundColor:'#e6ac00',noglow:true,stack:'t',borderRadius:0},
+      {label:'Carregamento',data:PC.map(x=>x[1]),backgroundColor:'#00b985',noglow:true,stack:'t',borderRadius:0},
+      {label:'Saída',data:PC.map(x=>x[2]),backgroundColor:'#2f80f0',noglow:true,stack:'t',borderRadius:0}]},
+      options:{indexAxis:'y',layout:{padding:{right:6}},plugins:{legend:{position:'bottom',labels:{color:ink,usePointStyle:true,pointStyle:'rect',font:{size:13}}},tooltip:{callbacks:{label:q=>' '+q.dataset.label+': '+fmt(q.parsed.x,1)+'% ('+fmt([G3[q.dataIndex].w,G3[q.dataIndex].l,G3[q.dataIndex].s][q.datasetIndex],1)+' h)'}}},scales:{x:{stacked:true,min:0,max:100,display:false,grid:{display:false}},y:{stacked:true,grid:{display:false},ticks:{color:ink,font:{size:15,weight:'600'},padding:8}}},datasets:{bar:{barPercentage:.62,categoryPercentage:.9}}},
+      plugins:[{id:'ltpc',afterDatasetsDraw(c){const g=c.ctx;g.save();g.font='700 14px sans-serif';g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';[0,1,2].forEach(j2=>c.getDatasetMeta(j2).data.forEach((e,i)=>{const v=PC[i][j2];if(v==null||!e)return;g.fillText(Math.round(v)+'%',(e.x+e.base)/2,e.y)}));g.restore()}}]});
+    $('#ltC5N').textContent='Turno pela hora de chegada: manhã 06–14h, tarde 14–22h, noite 22–06h. Carretas: manhã '+fmt(G3[0].n,0)+', tarde '+fmt(G3[1].n,0)+', noite '+fmt(G3[2].n,0)+'. Passe o mouse para ver as horas de cada etapa.';
+    const nd=new Set(X.map(o=>o.n)).size,lAll=mn(X.map(o=>o.l)),rows=[1,2,3,4,5].map(m=>{const A=X.filter(o=>o.m===m),lv=A.map(o=>o.l);return{m,n:A.length,L:mn(lv),p:q9(lv),W:mn(A.map(o=>o.w)),oc:nd?A.reduce((t,o)=>t+(o.l||0),0)/(nd*24)*100:null,fl:A.length?A.filter(o=>o.f).length/A.length*100:null}}),
+     ocm=mn(rows.map(x=>x.oc)),mm=X.filter(o=>o.m>=1),f1=v=>v==null?'—':fmt(v,1);
+    $('#ltMx').innerHTML='<table class="ltm"><tr><th>Mesa</th><th>Atendimentos</th><th>Cargas/dia</th><th>Carregamento médio</th><th>P90</th><th>Fila média</th><th>Ocupação</th><th>% com desvio</th><th>Diagnóstico</th></tr>'
+     +rows.map(x=>{const slow=x.L!=null&&lAll&&x.L>lAll*1.1,sub=x.oc!=null&&ocm&&x.oc<ocm*.8,t=slow&&sub?'Lenta e subutilizada':slow?'Mesa lenta':sub?'Subutilizada':'Dentro do padrão',c=t==='Dentro do padrão'?'ok':t==='Subutilizada'?'warn':'bad';
+       return'<tr><td><b>Mesa '+x.m+'</b></td><td>'+fmt(x.n,0)+'</td><td>'+(nd?f1(x.n/nd):'—')+'</td><td>'+f1(x.L)+' h ('+hmm(x.L)+')</td><td>'+f1(x.p)+' h</td><td>'+f1(x.W)+' h</td><td>'+f1(x.oc)+'%</td><td>'+f1(x.fl)+'%</td><td><span class="tg '+c+'">'+t+'</span></td></tr>'}).join('')
+     +'<tr class="tt"><td>Total / média</td><td>'+fmt(mm.length,0)+'</td><td>'+(nd?f1(mm.length/nd/5):'—')+'</td><td>'+f1(mn(mm.map(o=>o.l)))+' h</td><td>'+f1(q9(mm.map(o=>o.l)))+' h</td><td>'+f1(mn(mm.map(o=>o.w)))+' h</td><td>'+f1(ocm)+'%</td><td>'+(mm.length?f1(mm.filter(o=>o.f).length/mm.length*100):'—')+'%</td><td></td></tr></table>';
+    $('#ltMxN').textContent='Ocupação = soma do tempo de carregamento ÷ (dias com registro × 24 h), janela de '+nd+' dias × 24 h. Lenta: carregamento mais de 10% acima da média geral ('+f1(lAll)+' h). Subutilizada: ocupação abaixo de 80% da média das mesas. '+(X.length-mm.length)+' cargas em mais de uma mesa (ou sem mesa) ficam fora da matriz.'}}
   /* 4 · problemas */
   const PN=['Chegada registrada depois do início','Espera acima de 24 h','Duração do abastecimento inválida','Sem hora de chegada','Volume corrigido/estimado','Saída da base inconsistente'];
   const pr=a.p.map((v,i)=>[PN[i],v]).filter(q=>q[1]>0).sort((x,y)=>y[1]-x[1]);
