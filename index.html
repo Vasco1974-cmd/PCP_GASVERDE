@@ -1201,7 +1201,10 @@ function plHtml(mode){
     ${E?`<button class="btn" id="pl-osn" type="button"${PS.edit?' disabled':''} style="background:#12a66b;color:#fff">Gerar OS</button>
     <button class="btn" id="pl-osa" type="button"${osc?'':' disabled'}${PS.edit?' style="background:#12a66b;color:#fff"':''}>${PS.edit?'Salvar alteração':'Alterar'}</button>${PS.edit?'<button class="btn" id="pl-osc" type="button">Cancelar</button>':''}
     <button class="btn" id="pl-osd" type="button"${osc&&!PS.edit?'':' disabled'}${PS.arm?' style="background:#e5192c;color:#fff"':''}>${PS.arm?'Confirmar exclusão':'Excluir'}</button>
-    <label style="margin-left:10px">Nº da semana <input id="pl-osq" type="number" min="0" step="1" value="${osc?osc.q:''}" style="width:70px"${osc&&!PS.edit?'':' disabled'}></label><button class="btn" id="pl-osr" type="button"${osc&&!PS.edit?'':' disabled'}>Renumerar</button>
+    <label style="margin-left:10px">Nº da semana <input id="pl-osq" type="number" min="0" step="1" value="${osc?osc.q:''}" style="width:64px"${osc&&!PS.edit?'':' disabled'}></label>
+    <label>Mês <select id="pl-osm"${osc&&!PS.edit?'':' disabled'}>${MS.map((m,i)=>`<option value="${i+1}"${osc&&+osc.ym.slice(5,7)===i+1?' selected':''}>${m}</option>`).join('')}</select></label>
+    <label>Ano <input id="pl-osy" type="number" min="2020" max="2100" step="1" value="${osc?osc.ym.slice(0,4):''}" style="width:78px"${osc&&!PS.edit?'':' disabled'}></label>
+    <button class="btn" id="pl-osr" type="button"${osc&&!PS.edit?'':' disabled'}>Salvar número da OS</button>
     <button class="btn" id="pl-osp" type="button"${osc&&!PS.edit?'':' disabled'} title="Aplica a Data início e a Data fim acima à OS selecionada">Aplicar período à OS</button>`:`<button class="btn" id="pl-pdf" type="button"${osc?'':' disabled'}>Baixar formulário em PDF</button>`}</div>
    <p class="muted" style="margin:2px 0 6px;font-size:.78rem">${E?(osc?'OS selecionada: <b>'+osc.num+'</b> · período '+isoBR(n2i(osc.a))+' a '+isoBR(n2i(osc.b))+'. “Alterar” libera a edição dos volumes em vermelho na tabela “Programação por cliente”.':'“Gerar OS” cria a próxima Ordem de Serviço (Sem-NN-Mês-Ano) com o período acima; a numeração volta a 01 a cada mês.'):(osc?'OS selecionada: <b>'+osc.num+'</b> · período '+isoBR(n2i(osc.a))+' a '+isoBR(n2i(osc.b))+'.':'Selecione uma Ordem de Serviço para baixar o formulário em PDF. As Ordens são geradas em Upload dos arquivos › Gerar Programação.')}</p>`;
   if(!V.ok){h+=`<p class="muted">Informe um período válido (até 400 dias).</p></div>`}
@@ -1308,8 +1311,10 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
     if(PL.os.some(x=>x.i!==o.i&&x.p===o.p&&x.ym===ym&&x.q===o.q)){plMsg('Já existe a '+plOsNum(o.q,ym)+' neste mês. Renumere antes.');return}
     o.a=PS.a;o.b=PS.b;o.ym=ym;o.num=plOsNum(o.q,ym);plPersist();drawPl();plMsg('✓ Período da '+o.num+' alterado para '+isoBR(n2i(o.a))+' a '+isoBR(n2i(o.b))+'.')}
   else if(t.id==='pl-osr'){const o=PL.os.find(x=>x.i===PS.os),q=Math.floor(+($('#pl-osq')||{}).value);if(!o)return;if(!($('#pl-osq').value!==''&&q>=0)){plMsg('Informe um número de semana válido (0 ou mais).');return}
-    if(PL.os.some(x=>x.i!==o.i&&x.p===o.p&&x.ym===o.ym&&x.q===q)){plMsg('Já existe a '+plOsNum(q,o.ym)+' para este produto. Altere ou exclua a outra primeiro.');return}
-    o.q=q;o.num=plOsNum(q,o.ym);plPersist();drawPl();plMsg('✓ Ordem de Serviço renumerada para '+o.num+'.')}
+    const mm=+$('#pl-osm').value,yy=Math.floor(+$('#pl-osy').value);if(!(mm>=1&&mm<=12)||!(yy>=2020&&yy<=2100)){plMsg('Informe um mês e um ano válidos.');return}
+    const ym=yy+'-'+String(mm).padStart(2,'0');
+    if(PL.os.some(x=>x.i!==o.i&&x.p===o.p&&x.ym===ym&&x.q===q)){plMsg('Já existe a '+plOsNum(q,ym)+' para este produto. Altere ou exclua a outra primeiro.');return}
+    o.q=q;o.ym=ym;o.num=plOsNum(q,ym);plPersist();drawPl();plMsg('✓ Número da Ordem de Serviço alterado para '+o.num+'.')}
   else if(t.id==='pl-osd'){const o=PL.os.find(x=>x.i===PS.os);if(!o)return;if(!PS.arm){PS.arm=true;drawPl();plMsg('Clique em “Confirmar exclusão” para excluir a '+o.num+'.');return}PL.os=PL.os.filter(x=>x.i!==o.i);PS.os=null;PS.arm=false;plPersist();drawPl();plMsg('✓ '+o.num+' excluída.')}
   else if(t.id==='pl-pdf'){plPdf().catch(er=>plMsg('Não foi possível gerar o PDF: '+(er&&er.message||er)))}
   else if(t.dataset.pldel){PL.rows=PL.rows.filter(r=>r.i!==t.dataset.pldel);plPersist();drawPl()}});
