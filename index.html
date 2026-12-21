@@ -2679,9 +2679,10 @@ function drawLt(r){LTR=r;
   msg.hidden=has;if(!has){msg.textContent='Sem dados de tempo. Carregue em “Upload dos arquivos” a planilha KPI Logística atualizada, com a aba Base contendo chegada na base, início/fim do abastecimento e saída da base.';$('#klt').innerHTML='';$('#klt2').innerHTML='';['ltC1','ltC2','ltC3','ltC4'].forEach(i=>{if(CH[i]){CH[i].destroy();delete CH[i]}});return}
   const a=ltAgg(r.s,r.ce),pv=ltAgg(r.ps,r.cpe),pn=pv.n?pv:null;
   const dy=ltDay(r.s,r.ce);
+  let qa=null,qd=0;if(LKPD&&LKPD.size){let L=-1e9;LKPD.forEach((v,n)=>{if(n>L)L=n});const qb=Math.min(r.ce,L);if(qb>=r.s){qa=plCount(r.s,qb);for(let n=r.s;n<=qb;n++)if(LKPD.get(n)>0)qd++}}
   const LT6=[
     ['Tempo total da carreta','h',a.T,pn&&pn.T,{split:[{h:'Média/dia',v:dy.T,d:1,ch:'<span></span>'},{h:'Anterior',v:pn&&pn.T,d:1,ch:delta(a.T,pn&&pn.T,{d:1,inv:1})}],d:1,inv:1,noy:1,foot:'<span class="kfm">Chegada na base → saída da base<span class="fl">'+ltHm(a.T)+' · '+fmt(a.nT,0)+' cargas com os 3 tempos</span></span>'}],
-    ['Cargas realizadas','cargas',a.n,pn&&pn.n,{split:[{h:'Cargas/dia',v:dy.n,d:0,ch:'<span></span>'},{h:'Espera',v:dy.W,d:1,ch:'<span></span>'},{h:'Mesa',v:dy.L,d:1,ch:'<span></span>'},{h:'Saída',v:dy.S,d:1,ch:'<span></span>'}],noy:1,foot:'<span class="kfm">Médias por dia · tempos em horas</span>'}],
+    ['Cargas realizadas','cargas',qa!=null?qa:a.n,pn&&pn.n,{split:[{h:'Cargas/dia',v:qa!=null?(qd?qa/qd:null):dy.n,d:0,ch:'<span></span>'},{h:'Espera',v:dy.W,d:1,ch:'<span></span>'},{h:'Mesa',v:dy.L,d:1,ch:'<span></span>'},{h:'Saída',v:dy.S,d:1,ch:'<span></span>'}],noy:1,foot:'<span class="kfm">Total de abastecimentos (= Qtd Carreta) · médias por dia · tempos em horas</span>'}],
     ['Espera até iniciar','h',a.W,pn&&pn.W,{split:[{h:'Anterior',v:pn&&pn.W,d:1,ch:delta(a.W,pn&&pn.W,{d:1,inv:1})}],d:1,inv:1,noy:1,foot:'<span class="kfm">Chegada na base → início do abastecimento<span class="fl">'+ltHm(a.W)+' · '+fmt(a.nW,0)+' cargas válidas</span></span>'}],
     ['Carregamento na mesa','h',a.L,pn&&pn.L,{split:[{h:'Anterior',v:pn&&pn.L,d:1,ch:delta(a.L,pn&&pn.L,{d:1,inv:1})}],d:1,inv:1,noy:1,foot:'<span class="kfm">Início → fim do carregamento na mesa<span class="fl">'+ltHm(a.L)+' · '+fmt(a.nL,0)+' cargas válidas</span></span>'}],
     ['Tempo de saída','h',a.S,pn&&pn.S,{split:[{h:'Anterior',v:pn&&pn.S,d:1,ch:delta(a.S,pn&&pn.S,{d:1,inv:1})}],d:1,inv:1,noy:1,foot:'<span class="kfm">Fim do abastecimento → saída da base<span class="fl">'+ltHm(a.S)+' · '+fmt(a.nS,0)+' cargas válidas</span></span>'}],
@@ -2774,6 +2775,7 @@ async function ltRelPdf(){
   const Kx={T:st(X,'T'),W:st(X,'w'),L:st(X,'l'),S:st(X,'s')},Ky={T:st(Y,'T'),W:st(Y,'w'),L:st(Y,'l'),S:st(Y,'s')};
   const f1=v=>v==null?'-':fmt(v,1),hm=h=>{if(h==null)return '-';const m=Math.round(h*60);return Math.floor(m/60)+'h'+String(m%60).padStart(2,'0')};
   const nX=X.length,nY=Y.length,nfl=X.filter(o=>o.f).length,ndX=days(X),ndY=days(Y);
+  let qx=null,qy=null;if(LKPD&&LKPD.size){let L=-1e9;LKPD.forEach((v,n)=>{if(n>L)L=n});const qb=Math.min(r.ce,L);if(qb>=r.s){qx=plCount(r.s,qb);qy=plCount(r.ps,Math.min(r.pe,r.ps+(qb-r.s)))}}
   const per=isoBR(n2i(r.s))+' a '+isoBR(n2i(r.ce)),perB=isoBR(n2i(r.ps))+' a '+isoBR(n2i(r.cpe));
   const GR=[10,138,95],DG=[10,90,69],M=11,doc=new jsPDF({unit:'mm',format:'a4'}),W=doc.internal.pageSize.getWidth(),AV=W-2*M;
   /* cabeçalho */
@@ -2791,7 +2793,7 @@ async function ltRelPdf(){
    ['Abastecimento na mesa',f1(Kx.L.m)+' h','P50 '+f1(Kx.L.p50)+' h  |  P90 '+f1(Kx.L.p90)+' h',f1(Ky.L.m)+' h',dlt(Kx.L.m,Ky.L.m,0)],
    ['Liberação (pós-operação)',f1(Kx.S.m)+' h','P50 '+f1(Kx.S.p50)+' h  |  P90 '+f1(Kx.S.p90)+' h',f1(Ky.S.m)+' h',dlt(Kx.S.m,Ky.S.m,0)],
    ['Ocupação média das mesas',f1(occ(X))+' %','abastecimento / (dias x 24 h)',f1(occ(Y))+' %',dlt(occ(X),occ(Y),1)],
-   ['Soma de carretas',String(nX),new Set(X.map(o=>o.n)).size?fmt(nX/ndX,1)+' por dia com registro':'-',String(nY),dlt(nX,nY,1)]];
+   ['Abastecimentos (Qtd Carreta)',String(qx!=null?qx:nX),new Set(X.map(o=>o.n)).size?fmt((qx!=null?qx:nX)/ndX,1)+' por dia com registro':'-',String(qx!=null?qy:nY),qx!=null?dlt(qx,qy,1):dlt(nX,nY,1)]];
   const cwid=(AV-8)/3,ch=19.5;
   cards.forEach((c,i)=>{const x=M+(i%3)*(cwid+4),y=50+Math.floor(i/3)*(ch+2.5);doc.setDrawColor(211,226,219);doc.setLineWidth(.25);doc.roundedRect(x,y,cwid,ch,1.2,1.2,'S');doc.setFillColor(...GR);doc.rect(x+.5,y,cwid-1,.7,'F');
     doc.setFont('helvetica','bold');doc.setFontSize(6.5);doc.setTextColor(74,106,92);doc.text(c[0],x+cwid/2,y+3.7,{align:'center'});
