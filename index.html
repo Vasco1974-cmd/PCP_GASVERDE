@@ -112,6 +112,7 @@ select,input,textarea{font:inherit;color:var(--ink);background:var(--field);bord
 .kc.n1{grid-template-columns:1fr}
 .kc.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px}
 .kc.n4{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 8px}
+#klt .kpi2 .kc>div>.kh{background:var(--g1);color:#fff!important;font-weight:700;font-size:.7rem!important;text-transform:uppercase;letter-spacing:.02em;border-radius:4px;padding:3px 6px;margin:0 2px 4px;text-align:center;white-space:nowrap}:root[data-theme="navy"] #klt .kpi2 .kc>div>.kh{color:#04121f!important}
 #klt .kpi2 .kl,#klt2 .kpi2 .kl{font-weight:700!important}
 .kfull{text-align:center;margin-top:5px}
 .kr{flex-direction:column;align-items:center;gap:3px}
@@ -396,6 +397,7 @@ summary{cursor:pointer;font-weight:600}
 .cgc{padding:0 0 10px;overflow:hidden}.cgc>b{margin:0 0 8px;border-radius:0}.cgc .cgv{margin:0 12px}#cgRes>h2{margin:0 0 10px!important}
 #kan.kpis.k2{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:760px){#kan.kpis.k2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .kc.n5{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px 4px}.kc.n5 .kh{font-size:.7rem}
+#cgCard{display:none!important}
 </style>
 </head>
 <body>
@@ -583,8 +585,10 @@ summary{cursor:pointer;font-weight:600}
     <div class="secw" id="lsec-carregamento"><h2 class="st">Carregamento</h2>
     <div class="kpis" id="kl"></div>
     <div class="card" id="cgCard" style="display:none"><h2 id="cgT">PRODUÇÃO x CARREGAMENTO</h2><div class="kq" id="cgOpt" role="radiogroup" aria-label="Visualização" style="margin:2px 0 8px"><label><input type="radio" name="cgm" value="bio" checked> Biometano</label><label><input type="radio" name="cgm" value="co2"> CO₂</label></div><div class="ch" style="height:300px"><canvas id="cg1"></canvas></div><p class="muted" id="cgNt" style="margin:6px 0 0;font-size:.78rem"></p></div>
+    <div class="card" id="vmCard2" style="display:none"><h2 id="vmT">VOLUME MÉDIO DIÁRIO</h2><div class="kq" id="vmOpt" role="radiogroup" aria-label="Volume médio diário" style="margin:2px 0 8px"><label><input type="radio" name="vmd" value="bio" checked> Biometano</label><label><input type="radio" name="vmd" value="co2"> CO₂</label></div><div class="ch" style="height:300px"><canvas id="vmd1"></canvas></div><p class="muted" id="vmNt" style="margin:6px 0 0;font-size:.78rem"></p></div>
+    <div class="card" id="t5w"><h2 id="t5T">TOP 5 CLIENTES</h2><div class="kq" id="t5Opt" role="radiogroup" aria-label="Top 5 clientes" style="margin:2px 0 8px"><label><input type="radio" name="t5" value="p" checked> Biometano – Postos</label><label><input type="radio" name="t5" value="i"> Biometano – Indústria</label><label><input type="radio" name="t5" value="c"> CO₂</label></div><div class="ch" style="height:300px"><canvas id="t5c"></canvas></div><p class="muted" id="t5N" style="margin:6px 0 0;font-size:.78rem"></p></div>
     <div class="grid">
-      <div class="card w3"><h2>Clientes: período x período anterior</h2><div style="margin:2px 0 8px;display:flex;align-items:center;gap:8px;font-size:.85rem"><label for="ltSel">Tipo de cliente</label><select id="ltSel" aria-label="Tipo de cliente"><option value="all">Tudo</option><option value="p">Posto</option><option value="i">Indústria</option><option value="n">NEOgás</option></select><span id="ltW" style="color:#e5192c;font-weight:700"></span></div><div class="tw" id="lt"></div></div>
+      <div class="card w3" id="ltCard" style="display:none"><h2>Clientes: período x período anterior</h2><div style="margin:2px 0 8px;display:flex;align-items:center;gap:8px;font-size:.85rem"><label for="ltSel">Tipo de cliente</label><select id="ltSel" aria-label="Tipo de cliente"><option value="all">Tudo</option><option value="p">Posto</option><option value="i">Indústria</option><option value="n">NEOgás</option></select><span id="ltW" style="color:#e5192c;font-weight:700"></span></div><div class="tw" id="lt"></div></div>
     </div>
     </div>
     <div class="secw" id="lsec-kpis"><h2 class="st">KPI’s</h2>
@@ -947,13 +951,13 @@ function carregarLk(file,K){
                a[11]+=p1?1:0;a[12]+=p2?1:0;a[13]+=p3?1:0;a[14]+=p4?1:0;a[15]+=p5?1:0;a[16]+=p6?1:0;a[17]+=(p1||p2||p3||p4||p5||p6)?1:0;if(cV>=0)a[18]+=+r[cV]||0;
                if(cg!=null&&!p1&&!p4){let hh=HR.get(dk);if(!hh){hh=[dk].concat(new Array(24).fill(0));HR.set(dk,hh)}hh[1+Math.min(23,Math.floor((cg-Math.floor(cg))*24+1e-6))]++}}
               out.push({n:'TempoDia',r:[['DATA','MESA','N','NW','SW','NL','SL','NS','SS','NT','ST','P1','P2','P3','P4','P5','P6','PA','VOL'],...T.values()]});
-              {const R=[['DIA','MESA','W','L','S','TURNO','FLAG','Q']],RA=[['DIA','PEDIDO','PLACA','CLIENTE','MESA','FLAGS']];
+              {const R=[['DIA','MESA','W','L','S','TURNO','FLAG','Q','P']],RA=[['DIA','PEDIDO','PLACA','CLIENTE','MESA','FLAGS']];const CP=new Set();{const g=new Map();for(let i=1;i<B.length;i++){const r=B[i];if(num(r[cd])==null)continue;const pe=cPd>=0?String(r[cPd]||'').trim():'',pl=cPl>=0?String(r[cPl]||'').trim():'';if(pe){let o=g.get(pe);if(!o){o=[];g.set(pe,o)}o.push([Math.floor(num(r[cd])),i])}else if(pl)CP.add(i)}g.forEach(a=>{a.sort((x,y)=>x[0]-y[0]||x[1]-y[1]);for(let k=0;k<a.length;k++)if(k===a.length-1||a[k+1][0]-a[k][0]>10)CP.add(a[k][1])})}
                for(let i=1;i<B.length;i++){const r=B[i],d=num(r[cd]);if(d==null)continue;
                 let ms=String(cM>=0?r[cM]:'').trim();const mi=/^mesa\s*[1-5]$/i.test(ms)?+ms.replace(/\D/g,''):0;
                 const cg=num(r[cC]),ft=num(r[cF]),sd=num(r[cS]),w=num(r[cE]),l=num(r[cH]),sv=sd!=null&&ft!=null?(sd-ft)*24:null,sOk=sv!=null&&sv>=0&&sv<=24,ob=String(cO>=0?r[cO]:'');
                 const mk6=(/depois do in[ií]cio/i.test(ob)?1:0)|(/espera acima/i.test(ob)?2:0)|(/dura[cç][aã]o.*inv[aá]lid/i.test(ob)?4:0)|(/sem hora de chegada/i.test(ob)?8:0)|(/volume (corrigido|estimado)/i.test(ob)?16:0)|(sOk?0:32),fl=mk6>0;
                 const hh=cg!=null?Math.floor((cg-Math.floor(cg))*24+1e-6):-1,tn=hh<0?-1:hh>=6&&hh<14?0:hh>=14&&hh<22?1:2;
-                R.push([Math.floor(d),mi,w==null?-1:Math.round(w*1e4)/1e4,l==null?-1:Math.round(l*1e4)/1e4,sOk?Math.round(sv*1e4)/1e4:-1,tn,mk6,cq>=0?(+String(r[cq]).replace(',','.')||0):null]);if(fl)RA.push([Math.floor(d),cPd>=0?String(r[cPd]).trim():'',cPl>=0?String(r[cPl]).trim():'',cCl>=0?String(r[cCl]).trim():'',mi,mk6])}
+                R.push([Math.floor(d),mi,w==null?-1:Math.round(w*1e4)/1e4,l==null?-1:Math.round(l*1e4)/1e4,sOk?Math.round(sv*1e4)/1e4:-1,tn,mk6,cq>=0?(+String(r[cq]).replace(',','.')||0):null,CP.has(i)?1:0]);if(fl)RA.push([Math.floor(d),cPd>=0?String(r[cPd]).trim():'',cPl>=0?String(r[cPl]).trim():'',cCl>=0?String(r[cCl]).trim():'',mi,mk6])}
                out.push({n:'TempoAnom',r:RA});
                out.push({n:'TempoCargas',r:R})}
               out.push({n:'TempoHora',r:[['DATA'].concat(Array.from({length:24},(_,i)=>'H'+i)),...HR.values()]});
@@ -1780,7 +1784,7 @@ function kpiCompute(map,Y,lim){
   const f=a=>({ef:a.en?a.es/a.en/100:(a.th?a.tb/a.th:null),pd:a.qn?a.qs/a.qn/100:null,rd:a.rn?a.rs/a.rn:(a.rb?a.rm/a.rb:null),cs:a.cn2?a.cs2/a.cn2:(a.rm?a.rb/a.rm:null),pu:a.pn?a.pb/a.pn:null,cf:a.pn?a.ok/a.pn:null,n2:a.nn?a.ns/a.nn/100:null,pt:a.tn?a.ts/a.tn:null});
   return{yrs,m:mo.map(r=>r.map(f)),mc:mo2.map(r=>r.map(f)),y:yr.map(f),cur:lm,partial:dy.length?last<Date.UTC(ly,lm+1,0)/D:false,n:days.length,first:days[0],last:lastAll,src:(KP&&KP.size?(META.k&&META.k.f)||'planilha de KPI’s':'planilha de Produção (aba Real)')};
 }
-let KQ='pu',KE='ef',KD='d1',CE2='te',CGMODE='bio';document.addEventListener('change',e=>{if(e.target.name==='cgm'){CGMODE=e.target.value;if(S.page==='logistica')render()}});document.addEventListener('change',e=>{if(e.target.id==='ltSel'&&S.page==='logistica')render()});document.addEventListener('change',e=>{if(e.target.name==='co2e'){CE2=e.target.value;if(S.page==='co2')render()}});
+let KQ='pu',KE='ef',KD='d1',CE2='te',CGMODE='bio',VMDMODE='bio',T5MODE='p';document.addEventListener('change',e=>{if(e.target.name==='t5'){T5MODE=e.target.value;if(S.page==='logistica')render()}if(e.target.name==='vmd'){VMDMODE=e.target.value;if(S.page==='logistica')render()}if(e.target.name==='cgm'){CGMODE=e.target.value;if(S.page==='logistica')render()}});document.addEventListener('change',e=>{if(e.target.id==='ltSel'&&S.page==='logistica')render()});document.addEventListener('change',e=>{if(e.target.name==='co2e'){CE2=e.target.value;if(S.page==='co2')render()}});
 function mbCalc(a,b){
   const Q=qddMap();if(!Q||!P||a==null||b==null)return null;let n=0,e=0,pg=0,re=0;
   for(let d=a;d<=b;d++){const q=Q.get(d),r=P.get(d);if(q&&r&&q.rg>1000&&q.pr>0&&r.tot>0){n++;e+=q.rg;pg+=q.pr;re+=r.tot}}
@@ -2531,6 +2535,41 @@ function drawCgCo2(r){
   const sc={y:{beginAtZero:true,suggestedMax:Math.max(0,...pr.filter(v=>v!=null),...ca.filter(v=>v!=null))*1.4,ticks:{callback:v=>fmt(v,0)}},x:{grid:{display:false}}};
   mk('cg1',{type:'bar',data:{labels:lb,datasets:ds},options:{layout:{padding:{top:8}},plugins:{legend:{position:'top',labels:{color:cv('--ink'),usePointStyle:true,pointStyle:'rect'}},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmt(c.parsed.y,1)}}},scales:sc}});
 }
+function drawVmd(r){
+  const cd=$('#vmCard2');if(!cd)return;
+  document.querySelectorAll('#vmOpt input').forEach(i=>i.checked=i.value===VMDMODE);
+  const co=VMDMODE==='co2',KD2=()=>{if(!LKT||!LKT.size)return null;const m=new Map();LKT.forEach((ms,n)=>{let t=0;ms.forEach(a=>{t+=a[18]||0});m.set(n,{t})});return m},CG=co?CGO:((Lg&&Lg.size&&!lgMo())?Lg:(lgMo()&&KD2()?KD2():CGM));
+  if(!CG||!CG.size){cd.style.display='none';return}
+  let lc=-1e9;CG.forEach((o,n)=>{if(o.t>0&&n>lc)lc=n});
+  const mo=S.per!=='ano',sm=S.per==='sem',te=new Date(r.ce*D),Y=mo?(sm?te.getUTCFullYear():S.y):te.getUTCFullYear(),MM=mo?(sm?0:S.m-1):0,U=(m,d)=>Date.UTC(Y,m,d)/D,lim=Math.min(r.ce,lc),a0=sm?r.s:(mo?U(MM,1):U(0,1)),b0=Math.min(sm?r.e:(mo?U(MM+1,0):U(11,31)),lim);
+  if(b0<a0){cd.style.display='none';return}cd.style.display='';
+  const div=co?1000:1e3,u=co?'Ton/dia':'mil m³/dia',dg=co?1:0,cg=cv('--g1'),AV='#e8830c',lb=[],vl=[];let tot=0,dias=0;
+  const v0=n=>{const o=CG.get(n);return o&&o.t>0?o.t:null};
+  if(mo){for(let n=a0;n<=b0;n++){lb.push(String(new Date(n*D).getUTCDate()));const v=v0(n);vl.push(v==null?null:v/div);if(v!=null){tot+=v;dias++}}}
+  else{for(let k=0;k<12;k++){let t=0,d=0;for(let n=U(k,1);n<=Math.min(U(k+1,0),b0);n++){const v=v0(n);if(v!=null){t+=v;d++}}lb.push(MS[k]);vl.push(d?t/d/div:null);tot+=t;dias+=d}}
+  const av=dias?tot/dias/div:null,f=v=>fmt(v,dg);
+  $('#vmT').innerHTML='VOLUME MÉDIO DIÁRIO – '+(co?'CO₂':'BIOMETANO')+' (<span style="text-transform:none">'+u+(mo?'':' · média de cada mês')+')</span>';
+  $('#vmNt').innerHTML='Período: '+pad(new Date(a0*D).getUTCDate())+'/'+pad(new Date(a0*D).getUTCMonth()+1)+' a '+pad(new Date(b0*D).getUTCDate())+'/'+pad(new Date(b0*D).getUTCMonth()+1)+' · Média do período: <b>'+(av==null?'—':fmt(av*(co?1:1000),co?1:0)+(co?' Ton/dia':' m³/dia'))+'</b> · '+dias+' dias com carregamento'+(mo?' · linha tracejada = média':'');
+  const ds=[{type:'line',label:'Volume diário',data:vl,borderColor:cg,backgroundColor:cg,borderWidth:3,pointRadius:3.5,pointBackgroundColor:cg,pointBorderColor:'#fff',pointBorderWidth:1.5,tension:0,fill:false,noglow:true,spanGaps:false,order:1,lbl:true,lblSide:vl.map(v=>v!=null&&av!=null&&+v.toFixed(dg)<+av.toFixed(dg)?'d':'u'),lblSize:mo?11:13,lblColor:cg,rawLbl:true,lblFmt:f}];
+  if(av!=null&&mo)ds.push({type:'line',label:'Média do período',data:lb.map(()=>av),borderColor:AV,backgroundColor:AV,borderWidth:2,borderDash:[6,5],pointRadius:0,tension:0,fill:false,noglow:true,order:2,lbl:false});
+  mk('vmd1',{type:'line',data:{labels:lb,datasets:ds},options:{layout:{padding:{top:8}},plugins:{legend:{position:'top',labels:{color:cv('--ink'),usePointStyle:true,pointStyle:'line'}},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmt(c.parsed.y,co?1:1)+' '+u}}},scales:{y:{beginAtZero:true,suggestedMax:Math.max(0,...vl.filter(v=>v!=null))*1.35,title:{display:true,text:u,color:cv('--muted')},ticks:{callback:v=>fmt(v,0)}},x:{grid:{display:false}}}}});
+}
+function drawTop5(r){
+  const pn={sem:'semana',mes:'mês',ano:'ano'}[S.per]||'período',M=T5MODE,co=M==='c',SRC=co?CGO:Lg;
+  document.querySelectorAll('#t5Opt input').forEach(i=>i.checked=i.value===M);
+  const rs=SRC&&SRC.size?rng(SRC,r.s,r.ce):[],hasTy=rs.some(o=>o.y&&Object.keys(o.y).length),nm={p:'BIOMETANO – POSTOS',i:'BIOMETANO – INDÚSTRIA',c:'CO₂'}[M],un=co?'Ton':'m³',dv=co?1000:1,dg=co?1:0;
+  const get=co?(y=>(y.x||0)):M==='p'?(y=>(y.p||0)+(y.g||0)):(y=>y.i||0),m={};
+  rs.forEach(o=>{if(co){if(o.c)for(const k in o.c)if(o.c[k])m[k]=(m[k]||0)+o.c[k]}else if(o.y)for(const k in o.y){const v=get(o.y[k]);if(v)m[k]=(m[k]||0)+v}});
+  const es=Object.entries(m).sort((a,b)=>b[1]-a[1]),tot=es.reduce((t,x)=>t+x[1],0),top=es.slice(0,5),dem=tot-top.reduce((t,x)=>t+x[1],0);
+  $('#t5T').innerHTML='TOP 5 CLIENTES – '+nm+' (<span style="text-transform:none">'+un+' no '+pn+'</span>)';
+  if(!tot){CH.t5c&&CH.t5c.destroy();delete CH.t5c;$('#t5N').textContent=(!co&&!hasTy)?'Carregue novamente o Consolidado_Logistica (Upload) para habilitar a abertura por tipo de cliente.':'Sem carregamento no período.';return}
+  const lb=top.map(x=>x[0]),vl=top.map(x=>x[1]/dv),cl=top.map(()=>cv('--g1'));if(es.length>5&&dem>0.5){lb.push('Demais ('+(es.length-5)+')');vl.push(dem/dv);cl.push('#9aa7a0')}
+  const pc=v=>fmt(tot?v*dv/tot*100:0,1)+'%',f=v=>fmt(v,dg)+' '+un;
+  mk('t5c',{type:'bar',data:{labels:lb,datasets:[{data:vl,backgroundColor:cl,borderRadius:3,barThickness:28,noglow:true}]},
+    options:{indexAxis:'y',layout:{padding:{right:8}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+f(c.parsed.x)+' ('+pc(c.parsed.x)+')'}}},scales:{x:{display:false,beginAtZero:true,max:Math.max(...vl)*1.4},y:{grid:{display:false},ticks:{autoSkip:false}}}},
+    plugins:[{id:'t5l',afterDatasetsDraw(c){const g=c.ctx,mt=c.getDatasetMeta(0);g.save();g.font='600 12px Sora,"Source Sans 3",sans-serif';g.textBaseline='middle';g.fillStyle=cv('--ink');mt.data.forEach((el,j)=>{g.fillText(f(vl[j])+' · '+pc(vl[j]),el.x+6,el.y)});g.restore()}}]});
+  $('#t5N').textContent='Total: '+f(tot/dv)+' · '+es.length+' clientes · Top 5 = '+fmt(tot?top.reduce((t,x)=>t+x[1],0)/tot*100:0,1)+'% do total.';
+}
 function drawCg(r){
   const cd=$('#cgCard');if(!cd)return;
   document.querySelectorAll('#cgOpt input').forEach(i=>i.checked=i.value===CGMODE);
@@ -2611,7 +2650,7 @@ function buildLK(){
   }
   LKT=null;LKH=null;{const td=sh(/^tempodia$/);if(td&&td.length>1){const m=new Map();td.slice(1).forEach(r=>{const n=Math.floor(+r[0])-25569;if(isNaN(n))return;if(!m.has(n))m.set(n,new Map());m.get(n).set(String(r[1]),r.map(v=>+v||0).map((v,i)=>i===1?0:v))});if(m.size)LKT=m}
    const th=sh(/^tempohora$/);if(th&&th.length>1){const m=new Map();th.slice(1).forEach(r=>{const n=Math.floor(+r[0])-25569;if(!isNaN(n))m.set(n,r.slice(1,25).map(v=>+v||0))});if(m.size)LKH=m}}
-  LKC=null;{const tc=sh(/^tempocargas$/);if(tc&&tc.length>1)LKC=tc.slice(1).map(r=>({n:Math.floor(+r[0])-25569,m:+r[1],w:+r[2]<0?null:+r[2],l:+r[3]<0?null:+r[3],s:+r[4]<0?null:+r[4],t:+r[5],f:+r[6]>0?1:0,k:+r[6],q:(r[7]==null||r[7]==='')?null:+r[7]})).map(o=>{o.T=o.w!=null&&o.l!=null&&o.s!=null?o.w+o.l+o.s:null;return o})}
+  LKC=null;{const tc=sh(/^tempocargas$/);if(tc&&tc.length>1)LKC=tc.slice(1).map(r=>({n:Math.floor(+r[0])-25569,m:+r[1],w:+r[2]<0?null:+r[2],l:+r[3]<0?null:+r[3],s:+r[4]<0?null:+r[4],t:+r[5],f:+r[6]>0?1:0,k:+r[6],q:(r[7]==null||r[7]==='')?null:+r[7],p:(r[8]==null||r[8]==='')?null:+r[8]})).map(o=>{o.T=o.w!=null&&o.l!=null&&o.s!=null?o.w+o.l+o.s:null;return o})}
   LKA=null;{const ta=sh(/^tempoanom$/);if(ta&&ta.length>1)LKA=ta.slice(1).map(r=>({n:Math.floor(+r[0])-25569,p:String(r[1]),pl:String(r[2]),c:String(r[3]),m:+r[4],k:+r[5]})).sort((a,b)=>b.n-a.n)}
   LKCA=null;{const pd=sh(/^pedidosdia$/);if(pd&&pd.length>1){const m=new Map();pd.slice(1).forEach(r=>{const n=Math.floor(+r[0])-25569;if(!isNaN(n)&&typeof r[1]==='number')m.set(n,r[1])});if(m.size)LKCA=m}}
   LKPD=null;{const pd=sh(/^placasdia$/);if(pd&&pd.length>1){const m=new Map();pd.slice(1).forEach(r=>{const n=Math.floor(+r[0])-25569;if(!isNaN(n)&&typeof r[1]==='number')m.set(n,r[1])});if(m.size)LKPD=m}}
@@ -2697,12 +2736,12 @@ function drawLt(r){LTR=r;
   let qa=null,qd=0,qc=null;if(LKPD&&LKPD.size){let L=-1e9;LKPD.forEach((v,n)=>{if(n>L)L=n});const qb=Math.min(r.ce,L);if(qb>=r.s){qa=plCount(r.s,qb);qc=plCar(r.s,qb);for(let n=r.s;n<=qb;n++)if(LKPD.get(n)>0)qd++}}
   const LT6=[
     ['Tempo total da carreta','h',a.T,pn&&pn.T,{split:[{h:'Média/dia',v:dy.T,d:1,ch:'<span></span>'},{h:'Anterior',v:pn&&pn.T,d:1,ch:delta(a.T,pn&&pn.T,{d:1,inv:1})}],d:1,inv:1,noy:1,foot:'<span class="kfm">Chegada na base → saída da base<span class="fl">'+ltHm(a.T)+' · '+fmt(a.nT,0)+' cargas com os 3 tempos</span></span>'}],
-    ['Cargas realizadas','cargas',qa!=null?qa:a.n,pn&&pn.n,{split:[{h:'Cargas/dia',v:qa!=null?(qd?qa/qd:null):dy.n,d:0,ch:'<span></span>'},{h:'Espera',v:dy.W,d:1,ch:'<span></span>'},{h:'Mesa',v:dy.L,d:1,ch:'<span></span>'},{h:'Saída',v:dy.S,d:1,ch:'<span></span>'}],noy:1,foot:'<span class="kfm">Total de abastecimentos · médias por dia · tempos em horas'+(qc?'<span class="fl">'+fmt(qc,0)+' carretas (pedidos) · '+fmt(qa/qc,2)+' cargas por carreta</span>':'')+'</span>'}],
+    ['Cargas realizadas','cargas',qa!=null?qa:a.n,pn&&pn.n,{split:[{h:'Cargas/dia',v:qa!=null?(qd?qa/qd:null):dy.n,d:0,ch:'<span></span>'},{h:'Mesa',v:dy.L,d:1,ch:'<span></span>'},{h:'Saída',v:dy.S,d:1,ch:'<span></span>'}],noy:1,foot:'<span class="kfm">Total de abastecimentos · médias por dia · tempos em horas'+(qc?'<span class="fl">'+fmt(qc,0)+' carretas (pedidos) · '+fmt(qa/qc,2)+' cargas por carreta</span>':'')+'</span>'}],
     ['Espera até iniciar','h',a.W,pn&&pn.W,{split:[{h:'Anterior',v:pn&&pn.W,d:1,ch:delta(a.W,pn&&pn.W,{d:1,inv:1})}],d:1,inv:1,noy:1,foot:'<span class="kfm">Chegada na base → início do abastecimento<span class="fl">'+ltHm(a.W)+' · '+fmt(a.nW,0)+' cargas válidas</span></span>'}],
     ['Carregamento na mesa','h',a.L,pn&&pn.L,{split:[1,2,3,4,5].map(k=>{const q=a.mesas['Mesa '+k];return{h:'Mesa '+k,v:q&&q.nL?q.sL/q.nL:null,d:1,ch:'<span></span>'}}),d:1,inv:1,noy:1,foot:'<span class="kfm">Tempo médio na mesa (h) · início → fim do carregamento<span class="fl">'+ltHm(a.L)+' · '+fmt(a.nL,0)+' cargas válidas</span></span>'}],
     ['Tempo de saída','h',a.S,pn&&pn.S,{split:[{h:'Anterior',v:pn&&pn.S,d:1,ch:delta(a.S,pn&&pn.S,{d:1,inv:1})}],d:1,inv:1,noy:1,foot:'<span class="kfm">Fim do abastecimento → saída da base<span class="fl">'+ltHm(a.S)+' · '+fmt(a.nS,0)+' cargas válidas</span></span>'}],
     ['Cargas com problema','cargas',a.pa,pn&&pn.pa,{split:[{h:'Média/dia',v:dy.pa,d:0,ch:'<span></span>'},{h:'Anterior',v:pn&&pn.pa,d:0,ch:delta(a.pa,pn&&pn.pa,{d:0,inv:1})}],inv:1,noy:1,foot:'<span class="kfm">'+(a.n?fmt(a.pa/a.n*100,1):'—')+'% das cargas<span class="fl">ajustes e observações da aba Base</span></span>'}]
-  ];LTPROB=LT6[5];LTPROB[0]='Carregamento com problema';kpis2('#klt',[LT6[1],LT6[3],LT6[4]]);$('#klt2').innerHTML='';
+  ];LTPROB=LT6[5];LTPROB[0]='Carregamento com problema';kpis2('#klt',[LT6[1],LT6[3]]);$('#klt2').innerHTML='';
   const ano=S.per==='ano',ink=cv('--ink'),GR=cv('--g1'),RED='#e5192c',AM='#f5b800',BL='#2f80ed';
 
   /* 0 · linha: tempo médio diário e nº de carretas */
@@ -2759,13 +2798,13 @@ function drawLt(r){LTR=r;
     $('#ltC5N').textContent='Turno pela hora de chegada: manhã 06–14h, tarde 14–22h, noite 22–06h. Carretas: manhã '+fmt(G3[0].n,0)+', tarde '+fmt(G3[1].n,0)+', noite '+fmt(G3[2].n,0)+'. Passe o mouse para ver as horas de cada etapa.';
     const nd=new Set(X.map(o=>o.n)).size,lAll=mn(X.map(o=>o.l)),rows=[1,2,3,4,5].map(m=>{const A=X.filter(o=>o.m===m),lv=A.map(o=>o.l);return{m,n:A.length,L:mn(lv),p:q9(lv),W:mn(A.map(o=>o.w)),oc:nd?A.reduce((t,o)=>t+(o.l||0),0)/(nd*24)*100:null,fl:A.length?A.filter(o=>o.f).length/A.length*100:null}}),
      ocm=mn(rows.map(x=>x.oc)),mm=X.filter(o=>o.m>=1),f1=v=>v==null?'—':fmt(v,1);
-    const sq=A=>A.some(o=>o.q!=null)?A.reduce((t,o)=>t+(o.q||0),0):null,oth=X.filter(o=>o.m<1),cgT=sq(X),cd=v=>v==null?'—':(nd?f1(v/nd):'—');
-    $('#ltMx').innerHTML='<table class="ltm"><tr><th>Mesa</th><th>Atendimentos</th><th>Cargas</th><th>Cargas/dia</th><th>Carregamento médio</th><th>P90</th><th>Ocupação (24 h)</th><th>Diagnóstico</th></tr>'
+    const sp=A=>A.some(o=>o.p!=null)?A.reduce((t,o)=>t+(o.p||0),0):null,fp=v=>v==null?'—':fmt(v,0),sq=A=>A.some(o=>o.q!=null)?A.reduce((t,o)=>t+(o.q||0),0):null,oth=X.filter(o=>o.m<1),cgT=sq(X),cd=v=>v==null?'—':(nd?f1(v/nd):'—');
+    $('#ltMx').innerHTML='<table class="ltm"><tr><th>Mesa</th><th>Carretas</th><th>Cargas</th><th>Cargas/dia</th><th>Carregamento médio</th><th>P90</th><th>Ocupação (24 h)</th><th>Diagnóstico</th></tr>'
      +rows.map(x=>{const A=X.filter(o=>o.m===x.m),cg=sq(A),slow=x.L!=null&&lAll&&x.L>lAll*1.1,sub=x.oc!=null&&ocm&&x.oc<ocm*.8,t=slow&&sub?'Lenta e subutilizada':slow?'Mesa lenta':sub?'Subutilizada':'Dentro do padrão',c=t==='Dentro do padrão'?'ok':t==='Subutilizada'?'warn':'bad';
-       return'<tr><td><b>Mesa '+x.m+'</b></td><td>'+fmt(x.n,0)+'</td><td>'+(cg==null?'—':fmt(cg,0))+'</td><td>'+cd(cg)+'</td><td>'+f1(x.L)+' h ('+hmm(x.L)+')</td><td>'+f1(x.p)+' h</td><td>'+f1(x.oc)+'%</td><td><span class="tg '+c+'">'+t+'</span></td></tr>'}).join('')
-     +(oth.length?'<tr><td>Mais de uma mesa / sem mesa</td><td>'+fmt(oth.length,0)+'</td><td>'+(sq(oth)==null?'—':fmt(sq(oth),0))+'</td><td>'+cd(sq(oth))+'</td><td>—</td><td>—</td><td>—</td><td></td></tr>':'')
-     +'<tr class="tt"><td>Total</td><td>'+fmt(X.length,0)+'</td><td>'+(cgT==null?'—':fmt(cgT,0))+'</td><td>'+cd(cgT)+'</td><td>'+f1(mn(mm.map(o=>o.l)))+' h</td><td>'+f1(q9(mm.map(o=>o.l)))+' h</td><td>'+f1(ocm)+'%</td><td></td></tr></table>';
-    $('#ltMxN').textContent='Atendimentos = linhas da Base (uma sessão de carregamento na mesa). Cargas = abastecimentos (soma de QTD. ABASTECIMENTOS) e fecha com o cartão Cargas realizadas. Carregamento médio e P90 consideram só as mesas 1 a 5. Ocupação = soma do tempo de carregamento ÷ (dias com registro × 24 h), janela de '+nd+' dias × 24 h; se a mesa opera menos de 24 h, a ocupação real é maior. Lenta: carregamento mais de 10% acima da média geral ('+f1(lAll)+' h). Subutilizada: ocupação abaixo de 80% da média das mesas.'+(cgT==null?' Reenvie a planilha KPI Logística para preencher a coluna Cargas.':'')}}
+       return'<tr><td><b>Mesa '+x.m+'</b></td><td>'+fp(sp(A))+'</td><td>'+(cg==null?'—':fmt(cg,0))+'</td><td>'+cd(cg)+'</td><td>'+f1(x.L)+' h ('+hmm(x.L)+')</td><td>'+f1(x.p)+' h</td><td>'+f1(x.oc)+'%</td><td><span class="tg '+c+'">'+t+'</span></td></tr>'}).join('')
+     +(oth.length?'<tr><td>Mais de uma mesa / sem mesa</td><td>'+fp(sp(oth))+'</td><td>'+(sq(oth)==null?'—':fmt(sq(oth),0))+'</td><td>'+cd(sq(oth))+'</td><td>—</td><td>—</td><td>—</td><td></td></tr>':'')
+     +'<tr class="tt"><td>Total</td><td>'+fp(sp(X))+'</td><td>'+(cgT==null?'—':fmt(cgT,0))+'</td><td>'+cd(cgT)+'</td><td>'+f1(mn(mm.map(o=>o.l)))+' h</td><td>'+f1(q9(mm.map(o=>o.l)))+' h</td><td>'+f1(ocm)+'%</td><td></td></tr></table>';
+    $('#ltMxN').textContent='';}}
   /* 4 · problemas */
   const PN=['Chegada registrada depois do início','Espera acima de 24 h','Duração do abastecimento inválida','Sem hora de chegada','Volume corrigido/estimado','Saída da base inconsistente'];
   const pr=a.p.map((v,i)=>[PN[i],v]).filter(q=>q[1]>0).sort((x,y)=>y[1]-x[1]);
@@ -2843,14 +2882,14 @@ async function ltRelPdf(){
   const lAll=mean(col(X,'l')),rows=[];let sumN=0;
   const mrows=[1,2,3,4,5].map(m=>{const A=X.filter(o=>o.m===m),lv=col(A,'l'),oc=ndX?A.reduce((t,o)=>t+(o.l||0),0)/(ndX*24)*100:null;return{m,n:A.length,L:mean(lv),p90:q(lv,.9),W:mean(col(A,'w')),oc,fl:A.length?A.filter(o=>o.f).length/A.length*100:null}});
   const ocm=mean(mrows.map(r2=>r2.oc).filter(v=>v!=null));
-  mrows.forEach(r2=>{const slow=r2.L!=null&&lAll&&r2.L>lAll*1.1,sub=r2.oc!=null&&ocm&&r2.oc<ocm*.8;sumN+=r2.n;const cgq=(()=>{const A=X.filter(o=>o.m===r2.m);return A.some(o=>o.q!=null)?A.reduce((t,o)=>t+(o.q||0),0):null})();rows.push(['Mesa '+r2.m,r2.n,cgq==null?'-':cgq,cgq==null||!ndX?'-':fmt(cgq/ndX,1),r2.L==null?'-':f1(r2.L)+' h ('+hm(r2.L)+')',f1(r2.p90)+' h',f1(r2.oc)+'%',slow&&sub?'Lenta e subutilizada':slow?'Mesa lenta':sub?'Subutilizada':'Dentro do padrão'])});
+  mrows.forEach(r2=>{const slow=r2.L!=null&&lAll&&r2.L>lAll*1.1,sub=r2.oc!=null&&ocm&&r2.oc<ocm*.8;sumN+=r2.n;const cgq=(()=>{const A=X.filter(o=>o.m===r2.m);return A.some(o=>o.q!=null)?A.reduce((t,o)=>t+(o.q||0),0):null})();rows.push(['Mesa '+r2.m,(()=>{const A=X.filter(o=>o.m===r2.m);return A.some(o=>o.p!=null)?A.reduce((t,o)=>t+(o.p||0),0):'-'})(),cgq==null?'-':cgq,cgq==null||!ndX?'-':fmt(cgq/ndX,1),r2.L==null?'-':f1(r2.L)+' h ('+hm(r2.L)+')',f1(r2.p90)+' h',f1(r2.oc)+'%',slow&&sub?'Lenta e subutilizada':slow?'Mesa lenta':sub?'Subutilizada':'Dentro do padrão'])});
   const mm=X.filter(o=>o.m>=1);
-  doc.autoTable({startY:y0+8,head:[['Mesa','Atendimentos','Cargas','Cargas/dia','Abastecimento médio','P90','Ocupação (24 h)','Diagnóstico']],body:rows.concat(X.length>mm.length?[['Mais de uma mesa / sem mesa',X.length-mm.length,(()=>{const A=X.filter(o=>o.m<1);return A.some(o=>o.q!=null)?A.reduce((t,o)=>t+(o.q||0),0):'-'})(),'-','-','-','-','']]:[]),
-    foot:[['Total',X.length,X.some(o=>o.q!=null)?X.reduce((t,o)=>t+(o.q||0),0):'-',X.some(o=>o.q!=null)&&ndX?fmt(X.reduce((t,o)=>t+(o.q||0),0)/ndX,1):'-',f1(mean(col(mm,'l')))+' h',f1(q(col(mm,'l'),.9))+' h',f1(ocm)+'%','']],
+  doc.autoTable({startY:y0+8,head:[['Mesa','Carretas','Cargas','Cargas/dia','Abastecimento médio','P90','Ocupação (24 h)','Diagnóstico']],body:rows.concat(X.length>mm.length?[['Mais de uma mesa / sem mesa',(()=>{const A=X.filter(o=>o.m<1);return A.some(o=>o.p!=null)?A.reduce((t,o)=>t+(o.p||0),0):'-'})(),(()=>{const A=X.filter(o=>o.m<1);return A.some(o=>o.q!=null)?A.reduce((t,o)=>t+(o.q||0),0):'-'})(),'-','-','-','-','']]:[]),
+    foot:[['Total',X.some(o=>o.p!=null)?X.reduce((t,o)=>t+(o.p||0),0):'-',X.some(o=>o.q!=null)?X.reduce((t,o)=>t+(o.q||0),0):'-',X.some(o=>o.q!=null)&&ndX?fmt(X.reduce((t,o)=>t+(o.q||0),0)/ndX,1):'-',f1(mean(col(mm,'l')))+' h',f1(q(col(mm,'l'),.9))+' h',f1(ocm)+'%','']],
     styles:{fontSize:7,cellPadding:1.2,lineColor:[191,214,206],lineWidth:.15,textColor:30},headStyles:{fillColor:GR,textColor:255,fontStyle:'bold'},footStyles:{fillColor:[230,242,238],textColor:20,fontStyle:'bold'},margin:{left:M,right:M},
     didParseCell:d=>{if(d.section==='body'&&d.column.index===7){const t=String(d.cell.raw);d.cell.styles.fontStyle='bold';d.cell.styles.textColor=t==='Dentro do padrão'?[10,122,64]:t==='Subutilizada'?[122,90,0]:[179,20,31]}}});
   const ye=doc.lastAutoTable.finalY+3;doc.setFont('helvetica','normal');doc.setFontSize(6.2);doc.setTextColor(90,122,108);
-  doc.text(doc.splitTextToSize('Atendimentos = linhas da Base; Cargas = abastecimentos (soma de QTD. ABASTECIMENTOS). Ocupação = soma do tempo de abastecimento / (dias com registro x 24 h); se a mesa opera menos de 24 h, a ocupação real é maior. Lenta: abastecimento mais de 10% acima da média geral ('+f1(lAll)+' h). Subutilizada: ocupação abaixo de 80% da média das mesas. '+(nX-mm.length)+' cargas em mais de uma mesa (ou sem mesa) ficam fora da matriz. Capacidade teórica por mesa não informada: OEE logístico não calculado.',AV),M,ye);
+  doc.text(doc.splitTextToSize('Carretas = pedidos (carreta conta na mesa do último abastecimento do pedido); Cargas = abastecimentos (soma de QTD. ABASTECIMENTOS). Ocupação = soma do tempo de abastecimento / (dias com registro x 24 h); se a mesa opera menos de 24 h, a ocupação real é maior. Lenta: abastecimento mais de 10% acima da média geral ('+f1(lAll)+' h). Subutilizada: ocupação abaixo de 80% da média das mesas. '+(nX-mm.length)+' cargas em mais de uma mesa (ou sem mesa) ficam fora da matriz. Capacidade teórica por mesa não informada: OEE logístico não calculado.',AV),M,ye);
   const nm='Relatorio_Tempos_Base_'+n2i(r.s)+'_a_'+n2i(r.ce)+'.pdf';
   await saveFile(nm,doc.output('blob'));
   }catch(e){alert('Não foi possível gerar o PDF: '+(e&&e.message||e))}finally{btn.disabled=false;btn.textContent=tx0}
@@ -2969,6 +3008,8 @@ function drawTp(r){
 }
 function drawLog(r,lb,nm,pl){
   try{drawCg(r)}catch(e){console.error(e)}
+  try{drawVmd(r)}catch(e){console.error(e)}
+  try{drawTop5(r)}catch(e){console.error(e)}
   const c=lst(r.s,r.ce),p=lst(r.ps,r.cpe),yy=r.ys!=null?lst(r.ys,r.cye):null,Y=k=>yy&&yy.n?yy[k]:null,top=Object.entries(c.by).sort((a,b)=>b[1]-a[1])[0];
   const nc=ncCard(r),vm=vmCard(r),lmk=lkLim(r),nota=lmk&&lmk.cut?'Qtd. de carregamentos e volume médio por carga: planilha de KPIs até '+pad(new Date(lmk.L*D).getUTCDate())+'/'+pad(new Date(lmk.L*D).getUTCMonth()+1)+'.':'',hc=CGO&&CGO.size>0,cc=hc?lst(r.s,r.ce,CGO):null,cp=hc?lst(r.ps,r.cpe,CGO):null;
   {const Pl=(()=>{let L=-1e9;if(P)P.forEach((o,n)=>{if(o.tot>0&&n>L)L=n});return L})(),pb=Math.min(r.ce,Pl),len=pb-r.s,pg=(a,b)=>{let t=0,k=0;if(P)for(let n=a;n<=b;n++){const o=P.get(n);if(o&&o.tot>0){t+=o.tot;k++}}return k?t:null},
