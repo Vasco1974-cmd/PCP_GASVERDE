@@ -1231,10 +1231,10 @@ function plCalc(p,a,b){
 const plF=(v,p,d)=>v==null?'—':fmt(v,d==null?plDg(p):d);
 function plDefault(){const p=PS.prod,r=plReal(p);let l=r.size?Math.max(...r.keys()):(Date.now()/D|0);const t=new Date(l*D);
   if(PS.a==null){PS.a=Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),1)/D;PS.b=Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,0)/D}}
-/* Estoque do dia: saldo da linha de hoje na tabela "Produção disponível e saldo por dia"; fora do período usa o dia mais próximo */
-function plEstDia(V){const R=V.R||[];if(!R.length)return{r:null,t:''};const t=new Date(),hj=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/D;let r=R.find(x=>x.n===hj),nt='';
-  if(!r){r=hj>R[R.length-1].n?R[R.length-1]:R[0];nt=hj>r.n?'último dia do período':'primeiro dia do período'}
-  const dt=new Date(r.n*D),dm=pad(dt.getUTCDate())+'/'+pad(dt.getUTCMonth()+1);return{r,t:r.n===hj?'saldo de hoje ('+dm+') · acompanha a tabela':'saldo de '+dm+' ('+nt+')',dm}}
+/* Estoque dia: saldo da linha mais recente com dado real (produção real ou carregamento real) na tabela "Produção disponível e saldo por dia" */
+function plEstDia(V){const R=V.R||[];if(!R.length)return{r:null,t:''};let r=null;for(let k=R.length-1;k>=0;k--)if(R[k].real||R[k].ld>0){r=R[k];break}
+  const nt=!r;if(!r){const t=new Date(),hj=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/D;r=R.find(x=>x.n===hj)||(hj>R[R.length-1].n?R[R.length-1]:R[0])}
+  const dt=new Date(r.n*D),dm=pad(dt.getUTCDate())+'/'+pad(dt.getUTCMonth()+1);return{r,t:'saldo de '+dm+(nt?' (sem dado real no período)':' · último dia com dado real, acompanha a tabela'),dm}}
 function plBuild(a0,b0){
   const p=PS.prod,u=plUn(p),cl=plClients(p),a=a0!=null?a0:PS.a,b=b0!=null?b0:PS.b;
   const ok=a!=null&&b!=null&&b>=a&&b-a<=400;
