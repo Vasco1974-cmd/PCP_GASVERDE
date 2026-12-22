@@ -398,6 +398,8 @@ summary{cursor:pointer;font-weight:600}
 #kan.kpis.k2{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:760px){#kan.kpis.k2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .kc.n5{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px 4px}.kc.n5 .kh{font-size:.7rem}
 #cgCard{display:none!important}
+#klt .mmx{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:.72rem;color:var(--muted);margin-top:3px;line-height:1.25}#klt .mmx i{font-style:normal;white-space:nowrap}#klt .mmx b{color:var(--ink);font-weight:700}
+@media(min-width:1100px){.pjkpi.pleqg{grid-template-columns:minmax(0,.8fr) minmax(0,1.45fr) minmax(0,1.45fr) minmax(0,.8fr)}}
 </style>
 </head>
 <body>
@@ -1282,7 +1284,8 @@ function plHtml(mode){
   else{
    const prodNote=plReal(p).size?'':'<p class="muted">Sem produção lançada para '+plNm(p)+' — carregue a planilha em <a href="#upload">Upload dos arquivos</a>.</p>';
    const QI=(t,v,sb)=>`<div class="qi"><div class="qt">${t}</div><div class="qb">${v}</div><div class="qs">${sb||''}</div></div>`,SY=x=>`<div class="qo">${x}</div>`,VU=v=>plF(v,p)+' <small>'+u+'</small>',tt=V.tot.libR+V.tot.libP+V.tot.ant;
-   if(!E)h+=`<div class="pjkpi pleqg"><div class="card kpi2"><div class="kl">Produção disponível</div><div class="pleq">${QI('Produção liberada',VU(V.tot.libR),'real · margem '+fmt(cf.m,1)+'%')}${SY('+')}${QI('Projeção',VU(V.tot.libP),'média móvel 3 dias')}${SY('+')}${QI('Semana Anterior',VU(V.tot.ant),'saldo do dia anterior ao período')}${SY('=')}${QI('Total',VU(tt),'liberado + projetado + saldo')}</div></div>
+   if(!E)h+=`<div class="pjkpi pleqg"><div class="card kpi2"><div class="kl">Projeção</div><div class="pleq">${QI('Projeção do período',VU(V.tot.libP),'média móvel 3 dias')}</div></div>
+   <div class="card kpi2"><div class="kl">Produção disponível</div><div class="pleq">${QI('Produção liberada',VU(V.tot.libR),'real · margem '+fmt(cf.m,1)+'%')}${SY('+')}${QI('Semana Anterior',VU(V.tot.ant),'saldo do dia anterior ao período')}${SY('=')}${QI('Total',VU(V.tot.libR+V.tot.ant),'liberado + saldo')}</div></div>
    <div class="card kpi2"><div class="kl">Demanda a carregar</div><div class="pleq">${QI('Demanda programada',VU(V.tot.prg),'Gerência Comercial · '+V.lst.length+' lançamento(s)')}${SY('−')}${QI('Real carregado',VU(V.tot.ld),'arquivos de logística')}${SY('=')}${QI('A carregar',VU(V.tot.prg-V.tot.ld),'programado − carregado')}</div></div>
    <div class="card kpi2 pley"><div class="kl">Estoque</div><div class="pleq">${QI('Estoque fim do período',V.last?VU(V.last.sal):'—','saldo do último dia da tabela')}</div></div></div>`;
    h+=`<div class="card"><h2>Programação por cliente</h2>`;
@@ -2738,7 +2741,7 @@ function drawLt(r){LTR=r;
     ['Tempo total da carreta','h',a.T,pn&&pn.T,{split:[{h:'Média/dia',v:dy.T,d:1,ch:'<span></span>'},{h:'Anterior',v:pn&&pn.T,d:1,ch:delta(a.T,pn&&pn.T,{d:1,inv:1})}],d:1,inv:1,noy:1,foot:'<span class="kfm">Chegada na base → saída da base<span class="fl">'+ltHm(a.T)+' · '+fmt(a.nT,0)+' cargas com os 3 tempos</span></span>'}],
     ['Cargas realizadas','cargas',qa!=null?qa:a.n,pn&&pn.n,{split:[{h:'Cargas/dia',v:qa!=null?(qd?qa/qd:null):dy.n,d:0,ch:'<span></span>'},{h:'Mesa',v:dy.L,d:1,ch:'<span></span>'},{h:'Saída',v:dy.S,d:1,ch:'<span></span>'}],noy:1,foot:'<span class="kfm">Total de abastecimentos · médias por dia · tempos em horas'+(qc?'<span class="fl">'+fmt(qc,0)+' carretas (pedidos) · '+fmt(qa/qc,2)+' cargas por carreta</span>':'')+'</span>'}],
     ['Espera até iniciar','h',a.W,pn&&pn.W,{split:[{h:'Anterior',v:pn&&pn.W,d:1,ch:delta(a.W,pn&&pn.W,{d:1,inv:1})}],d:1,inv:1,noy:1,foot:'<span class="kfm">Chegada na base → início do abastecimento<span class="fl">'+ltHm(a.W)+' · '+fmt(a.nW,0)+' cargas válidas</span></span>'}],
-    ['Carregamento na mesa','h',a.L,pn&&pn.L,{split:[1,2,3,4,5].map(k=>{const q=a.mesas['Mesa '+k];return{h:'Mesa '+k,v:q&&q.nL?q.sL/q.nL:null,d:1,ch:'<span></span>'}}),d:1,inv:1,noy:1,foot:'<span class="kfm">Tempo médio na mesa (h) · início → fim do carregamento<span class="fl">'+ltHm(a.L)+' · '+fmt(a.nL,0)+' cargas válidas</span></span>'}],
+    ['Carregamento na mesa','h',a.L,pn&&pn.L,{split:[1,2,3,4,5].map(k=>{const q=a.mesas['Mesa '+k];const lv=LKC?LKC.filter(o=>o.m===k&&o.l!=null&&o.n>=r.s&&o.n<=r.ce).map(o=>o.l):[],mnv=lv.length?Math.min(...lv):null,mxv=lv.length?Math.max(...lv):null;return{h:'Mesa '+k,v:q&&q.nL?q.sL/q.nL:null,d:1,ch:'<span class="mmx"><i>mín <b>'+(mnv==null?'—':ltHm(mnv))+'</b></i><i>máx <b>'+(mxv==null?'—':ltHm(mxv))+'</b></i></span>'}}),d:1,inv:1,noy:1,foot:'<span class="kfm">Tempo médio na mesa (h) · início → fim do carregamento<span class="fl">'+ltHm(a.L)+' · '+fmt(a.nL,0)+' cargas válidas</span></span>'}],
     ['Tempo de saída','h',a.S,pn&&pn.S,{split:[{h:'Anterior',v:pn&&pn.S,d:1,ch:delta(a.S,pn&&pn.S,{d:1,inv:1})}],d:1,inv:1,noy:1,foot:'<span class="kfm">Fim do abastecimento → saída da base<span class="fl">'+ltHm(a.S)+' · '+fmt(a.nS,0)+' cargas válidas</span></span>'}],
     ['Cargas com problema','cargas',a.pa,pn&&pn.pa,{split:[{h:'Média/dia',v:dy.pa,d:0,ch:'<span></span>'},{h:'Anterior',v:pn&&pn.pa,d:0,ch:delta(a.pa,pn&&pn.pa,{d:0,inv:1})}],inv:1,noy:1,foot:'<span class="kfm">'+(a.n?fmt(a.pa/a.n*100,1):'—')+'% das cargas<span class="fl">ajustes e observações da aba Base</span></span>'}]
   ];LTPROB=LT6[5];LTPROB[0]='Carregamento com problema';kpis2('#klt',[LT6[1],LT6[3]]);$('#klt2').innerHTML='';
