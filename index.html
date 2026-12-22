@@ -1086,8 +1086,9 @@ function pst(a,b){
   let lp=-1e9;for(let n=a;n<=b;n++){const r=P.get(n);if(r&&r.tot>0)lp=n}const rm=lp<-1e8?rs:rng(P,a,Math.min(b,lp));
   return{tot:sm('tot'),vei:sm('vei'),ind:sm('ind'),media:rm.length?rm.reduce((t,r)=>t+r.tot,0)/rm.length:null,ch4:c.length?c.reduce((t,r)=>t+r.ch4,0)/c.length:null,oc:rs.flatMap(r=>r.oc),n:rs.length};
 }
-const lgMo=()=>{if(!Lg||!Lg.size)return false;for(const n of Lg.keys())if(new Date(n*D).getUTCDate()!==1)return false;return true};
-function lgEnd(){let L=null;const sc=ms=>ms.forEach(m=>{if(m&&m.size)m.forEach((v,n)=>{if(L==null||n>L)L=n})});sc([LKT,LKM,LKPD]);if(L==null)sc([CGO]);return L}
+/* linha mensal = dia 1 com mais de 100 cargas (consolidado mensal); linhas diárias podem vir depois dela no mesmo arquivo */
+const lgMk=(n,o)=>new Date(n*D).getUTCDate()===1&&(o.q||0)>100,lgMo=()=>{if(!Lg||!Lg.size)return false;for(const[n,o]of Lg)if(lgMk(n,o))return true;return false};
+function lgEnd(){let L=null;const sc=ms=>ms.forEach(m=>{if(m&&m.size)m.forEach((v,n)=>{if(L==null||n>L)L=n})});sc([LKT,LKM,LKPD]);if(L==null){let dm=null;if(Lg)Lg.forEach((o,n)=>{if(!lgMk(n,o)&&new Date(n*D).getUTCDate()!==1&&(dm==null||n<dm))dm=n});if(dm!=null)L=dm-1;else sc([CGO])}return L}
 function lgMoDays(n){const t=new Date(n*D),e=Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,0)/D,le=lgEnd(),lim=le!=null?Math.min(e,Math.max(le,n)):e;return lim-n+1}
 function lst(a,b,M){
   if(!M&&lgMo()){const o={ty:{ind:0,gnv:0,out:0},qt:0,tot:0,by:{},dias:0,ativos:0,n:0,mo:true,part:false};
@@ -2542,7 +2543,7 @@ function drawCgCo2(r){
 function drawVmd(r){
   const cd=$('#vmCard2');if(!cd)return;
   document.querySelectorAll('#vmOpt input').forEach(i=>i.checked=i.value===VMDMODE);
-  const co=VMDMODE==='co2',KD2=()=>{if(!LKT||!LKT.size)return null;const m=new Map();LKT.forEach((ms,n)=>{let t=0;ms.forEach(a=>{t+=a[18]||0});m.set(n,{t})});return m},CG=co?CGO:((Lg&&Lg.size&&!lgMo())?Lg:(lgMo()&&KD2()?KD2():CGM));
+  const co=VMDMODE==='co2',KD2=()=>{if(!LKT||!LKT.size)return null;const m=new Map();LKT.forEach((ms,n)=>{let t=0;ms.forEach(a=>{t+=a[18]||0});m.set(n,{t})});if(Lg){let mx=-1e9;m.forEach((o,n)=>{if(n>mx)mx=n});Lg.forEach((o,n)=>{if(!lgMk(n,o)&&n>mx&&o.t>0)m.set(n,{t:o.t})})}return m},CG=co?CGO:((Lg&&Lg.size&&!lgMo())?Lg:(lgMo()&&KD2()?KD2():CGM));
   if(!CG||!CG.size){cd.style.display='none';return}
   let lc=-1e9;CG.forEach((o,n)=>{if(o.t>0&&n>lc)lc=n});
   const mo=S.per!=='ano',sm=S.per==='sem',te=new Date(r.ce*D),Y=mo?(sm?te.getUTCFullYear():S.y):te.getUTCFullYear(),MM=mo?(sm?0:S.m-1):0,U=(m,d)=>Date.UTC(Y,m,d)/D,lim=Math.min(r.ce,lc),a0=sm?r.s:(mo?U(MM,1):U(0,1)),b0=Math.min(sm?r.e:(mo?U(MM+1,0):U(11,31)),lim);
