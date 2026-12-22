@@ -1335,11 +1335,11 @@ async function plPdf(){
     doc.setDrawColor(...G);doc.setLineWidth(.7);doc.line(M,24.5,W-M,24.5);
     doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(214,31,44);doc.text('Ordem de Serviço: '+os.num,M,31.5)};
   head();
-  const AV=W-2*M,BWS=[AV,AV*.72-2.5,AV*.28-2.5],cy=35,bh=21,cy2=cy+bh+3,tt=V.tot.libR+V.tot.libP+V.tot.ant,
-   BX=[[['Produção liberada',N(V.tot.libR)],['Projeção',N(V.tot.libP)],['Semana Anterior',N(V.tot.ant)],['Total',N(tt)]],[['Demanda programada [Gerência Comercial]',N(V.tot.prg)],['Real carregado',N(V.tot.ld)],['A carregar',N(V.tot.prg-V.tot.ld)]],[['Estoque dia'+(plEstDia(V).dm?' ('+plEstDia(V).dm+')':''),plEstDia(V).r?N(plEstDia(V).r.sal):'-']]];
-  BX.forEach((bx,bi)=>{const bw=BWS[bi],x0=bi===2?M+BWS[1]+5:M,y0=bi===0?cy:cy2,og=bx.length>1?9:0,n=bx.length,cw=(bw-4-(n-1)*og)/n;doc.setDrawColor(...G);doc.setLineWidth(.25);if(bi===2){doc.setDrawColor(230,180,0);doc.setFillColor(255,244,184)}else doc.setFillColor(230,242,238);doc.roundedRect(x0,y0,bw,bh,2.5,2.5,'FD');
-    bx.forEach((k,i)=>{const cx=x0+2+i*(cw+og);doc.setFont('helvetica','bold');doc.setFontSize(7);if(bi===2)doc.setTextColor(90,70,0);else doc.setTextColor(...DG);const ls=doc.splitTextToSize(k[0].toUpperCase(),cw-1);doc.text(ls,cx+cw/2,y0+5,{align:'center',lineHeightFactor:1.1});
-      doc.setFontSize(land?13:12);if(bi===2)doc.setTextColor(90,70,0);else if(i===n-1)doc.setTextColor(10,90,69);else doc.setTextColor(20,20,20);doc.text(k[1]+' '+u,cx+cw/2,y0+bh-5,{align:'center'});
+  const AV=W-2*M,BWS=[AV*.72-2.5,AV*.72-2.5,AV*.28-2.5,AV*.28-2.5],cy=35,bh=21,cy2=cy+bh+3,tt=V.tot.libR+V.tot.libP+V.tot.ant,
+   BX=[[['Produção liberada',N(V.tot.libR)],['Semana Anterior',N(V.tot.ant)],['Total',N(V.tot.libR+V.tot.ant)]],[['Demanda programada [Gerência Comercial]',N(V.tot.prg)],['Real carregado',N(V.tot.ld)],['A carregar',N(V.tot.prg-V.tot.ld)]],[['Estoque dia'+(plEstDia(V).dm?' ('+plEstDia(V).dm+')':''),plEstDia(V).r?N(plEstDia(V).r.sal):'-']],[['Projeção',N(V.tot.libP)]]];
+  BX.forEach((bx,bi)=>{const bw=BWS[bi],x0=bi>=2?M+BWS[1]+5:M,y0=(bi===0||bi===3)?cy:cy2,og=bx.length>1?9:0,n=bx.length,cw=(bw-4-(n-1)*og)/n;doc.setDrawColor(...G);doc.setLineWidth(.25);if(bi>=2){doc.setDrawColor(230,180,0);doc.setFillColor(255,244,184)}else doc.setFillColor(230,242,238);doc.roundedRect(x0,y0,bw,bh,2.5,2.5,'FD');
+    bx.forEach((k,i)=>{const cx=x0+2+i*(cw+og);doc.setFont('helvetica','bold');doc.setFontSize(7);if(bi>=2)doc.setTextColor(90,70,0);else doc.setTextColor(...DG);const ls=doc.splitTextToSize(k[0].toUpperCase(),cw-1);doc.text(ls,cx+cw/2,y0+5,{align:'center',lineHeightFactor:1.1});
+      doc.setFontSize(land?13:12);if(bi>=2)doc.setTextColor(90,70,0);else if(i===n-1)doc.setTextColor(10,90,69);else doc.setTextColor(20,20,20);doc.text(k[1]+' '+u,cx+cw/2,y0+bh-5,{align:'center'});
       if(i<n-1){doc.setFontSize(12);doc.setTextColor(120);doc.text(bi===0?(i<n-2?'+':'='):(i===0?'-':'='),cx+cw+og/2,y0+bh-5,{align:'center'})}})});
   doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.setTextColor(...DG);doc.text('1. Produção disponível e saldo por dia',M,cy2+bh+8);
   let i0=0;while(i0<V.R.length-1&&V.R[i0].none&&!V.R[i0].prg&&!V.R[i0].ld)i0++;const RR=V.R.slice(i0);
