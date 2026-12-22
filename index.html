@@ -2478,7 +2478,7 @@ function drawCo2Ac(r){
   const U=(a,b,c)=>Date.UTC(a,b,c)/D,te=new Date(r.ce*D),y=te.getUTCFullYear(),m=te.getUTCMonth(),mS=U(y,m,1),nd=new Date(Date.UTC(y,m+1,0)).getUTCDate(),dk=document.documentElement.dataset.theme!=='light';
   const lc='#12a66b',pcol=dk?'#b388ff':'#7b2fd6',rec=[],ra=[];let ac=0,has=false,li=-1;
   for(let d=1;d<=nd;d++){const n=mS+d-1,x=CO2M.get(n),ok=n<=r.ce&&x&&x.pr!=null;rec.push(ok?x.pr:null);if(n<=r.ce){if(ok){ac+=x.pr;if(x.pr>0)has=true;li=d-1}ra.push(ok||ra.length?ac:null)}else ra.push(null)}
-  if(!has){card.hidden=true;return}card.hidden=false;
+  if(!has){card.hidden=true;return}card.hidden=false;for(let i=li+1;i<nd;i++)ra[i]=null;
   const f0=v=>fmt(v,0),fp=ra.findIndex(v=>v>0);for(let i=0;i<fp-1;i++)ra[i]=null;const lt=ra.map((v,i)=>v!=null&&v>0&&((i+1)%5===0||i===li||i===fp)?f0(v):null);
   const grad=c=>{const a=c.chart.chartArea;if(!a)return lc+'00';const g=c.chart.ctx.createLinearGradient(0,a.top,0,a.bottom);g.addColorStop(0,lc+'99');g.addColorStop(1,lc+'08');return g};
   const ds=[{label:'Real '+y,data:ra,borderColor:lc,backgroundColor:grad,fill:true,tension:.4,borderWidth:3,pointRadius:3,pointHoverRadius:7,pointBackgroundColor:lc,pointBorderColor:'#fff',pointBorderWidth:2,lbl:true,noglow:true,order:2,lblBelow:true,lblHalo:'rgba(6,70,44,.9)',lblText:lt}];
@@ -2488,12 +2488,12 @@ function drawCo2Ac(r){
   if(md===1){const pcY='#f5b800',lp=pa.map((v,i)=>v!=null&&((i+1)%5===0||pa[i+1]==null||i===pa.findIndex(q=>q!=null))?f0(v):null);
     ds[0].lblSide=ra.map((v,j)=>v!=null&&(pa[j]==null||v>=pa[j])?'u':'d');ds[0].lblBelow=false;
     ds.push({label:'Planejado '+y,data:pa,borderColor:pcY,backgroundColor:pcY,borderWidth:2.6,borderDash:[5,4],pointRadius:2.5,pointBackgroundColor:pcY,pointBorderColor:pcY,tension:.3,fill:false,spanGaps:false,lbl:true,lblColor:pcY,lblText:lp,lblSide:ra.map((v,j)=>v!=null&&(pa[j]==null||v>=pa[j])?'d':'u'),noglow:true,order:1})}
-  if(li>=0&&li<nd-1&&r.ce<r.e){
+  if(li>=0&&li<nd-1){
     const w5=rec.slice(0,li+1).filter(v=>v!=null).slice(-5),a5=w5.reduce((a,b)=>a+b,0)/w5.length,pr=Array(nd).fill(null);
     for(let i=li+1;i<nd;i++)pr[i]=ra[li]+a5*(i-li);
     if(md===1)ds.push({type:'bar',label:'Média móvel 5d',data:pr,backgroundColor:'rgba(139,92,246,.78)',borderColor:pcol,borderWidth:1,borderRadius:3,lbl:true,lblRot:true,lblMid:true,lblHalo:'rgba(60,20,120,.9)',lblSize:11,lblText:pr.map(v=>v==null?null:f0(v)),noglow:true,order:3});
     else{const ln=pr.slice();ln[li]=ra[li];ds.push({type:'line',label:'Média móvel 5d '+MS[m]+'/'+y,data:ln,borderColor:pcol,backgroundColor:pcol,borderDash:[7,4],borderWidth:3.2,pointRadius:2.5,pointBackgroundColor:pcol,pointBorderColor:pcol,tension:0,fill:false,lbl:true,lblColor:pcol,lblText:ln.map((v,i)=>i===nd-1?f0(v):null),noglow:true,order:1})}
-    note='<span style="color:'+pcol+'"><b>Nota 1:</b> Os valores da Média móvel irão mudar conforme a produção média dos últimos 5 dias com dado ('+fmt(a5,1)+' Ton/dia); com a produção até a data de hoje '+isoBR(n2i(r.ce)).slice(0,5)+', iremos encerrar o mês com '+fmt(pr[nd-1],1)+' Ton.</span>';
+    note='<span style="color:'+pcol+'"><b>Nota 1:</b> Os valores da Média móvel irão mudar conforme a produção média dos últimos 5 dias com dado ('+fmt(a5,1)+' Ton/dia); com a produção até a data de hoje '+isoBR(n2i(mS+li)).slice(0,5)+', iremos encerrar o mês com '+fmt(pr[nd-1],1)+' Ton.</span>';
   }
   $('#co2AN').innerHTML=note;$('#co2AT').textContent='CO₂ acumulado (Ton) · '+MS[m]+'/'+y+': '+(md===1?'Real x Planejado':'Real x Média móvel 5d');
   const wk=[];for(let d=1;d<=nd;d++){const wd=new Date(Date.UTC(y,m,d)).getUTCDay();if(d===1||wd===1)wk.push(d-1)}
