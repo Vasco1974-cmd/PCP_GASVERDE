@@ -1231,6 +1231,10 @@ function plCalc(p,a,b){
 const plF=(v,p,d)=>v==null?'—':fmt(v,d==null?plDg(p):d);
 function plDefault(){const p=PS.prod,r=plReal(p);let l=r.size?Math.max(...r.keys()):(Date.now()/D|0);const t=new Date(l*D);
   if(PS.a==null){PS.a=Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),1)/D;PS.b=Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,0)/D}}
+/* Estoque do dia: saldo da linha de hoje na tabela "Produção disponível e saldo por dia"; fora do período usa o dia mais próximo */
+function plEstDia(V){const R=V.R||[];if(!R.length)return{r:null,t:''};const t=new Date(),hj=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/D;let r=R.find(x=>x.n===hj),nt='';
+  if(!r){r=hj>R[R.length-1].n?R[R.length-1]:R[0];nt=hj>r.n?'último dia do período':'primeiro dia do período'}
+  const dt=new Date(r.n*D),dm=pad(dt.getUTCDate())+'/'+pad(dt.getUTCMonth()+1);return{r,t:r.n===hj?'saldo de hoje ('+dm+') · acompanha a tabela':'saldo de '+dm+' ('+nt+')',dm}}
 function plBuild(a0,b0){
   const p=PS.prod,u=plUn(p),cl=plClients(p),a=a0!=null?a0:PS.a,b=b0!=null?b0:PS.b;
   const ok=a!=null&&b!=null&&b>=a&&b-a<=400;
@@ -1290,7 +1294,7 @@ function plHtml(mode){
    if(!E)h+=`<div class="pjkpi pleqg"><div class="card kpi2"><div class="kl">Projeção</div><div class="pleq">${QI('Projeção do período',VU(V.tot.libP)+pjAr,'média móvel 3 dias'+(pjAr?' · seta: média diária projetada x real do período':''))}</div></div>
    <div class="card kpi2"><div class="kl">Produção disponível</div><div class="pleq">${QI('Produção liberada',VU(V.tot.libR),'real · margem '+fmt(cf.m,1)+'%')}${SY('+')}${QI('Semana Anterior',VU(V.tot.ant),'saldo do dia anterior ao período')}${SY('=')}${QI('Total',VU(V.tot.libR+V.tot.ant),'liberado + saldo')}</div></div>
    <div class="card kpi2"><div class="kl">Demanda a carregar</div><div class="pleq">${QI('Demanda programada',VU(V.tot.prg),'Gerência Comercial · '+V.lst.length+' lançamento(s)')}${SY('−')}${QI('Real carregado',VU(V.tot.ld),'arquivos de logística')}${SY('=')}${QI('A carregar',VU(V.tot.prg-V.tot.ld),'programado − carregado')}</div></div>
-   <div class="card kpi2 pley"><div class="kl">Estoque</div><div class="pleq">${QI('Estoque fim do período',V.last?VU(V.last.sal):'—','saldo do último dia da tabela')}</div></div></div>`;
+   <div class="card kpi2 pley"><div class="kl">Estoque</div><div class="pleq">${(()=>{const ed=plEstDia(V);return QI('Estoque dia',ed.r?VU(ed.r.sal):'—',ed.t||'saldo do dia na tabela')})()}</div></div></div>`;
    h+=`<div class="card"><h2>Programação por cliente</h2>`;
    if(!V.cli.size)h+=`<p class="muted">Nenhum volume programado no período.</p>`;
    else{
@@ -1332,7 +1336,7 @@ async function plPdf(){
     doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(214,31,44);doc.text('Ordem de Serviço: '+os.num,M,31.5)};
   head();
   const AV=W-2*M,BWS=[AV,AV*.72-2.5,AV*.28-2.5],cy=35,bh=21,cy2=cy+bh+3,tt=V.tot.libR+V.tot.libP+V.tot.ant,
-   BX=[[['Produção liberada',N(V.tot.libR)],['Projeção',N(V.tot.libP)],['Semana Anterior',N(V.tot.ant)],['Total',N(tt)]],[['Demanda programada [Gerência Comercial]',N(V.tot.prg)],['Real carregado',N(V.tot.ld)],['A carregar',N(V.tot.prg-V.tot.ld)]],[['Estoque fim do período',V.last?N(V.last.sal):'-']]];
+   BX=[[['Produção liberada',N(V.tot.libR)],['Projeção',N(V.tot.libP)],['Semana Anterior',N(V.tot.ant)],['Total',N(tt)]],[['Demanda programada [Gerência Comercial]',N(V.tot.prg)],['Real carregado',N(V.tot.ld)],['A carregar',N(V.tot.prg-V.tot.ld)]],[['Estoque dia'+(plEstDia(V).dm?' ('+plEstDia(V).dm+')':''),plEstDia(V).r?N(plEstDia(V).r.sal):'-']]];
   BX.forEach((bx,bi)=>{const bw=BWS[bi],x0=bi===2?M+BWS[1]+5:M,y0=bi===0?cy:cy2,og=bx.length>1?9:0,n=bx.length,cw=(bw-4-(n-1)*og)/n;doc.setDrawColor(...G);doc.setLineWidth(.25);if(bi===2){doc.setDrawColor(230,180,0);doc.setFillColor(255,244,184)}else doc.setFillColor(230,242,238);doc.roundedRect(x0,y0,bw,bh,2.5,2.5,'FD');
     bx.forEach((k,i)=>{const cx=x0+2+i*(cw+og);doc.setFont('helvetica','bold');doc.setFontSize(7);if(bi===2)doc.setTextColor(90,70,0);else doc.setTextColor(...DG);const ls=doc.splitTextToSize(k[0].toUpperCase(),cw-1);doc.text(ls,cx+cw/2,y0+5,{align:'center',lineHeightFactor:1.1});
       doc.setFontSize(land?13:12);if(bi===2)doc.setTextColor(90,70,0);else if(i===n-1)doc.setTextColor(10,90,69);else doc.setTextColor(20,20,20);doc.text(k[1]+' '+u,cx+cw/2,y0+bh-5,{align:'center'});
