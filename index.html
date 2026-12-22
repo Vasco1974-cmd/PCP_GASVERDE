@@ -252,6 +252,7 @@ summary{cursor:pointer;font-weight:600}
 #kEf .kcd .kl,#kQl .kcd .kl{background:var(--g1);color:#fff;width:calc(100% + 24px);margin:0 -12px 8px;padding:7px 6px;font-size:1.02rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.2;box-sizing:border-box}
 #kEf .kcd .kv,#kQl .kcd .kv{font-size:clamp(1.3rem,2vw,1.75rem)}
 #kEf .kcd .kp,#kQl .kcd .kp{font-size:.78rem}
+#pj-k .kcd{padding:0 12px 10px;overflow:hidden;border-top:4px solid #f5b800;text-align:center}#pj-k .kcd .kl{background:#f5b800;color:#3d2e00;width:calc(100% + 24px);margin:0 -12px 8px;padding:0 6px;font-size:.84rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;line-height:1.15;box-sizing:border-box;height:46px;display:flex;align-items:center;justify-content:center}#pj-k{align-items:stretch}
 #kEf .kcd .mm,#kQl .kcd .mm{text-align:center}#kEf .kcd .mm b{font-size:.98rem}
 .kc2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px}
 .kc2 h3{font-family:Sora,"Source Sans 3",system-ui,sans-serif;font-size:.98rem;margin:0 0 6px}
@@ -466,9 +467,9 @@ summary{cursor:pointer;font-weight:600}
     <div id="pl-root"></div>
   </section>
   <section id="pg-projecao" hidden>
-    <div class="card"><h2>Projeção × Realizado</h2><div class="pjbar"><label>Ano <select id="pj-y"></select></label></div><p class="muted" id="pj-note"></p></div>
+    <div class="card"><h2>Projeção × Realizado</h2><div class="pjbar"><span class="kq" id="pj-p" role="radiogroup" aria-label="Produto" style="margin:0 18px 0 0;display:inline-flex"><label><input type="radio" name="pjp" value="bio" checked> Biometano</label> <label><input type="radio" name="pjp" value="co2"> CO₂</label></span> <label>Ano <select id="pj-y"></select></label></div><p class="muted" id="pj-note"></p></div>
     <div class="pjkpi" id="pj-k"></div>
-    <div class="card"><h2>Biometano por mês: projeção × real</h2><div class="ch"><canvas id="pj1"></canvas></div></div>
+    <div class="card"><h2 id="pj-ct">Biometano por mês: projeção × real</h2><div class="ch"><canvas id="pj1"></canvas></div></div>
     <div class="card"><h2>Detalhamento mensal</h2><div class="tw pjtw" id="pj-t"></div></div>
   </section>
 
@@ -1402,30 +1403,34 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   else if(t.id==='pl-osd'){const o=PL.os.find(x=>x.i===PS.os);if(!o)return;if(!PS.arm){PS.arm=true;drawPl();plMsg('Clique em “Confirmar exclusão” para excluir a '+o.num+'.');return}PL.os=PL.os.filter(x=>x.i!==o.i);PS.os=null;PS.arm=false;plPersist();drawPl();plMsg('✓ '+o.num+' excluída.')}
   else if(t.id==='pl-pdf'){plPdf().catch(er=>plMsg('Não foi possível gerar o PDF: '+(er&&er.message||er)))}
   else if(t.dataset.pldel){PL.rows=PL.rows.filter(r=>r.i!==t.dataset.pldel);plPersist();drawPl()}});
+let pjP='bio';
 function drawPj(){
-  const k=$('#pj-k'),t=$('#pj-t'),note=$('#pj-note');
-  if(!PJ||!PJ.size){note.innerHTML='Nenhuma planilha de Projeção Mensal carregada. Use <a href="#upload">Upload dos arquivos</a>.';k.innerHTML='';t.innerHTML='';$('#pj-y').innerHTML='';CH.pj1?.destroy();return}
-  const ys=[...new Set([...PJ.keys()].map(n=>+n2i(n).slice(0,4)))].sort();
+  const k=$('#pj-k'),t=$('#pj-t'),note=$('#pj-note'),co=pjP==='co2',U=co?' Ton':' m³',kv=v=>co?fmt(v,1)+' Ton':fmt(v/1e6,2)+' Mm³';
+  document.querySelectorAll('#pj-p input').forEach(x=>{x.checked=x.value===pjP;x.onchange=()=>{pjP=x.value;drawPj()}});
+  $('#pj-ct').textContent=(co?'CO₂':'Biometano')+' por mês: projeção × real';
+  const PJX=co?(CO2M?new Map([...CO2M].filter(([n,o])=>o.pl!=null).map(([n,o])=>[n,{tot:o.pl}])):null):PJ,RX=co?(CO2M?new Map([...CO2M].filter(([n,o])=>o.pr>0).map(([n,o])=>[n,{tot:o.pr}])):null):P;
+  if(!PJX||!PJX.size){note.innerHTML=co?'Nenhum planejado de CO₂ encontrado. Carregue a planilha Produção CO₂ com a coluna “Planejado” em <a href="#upload">Upload dos arquivos</a>.':'Nenhuma planilha de Projeção Mensal carregada. Use <a href="#upload">Upload dos arquivos</a>.';k.innerHTML='';t.innerHTML='';$('#pj-y').innerHTML='';CH.pj1?.destroy();return}
+  const ys=[...new Set([...PJX.keys()].map(n=>+n2i(n).slice(0,4)))].sort();
   if(pjY==null||!ys.includes(pjY))pjY=ys.includes(S.y)?S.y:ys[ys.length-1];
   $('#pj-y').innerHTML=ys.map(y=>`<option${y===pjY?' selected':''}>${y}</option>`).join('');$('#pj-y').onchange=e=>{pjY=+e.target.value;drawPj()};
-  const lastReal=P&&P.size?Math.max(...[...P.entries()].filter(([n,o])=>o.tot>0).map(([n])=>n)):null;
+  const lastReal=RX&&RX.size?Math.max(...[...RX.entries()].filter(([n,o])=>o.tot>0).map(([n])=>n)):null;
   const M=Array.from({length:12},()=>({pj:0,pv:0,pi:0,re:0,rv:0,ri:0,pjR:0,hasP:false,hasR:false}));
-  PJ.forEach((o,n)=>{const d=n2i(n);if(+d.slice(0,4)!==pjY)return;const m=+d.slice(5,7)-1,x=M[m];x.hasP=true;x.pj+=o.tot||0;x.pv+=o.vei||0;x.pi+=o.ind||0;
-    const r=P&&P.get(n);if(lastReal!=null&&n<=lastReal){x.pjR+=o.tot||0}});
-  if(P)P.forEach((o,n)=>{const d=n2i(n);if(+d.slice(0,4)!==pjY||!(o.tot>0))return;const m=+d.slice(5,7)-1,x=M[m];x.hasR=true;x.re+=o.tot||0;x.rv+=o.vei||0;x.ri+=o.ind||0});
-  const T=M.reduce((a,x)=>{a.pj+=x.pj;a.re+=x.re;if(x.hasR){a.pjR+=x.pjR;}return a},{pj:0,re:0,pjR:0});
+  PJX.forEach((o,n)=>{const d=n2i(n);if(+d.slice(0,4)!==pjY)return;const m=+d.slice(5,7)-1,x=M[m];x.hasP=true;x.pj+=o.tot||0;x.pv+=o.vei||0;x.pi+=o.ind||0;
+    if(lastReal!=null&&n<=lastReal){x.pjR+=o.tot||0}});
+  if(RX)RX.forEach((o,n)=>{const d=n2i(n);if(+d.slice(0,4)!==pjY||!(o.tot>0))return;const m=+d.slice(5,7)-1,x=M[m];x.hasR=true;x.re+=o.tot||0;x.rv+=o.vei||0;x.ri+=o.ind||0});
+  const T=M.reduce((a,x)=>{a.pj+=x.pj;a.re+=x.re;a.pjR+=x.pjR;return a},{pj:0,re:0,pjR:0});
   const ating=(r,p)=>p>0?r/p*100:null;
-  note.textContent='Projeção da planilha de Projeção Mensal comparada ao biometano real da planilha de Produção'+(META.j?' · projeção atualizada em '+fd(META.j.t):'')+'. Atingimento = real ÷ projeção até o último dia com dado real'+(lastReal!=null?' ('+isoBR(n2i(lastReal))+')':'')+'.';
+  note.textContent=(co?'Planejado diário de CO₂ (coluna “Planejado” da planilha Produção CO₂) comparado ao CO₂ líquido real produzido':'Projeção da planilha de Projeção Mensal comparada ao biometano real da planilha de Produção')+(!co&&META.j?' · projeção atualizada em '+fd(META.j.t):'')+'. Atingimento = real ÷ projeção até o último dia com dado real'+(lastReal!=null?' ('+isoBR(n2i(lastReal))+')':'')+'.';
   const kc=(l,v,sub)=>`<div class="card kcd"><div class="kl">${l}</div><div class="kv">${v}</div><div class="kp">${sub}</div></div>`;
   const aT=ating(T.re,T.pjR);
-  k.innerHTML=kc('Projeção Acumulada · '+pjY,fmt(T.pj/1e6,2)+' mi m³','Soma dos 12 meses')+kc('Real acumulado',fmt(T.re/1e6,2)+' mi m³','Até '+(lastReal!=null?isoBR(n2i(lastReal)):'—'))+kc('Projeção até a última data real',fmt(T.pjR/1e6,2)+' mi m³','Mesmo período do real')+kc('Atingimento acumulado',aT==null?'—':fmt(aT,1)+'%',aT==null?'':(aT>=100?'Acima da projeção':'Abaixo da projeção'))
+  k.innerHTML=kc((co?'Planejado Ano ':'Projeção Acumulada · ')+pjY,kv(T.pj),co?'Soma dos meses com planejado':'Soma dos 12 meses')+kc('Real acumulado',kv(T.re),'Até '+(lastReal!=null?isoBR(n2i(lastReal)):'—'))+kc((co?'Planejado':'Projeção')+' até a última data real',kv(T.pjR),'Mesmo período do real')+kc('Atingimento acumulado',aT==null?'—':fmt(aT,1)+'%',aT==null?'':(aT>=100?'Acima da projeção':'Abaixo da projeção'))
    +(()=>{const ac=M.map(x=>x.hasR?ating(x.re,x.pjR):null).filter(v=>v!=null).map(v=>100-Math.abs(v-100));const mm=ac.length?ac.reduce((a,b)=>a+b,0)/ac.length:null;return kc('Acurácia da projeção',mm==null?'—':fmt(mm,1)+'%','Média dos '+ac.length+' meses com realizado')})();
-  const rows=M.map((x,i)=>{const a=ating(x.re,x.pjR);return`<tr><td>${MS[i]}/${String(pjY).slice(2)}</td><td class="r">${x.hasP?fmt(x.pj):'—'}</td><td class="r">${x.hasP?fmt(x.pv):'—'}</td><td class="r">${x.hasP?fmt(x.pi):'—'}</td><td class="r">${x.hasR?fmt(x.re):'—'}</td><td class="r">${x.hasR?fmt(x.pjR):'—'}</td><td class="r${a!=null&&a<100?' neg':''}">${a==null?'—':fmt(a,1)+'%'}</td><td class="r">${a==null?'—':fmt(100-Math.abs(a-100),1)+'%'}</td><td class="r${x.hasR&&x.re-x.pjR<0?' neg':''}">${x.hasR?fmt(x.re-x.pjR):'—'}</td></tr>`}).join('');
-  t.innerHTML='<table><thead><tr><th>Mês</th><th class="r">Projeção do mês (m³)</th><th class="r">Veicular</th><th class="r">Industrial</th><th class="r">Real (m³)</th><th class="r">Projeção até o último dia real</th><th class="r">Atingimento</th><th class="r">Acurácia</th><th class="r">Desvio (m³)</th></tr></thead><tbody>'+rows+`<tr class="tot"><td>Total</td><td class="r">${fmt(T.pj)}</td><td class="r">${fmt(M.reduce((a,x)=>a+x.pv,0))}</td><td class="r">${fmt(M.reduce((a,x)=>a+x.pi,0))}</td><td class="r">${fmt(T.re)}</td><td class="r">${fmt(T.pjR)}</td><td class="r">${aT==null?'—':fmt(aT,1)+'%'}</td><td class="r">${aT==null?'—':fmt(100-Math.abs(aT-100),1)+'%'}</td><td class="r">${fmt(T.re-T.pjR)}</td></tr></tbody></table><p class="muted">Acurácia = 100% − |atingimento − 100%|: quanto o realizado ficou perto da projeção, para mais ou para menos.</p>`;
+  const rows=M.map((x,i)=>{const a=x.hasR?ating(x.re,x.pjR):null;return`<tr><td>${MS[i]}/${String(pjY).slice(2)}</td><td class="r">${x.hasP?fmt(x.pj):'—'}</td>${co?'':`<td class="r">${x.hasP?fmt(x.pv):'—'}</td><td class="r">${x.hasP?fmt(x.pi):'—'}</td>`}<td class="r">${x.hasR?fmt(x.re):'—'}</td><td class="r">${x.hasR?fmt(x.pjR):'—'}</td><td class="r${a!=null&&a<100?' neg':''}">${a==null?'—':fmt(a,1)+'%'}</td><td class="r">${a==null?'—':fmt(100-Math.abs(a-100),1)+'%'}</td><td class="r${x.hasR&&x.re-x.pjR<0?' neg':''}">${x.hasR?fmt(x.re-x.pjR):'—'}</td></tr>`}).join('');
+  t.innerHTML='<table><thead><tr><th>Mês</th><th class="r">'+(co?'Planejado':'Projeção')+' do mês ('+U.trim()+')</th>'+(co?'':'<th class="r">Veicular</th><th class="r">Industrial</th>')+'<th class="r">Real ('+U.trim()+')</th><th class="r">'+(co?'Planejado':'Projeção')+' até o último dia real</th><th class="r">Atingimento</th><th class="r">Acurácia</th><th class="r">Desvio ('+U.trim()+')</th></tr></thead><tbody>'+rows+`<tr class="tot"><td>Total</td><td class="r">${fmt(T.pj)}</td>${co?'':`<td class="r">${fmt(M.reduce((a,x)=>a+x.pv,0))}</td><td class="r">${fmt(M.reduce((a,x)=>a+x.pi,0))}</td>`}<td class="r">${fmt(T.re)}</td><td class="r">${fmt(T.pjR)}</td><td class="r">${aT==null?'—':fmt(aT,1)+'%'}</td><td class="r">${aT==null?'—':fmt(100-Math.abs(aT-100),1)+'%'}</td><td class="r">${fmt(T.re-T.pjR)}</td></tr></tbody></table><p class="muted">Acurácia = 100% − |atingimento − 100%|: quanto o realizado ficou perto da projeção, para mais ou para menos.</p>`;
   mk('pj1',{data:{labels:MS,datasets:[
-    {type:'bar',label:'Projeção',data:M.map(x=>x.hasP?x.pj:null),backgroundColor:cv('--prev'),borderRadius:3,noglow:true},
-    {type:'bar',label:'Real',data:M.map(x=>x.hasR?x.re:null),backgroundColor:cv('--g1'),borderRadius:3,noglow:true,lbl:true,lblSize:10,lblColor:cv('--ink'),lblFmt:v=>cp(v)}]},
-    options:{layout:{padding:{top:14}},plugins:{legend:{position:'top',labels:{color:cv('--ink'),usePointStyle:true,pointStyle:'rectRounded'}},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmt(c.parsed.y)+' m³'}}},scales:{y:{beginAtZero:true,ticks:{callback:v=>cp(v)}},x:{grid:{display:false}}}}});
+    {type:'bar',label:co?'Planejado':'Projeção',data:M.map(x=>x.hasP?x.pj:null),backgroundColor:cv('--prev'),borderRadius:3,noglow:true},
+    {type:'bar',label:'Real',data:M.map(x=>x.hasR?x.re:null),backgroundColor:cv('--g1'),borderRadius:3,noglow:true,lbl:true,lblSize:10,lblColor:cv('--ink'),lblFmt:v=>co?fmt(v,0):cp(v)}]},
+    options:{layout:{padding:{top:14}},plugins:{legend:{position:'top',labels:{color:cv('--ink'),usePointStyle:true,pointStyle:'rectRounded'}},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmt(c.parsed.y)+U}}},scales:{y:{beginAtZero:true,ticks:{callback:v=>co?fmt(v,0):cp(v)}},x:{grid:{display:false}}}}});
 }
 
 /* ---------- renderização ---------- */
