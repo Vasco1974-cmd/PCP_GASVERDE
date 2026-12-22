@@ -756,7 +756,7 @@ const enc={
   c:m=>[...m].map(([n,o])=>[n,o.t,o.c]),
   k:m=>[...m].map(([n,o])=>[n,o.bg,o.bm,o.cb,o.cm,o.n2,o.ef,o.rdv==null?null:o.rdv,o.csv==null?null:o.csv,o.pd==null?null:o.pd,o.tc==null?null:o.tc,o.hp==null?null:o.hp,o.pt==null?null:o.pt,o.pj==null?null:o.pj])};
 const dec={
-  pl:a=>{const o={rows:[],os:[],cfg:{co2:{m:10,si:{}},bio:{m:0,si:{}}}};a.forEach(x=>{if(x[0]==='r')o.rows.push({i:x[1],p:x[2],d:x[3],c:x[4],v:x[5]});else if(x[0]==='o')o.os.push({i:x[1],p:x[2],q:x[3],ym:x[4],a:x[5],b:x[6],t:x[7],num:plOsNum(x[3],x[4])});else if(x[0]==='c'&&o.cfg[x[1]])o.cfg[x[1]]={m:x[2],si:x[3]||{}}});return o},
+  pl:a=>{const o={rows:[],os:[],cfg:{co2:{m:10,si:{}},bio:{m:0,si:{}}}};a.forEach(x=>{if(x[0]==='r')o.rows.push({i:x[1],p:x[2],d:x[3],c:x[4],v:x[5]});else if(x[0]==='o')o.os.push({i:x[1],p:x[2],q:x[3],ym:x[4],a:x[5],b:x[6],t:x[7],num:plOsNum(x[3],x[4],x[2])});else if(x[0]==='c'&&o.cfg[x[1]])o.cfg[x[1]]={m:x[2],si:x[3]||{}}});return o},
   lc:a=>new Map(a.map(([n,t,c,k,q])=>[n,{t,c,k:k||{},q:q||0}])),
   vd:a=>{const g=new Map();a.forEach(([n,r])=>{if(!g.has(n))g.set(n,[]);g.get(n).push(r)});return[...g].map(([n,r])=>({n,r}))},
   pc:a=>{const g=new Map();a.forEach(([n,r])=>{if(!g.has(n))g.set(n,[]);g.get(n).push(r)});return[...g].map(([n,r])=>({n,r}))},
@@ -1198,7 +1198,7 @@ let pjY=null;
 let PL={rows:[],os:[],cfg:{co2:{m:10,si:{}},bio:{m:0,si:{}}}},PS={prod:'co2',a:null,b:null,os:null,arm:false,edit:false};
 const plUn=p=>p==='co2'?'Ton':'m³',plDg=p=>p==='co2'?1:0,plNm=p=>p==='co2'?'CO₂':'Biometano';
 const DSEM=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-function plOsNum(q,ym){return 'Sem-'+String(q).padStart(2,'0')+'-'+MS[+ym.slice(5,7)-1]+'-'+ym.slice(0,4)}
+function plOsNum(q,ym,p){return (p==='co2'?'CO2-':p==='bio'?'Bio-':'')+'Sem-'+String(q).padStart(2,'0')+'-'+MS[+ym.slice(5,7)-1]+'-'+ym.slice(0,4)}
 function plOsNext(p,a,skip){const t=new Date(a*D),ym=t.getUTCFullYear()+'-'+String(t.getUTCMonth()+1).padStart(2,'0');let q=0;(PL.os||[]).forEach(o=>{if(o.p===p&&o.ym===ym&&o.i!==skip&&o.q>q)q=o.q});return{q:q+1,ym}}
 function plPersist(){const mt={t:new Date().toISOString(),f:'Lançamentos manuais',r:PL.rows.length+' lançamentos'};META.pl=mt;return persist('pl',PL,mt)}
 async function plSave(){const m=$('#pl-sv'),b=$('#pl-save');if(b)b.disabled=true;if(m)m.textContent='Salvando…';
@@ -1287,7 +1287,7 @@ function plHtml(mode){
     <label>Ano <input id="pl-osy" type="number" min="2020" max="2100" step="1" value="${osc?osc.ym.slice(0,4):''}" style="width:78px"${osc&&!PS.edit?'':' disabled'}></label>
     <button class="btn" id="pl-osr" type="button"${osc&&!PS.edit?'':' disabled'}>Salvar número da OS</button>
     <button class="btn" id="pl-osp" type="button"${osc&&!PS.edit?'':' disabled'} title="Aplica a Data início e a Data fim acima à OS selecionada">Aplicar período à OS</button>`:`<button class="btn" id="pl-pdf" type="button"${osc?'':' disabled'}>Baixar formulário em PDF</button>`}</div>
-   <p class="muted" style="margin:2px 0 6px;font-size:.78rem">${E?(osc?'OS selecionada: <b>'+osc.num+'</b> · período '+isoBR(n2i(osc.a))+' a '+isoBR(n2i(osc.b))+'. “Alterar” libera a edição dos volumes em vermelho na tabela “Programação por cliente”.':'“Gerar OS” cria a próxima Ordem de Serviço (Sem-NN-Mês-Ano) com o período acima; a numeração volta a 01 a cada mês.'):(osc?'OS selecionada: <b>'+osc.num+'</b> · período '+isoBR(n2i(osc.a))+' a '+isoBR(n2i(osc.b))+'.':'Selecione uma Ordem de Serviço para baixar o formulário em PDF. As Ordens são geradas em Upload dos arquivos › Gerar Programação.')}</p>`;
+   <p class="muted" style="margin:2px 0 6px;font-size:.78rem">${E?(osc?'OS selecionada: <b>'+osc.num+'</b> · período '+isoBR(n2i(osc.a))+' a '+isoBR(n2i(osc.b))+'. “Alterar” libera a edição dos volumes em vermelho na tabela “Programação por cliente”.':'“Gerar OS” cria a próxima Ordem de Serviço (CO2-Sem-NN-Mês-Ano ou Bio-Sem-NN-Mês-Ano) com o período acima; a numeração volta a 01 a cada mês.'):(osc?'OS selecionada: <b>'+osc.num+'</b> · período '+isoBR(n2i(osc.a))+' a '+isoBR(n2i(osc.b))+'.':'Selecione uma Ordem de Serviço para baixar o formulário em PDF. As Ordens são geradas em Upload dos arquivos › Gerar Programação.')}</p>`;
   if(!V.ok){h+=`<p class="muted">Informe um período válido (até 400 dias).</p></div>`}
   else{
    const prodNote=plReal(p).size?'':'<p class="muted">Sem produção lançada para '+plNm(p)+' — carregue a planilha em <a href="#upload">Upload dos arquivos</a>.</p>';
@@ -1383,7 +1383,7 @@ document.addEventListener('submit',e=>{if(e.target.id!=='pl-f')return;e.preventD
   drawPl();$('#pl-msg').textContent='✓ Lançado: '+isoBR(d).slice(0,5)+' · '+c+' · '+fmt(v,plDg(PS.prod))+' '+plUn(PS.prod);$('#pl-d').value=d;$('#pl-c').focus()});
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#pg-planejamento button,#pl-ed button');if(!t)return;
   if(t.id==='pl-save'){plSave()}
-  else if(t.id==='pl-osn'){const V=plBuild();if(!V.ok){plMsg('Informe um período válido.');return}const n=plOsNext(PS.prod,PS.a),o={i:Date.now().toString(36)+Math.random().toString(36).slice(2,5),p:PS.prod,q:n.q,ym:n.ym,a:PS.a,b:PS.b,t:new Date().toISOString(),num:plOsNum(n.q,n.ym)};PL.os.push(o);PS.os=o.i;PS.arm=false;plPersist();drawPl();plMsg('✓ '+o.num+' gerada.')}
+  else if(t.id==='pl-osn'){const V=plBuild();if(!V.ok){plMsg('Informe um período válido.');return}const n=plOsNext(PS.prod,PS.a),o={i:Date.now().toString(36)+Math.random().toString(36).slice(2,5),p:PS.prod,q:n.q,ym:n.ym,a:PS.a,b:PS.b,t:new Date().toISOString(),num:plOsNum(n.q,n.ym,PS.prod)};PL.os.push(o);PS.os=o.i;PS.arm=false;plPersist();drawPl();plMsg('✓ '+o.num+' gerada.')}
   else if(t.id==='pl-osa'){const o=PL.os.find(x=>x.i===PS.os);if(!o)return;
     if(!PS.edit){PS.edit=true;PS.arm=false;drawPl();plMsg('Clique nos números em vermelho de “Programação por cliente”, altere e depois em “Salvar alteração”.');return}
     let ch=0;document.querySelectorAll('#pl-ed input.pl-ed').forEach(i=>{const old=+i.dataset.o,nv=i.value===''?0:parseFloat(i.value);if(isNaN(nv)||nv<0||nv===old)return;
@@ -1393,13 +1393,13 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   else if(t.id==='pl-osc'){PS.edit=false;drawPl();plMsg('Alteração cancelada.')}
   else if(t.id==='pl-osp'){const o=PL.os.find(x=>x.i===PS.os);if(!o)return;const V=plBuild(PS.a,PS.b);if(!V.ok){plMsg('Informe um período válido.');return}
     const t0=new Date(PS.a*D),ym=t0.getUTCFullYear()+'-'+String(t0.getUTCMonth()+1).padStart(2,'0');
-    if(PL.os.some(x=>x.i!==o.i&&x.p===o.p&&x.ym===ym&&x.q===o.q)){plMsg('Já existe a '+plOsNum(o.q,ym)+' neste mês. Renumere antes.');return}
-    o.a=PS.a;o.b=PS.b;o.ym=ym;o.num=plOsNum(o.q,ym);plPersist();drawPl();plMsg('✓ Período da '+o.num+' alterado para '+isoBR(n2i(o.a))+' a '+isoBR(n2i(o.b))+'.')}
+    if(PL.os.some(x=>x.i!==o.i&&x.p===o.p&&x.ym===ym&&x.q===o.q)){plMsg('Já existe a '+plOsNum(o.q,ym,o.p)+' neste mês. Renumere antes.');return}
+    o.a=PS.a;o.b=PS.b;o.ym=ym;o.num=plOsNum(o.q,ym,o.p);plPersist();drawPl();plMsg('✓ Período da '+o.num+' alterado para '+isoBR(n2i(o.a))+' a '+isoBR(n2i(o.b))+'.')}
   else if(t.id==='pl-osr'){const o=PL.os.find(x=>x.i===PS.os),q=Math.floor(+($('#pl-osq')||{}).value);if(!o)return;if(!($('#pl-osq').value!==''&&q>=0)){plMsg('Informe um número de semana válido (0 ou mais).');return}
     const mm=+$('#pl-osm').value,yy=Math.floor(+$('#pl-osy').value);if(!(mm>=1&&mm<=12)||!(yy>=2020&&yy<=2100)){plMsg('Informe um mês e um ano válidos.');return}
     const ym=yy+'-'+String(mm).padStart(2,'0');
-    if(PL.os.some(x=>x.i!==o.i&&x.p===o.p&&x.ym===ym&&x.q===q)){plMsg('Já existe a '+plOsNum(q,ym)+' para este produto. Altere ou exclua a outra primeiro.');return}
-    o.q=q;o.ym=ym;o.num=plOsNum(q,ym);plPersist();drawPl();plMsg('✓ Número da Ordem de Serviço alterado para '+o.num+'.')}
+    if(PL.os.some(x=>x.i!==o.i&&x.p===o.p&&x.ym===ym&&x.q===q)){plMsg('Já existe a '+plOsNum(q,ym,o.p)+' para este produto. Altere ou exclua a outra primeiro.');return}
+    o.q=q;o.ym=ym;o.num=plOsNum(q,ym,o.p);plPersist();drawPl();plMsg('✓ Número da Ordem de Serviço alterado para '+o.num+'.')}
   else if(t.id==='pl-osd'){const o=PL.os.find(x=>x.i===PS.os);if(!o)return;if(!PS.arm){PS.arm=true;drawPl();plMsg('Clique em “Confirmar exclusão” para excluir a '+o.num+'.');return}PL.os=PL.os.filter(x=>x.i!==o.i);PS.os=null;PS.arm=false;plPersist();drawPl();plMsg('✓ '+o.num+' excluída.')}
   else if(t.id==='pl-pdf'){plPdf().catch(er=>plMsg('Não foi possível gerar o PDF: '+(er&&er.message||er)))}
   else if(t.dataset.pldel){PL.rows=PL.rows.filter(r=>r.i!==t.dataset.pldel);plPersist();drawPl()}});
