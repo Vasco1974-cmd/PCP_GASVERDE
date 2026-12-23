@@ -1213,10 +1213,10 @@ function plClients(p){const s=new Map(),add=x=>{x=String(x||'').trim();if(x&&!s.
 function plReal(p){const m=new Map();if(p==='co2'){if(CO2M)CO2M.forEach((o,n)=>{if(o.pr>0)m.set(n,o.pr)})}else if(P)P.forEach((o,n)=>{if(o.tot>0)m.set(n,o.tot)});return m}
 function plLoaded(p,n){const M=p==='co2'?CGO:(lgMo()?CGM:Lg),o=M&&M.get(n);return o&&o.t>0?(p==='co2'?o.t/1000:o.t):0}
 function plLoadedCli(p,a,b){const M=p==='co2'?CGO:(lgMo()?CGM:Lg),r={};if(M)for(let n=a;n<=b;n++){const o=M.get(n);if(o&&o.c)for(const c in o.c)r[norm(c)]=(r[norm(c)]||0)+o.c[c]/(p==='co2'?1000:1)}return r}
-/* Replica a lógica da planilha: liberado = real×(1−margem); dias sem real usam média móvel de 3 dias (recursiva);
+/* Replica a lógica da planilha: liberado = real; dias sem real usam média móvel de 3 dias (recursiva);
    previsão carregamento = saldo anterior + liberado; saldo = previsão − (real carregado, se houver, senão programado). */
 function plCalc(p,a,b){
-  const cf=PL.cfg[p],mg=(+cf.m||0)/100,real=plReal(p),mk=new Date(a*D),ms=Date.UTC(mk.getUTCFullYear(),mk.getUTCMonth(),1)/D,key=n2i(ms).slice(0,7),si=0;
+  const cf=PL.cfg[p],mg=0,real=plReal(p),mk=new Date(a*D),ms=Date.UTC(mk.getUTCFullYear(),mk.getUTCMonth(),1)/D,key=n2i(ms).slice(0,7),si=0;
   const hist=[];
   const prg=new Map();PL.rows.filter(r=>r.p===p).forEach(r=>prg.set(r.d,(prg.get(r.d)||0)+r.v));
   const out=[];let sd=si,pv=si;
@@ -1272,8 +1272,7 @@ function plHtml(mode){
     <button type="submit" class="btn" id="pl-add">Adicionar</button>
     <span class="muted" id="pl-msg" style="font-size:.8rem"></span>
    </form>
-   <div class="pjbar" style="margin-top:2px"><label>Margem de congelamento (%) <input id="pl-m" type="number" step="0.5" min="0" max="100" value="${cf.m}" style="width:80px"></label>
-</div></div>`:''}
+</div>`:''}
   <div class="card"><h2>${E?'Período e Ordem de Serviço':'Visão para o Comercial'}</h2>
    ${E?'':`<div class="pjbar"><div class="seg" role="radiogroup" aria-label="Produto"><label><input type="radio" name="${E?'plpe':'plp'}" value="bio"${p==='bio'?' checked':''}> Biometano</label> <label style="margin-left:14px"><input type="radio" name="${E?'plpe':'plp'}" value="co2"${p==='co2'?' checked':''}> CO₂</label></div></div>`}
    <div class="pjbar">${E?`<label>Data início <input type="date" id="${X}a" value="${n2i(V.a)}"></label><label>Data fim <input type="date" id="${X}b" value="${n2i(V.b)}"></label>`:`<span style="font-size:.85rem">Período: <b>${isoBR(n2i(V.a))} a ${isoBR(n2i(V.b))}</b></span>`}
@@ -1294,7 +1293,7 @@ function plHtml(mode){
    const QI=(t,v,sb)=>`<div class="qi"><div class="qt">${t}</div><div class="qb">${v}</div><div class="qs">${sb||''}</div></div>`,SY=x=>`<div class="qo">${x}</div>`,VU=v=>plF(v,p)+' <small>'+u+'</small>',tt=V.tot.libR+V.tot.libP+V.tot.ant;
    const pjRe=V.R.filter(r=>r.real),pjPr=V.R.filter(r=>!r.real&&!r.none),pjAv=x=>x.length?x.reduce((t,r)=>t+r.prod,0)/x.length:null,pjAr=pjRe.length&&pjPr.length?' '+delta(pjAv(pjPr),pjAv(pjRe)):'';
    if(!E)h+=`<div class="pjkpi pleqg"><div class="card kpi2"><div class="kl">Projeção</div><div class="pleq">${QI('Projeção do período',VU(V.tot.libP)+pjAr,'média móvel 3 dias'+(pjAr?' · seta: média diária projetada x real do período':''))}</div></div>
-   <div class="card kpi2"><div class="kl">Produção disponível</div><div class="pleq">${QI('Produção liberada',VU(V.tot.libR),'real · margem '+fmt(cf.m,1)+'%')}${SY('+')}${QI('Semana Anterior',VU(V.tot.ant),'saldo do dia anterior ao período')}${SY('=')}${QI('Total',VU(V.tot.libR+V.tot.ant),'liberado + saldo')}</div></div>
+   <div class="card kpi2"><div class="kl">Produção disponível</div><div class="pleq">${QI('Produção liberada',VU(V.tot.libR),'real')}${SY('+')}${QI('Semana Anterior',VU(V.tot.ant),'saldo do dia anterior ao período')}${SY('=')}${QI('Total',VU(V.tot.libR+V.tot.ant),'liberado + saldo')}</div></div>
    <div class="card kpi2"><div class="kl">Demanda a carregar</div><div class="pleq">${QI('Demanda programada',VU(V.tot.prg),'Gerência Comercial · '+V.lst.length+' lançamento(s)')}${SY('−')}${QI('Real carregado',VU(V.tot.ld),'arquivos de logística')}${SY('=')}${QI('A carregar',VU(V.tot.prg-V.tot.ld),'programado − carregado')}</div></div>
    <div class="card kpi2 pley"><div class="kl">Estoque</div><div class="pleq">${(()=>{const ed=plEstDia(V);return QI('Estoque dia',ed.r?VU(ed.r.sal):'—',ed.t||'saldo do dia na tabela')})()}</div></div></div>`;
    if(!E){let i0=0;while(i0<V.R.length-1&&V.R[i0].none&&!V.R[i0].prg&&!V.R[i0].ld)i0++;const RR=V.R.slice(i0),DS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],R2='text-align:right';
@@ -1335,7 +1334,7 @@ async function plPdf(){
     {const y2=10.5+12.5*0.3528*1.15,t2='Carregamento Logístico – '+(p==='co2'?'CO':'Biometano');
      if(p==='co2'){const w1=doc.getTextWidth(t2);doc.setFontSize(8.5);const w2=doc.getTextWidth('2');doc.setFontSize(12.5);const x0=W-M-w1-w2;doc.text(t2,x0,y2);doc.setFontSize(8.5);doc.text('2',x0+w1,y2+1.1);doc.setFontSize(12.5)}
      else doc.text(t2,W-M,y2,{align:'right'})}
-    doc.setFont('helvetica','bold');doc.setFontSize(8.2);doc.setTextColor(126,238,104);doc.text('Período: '+per+'   |   Unidade: '+u+'   |   Margem de congelamento: '+fmt(+cf.m||0,1)+'%',W-M,21,{align:'right'});
+    doc.setFont('helvetica','bold');doc.setFontSize(8.2);doc.setTextColor(126,238,104);doc.text('Período: '+per+'   |   Unidade: '+u,W-M,21,{align:'right'});
     doc.setDrawColor(...G);doc.setLineWidth(.7);doc.line(M,24.5,W-M,24.5);
     doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(214,31,44);doc.text('Ordem de Serviço: '+os.num,M,31.5)};
   head();
@@ -1372,7 +1371,6 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closes
   if(t.name==='plp'||t.name==='plpe'){PS.prod=t.value;PS.a=null;PS.os=null;PS.arm=false;PS.edit=false;drawPl()}
   else if(tid==='pl-os'){PS.os=t.value||null;PS.arm=false;PS.edit=false;const o=PL.os.find(x=>x.i===PS.os);if(o){PS.a=o.a;PS.b=o.b}drawPl()}
   else if(tid==='pl-a'||tid==='pl-b'){if(t.value){PS[tid==='pl-a'?'a':'b']=i2n(t.value);if(PS.b<PS.a){if(tid==='pl-a')PS.b=PS.a;else PS.a=PS.b}drawPl()}}
-  else if(t.id==='pl-m'){PL.cfg[PS.prod].m=Math.max(0,Math.min(100,+t.value||0));plPersist();drawPl()}
   else if(t.classList.contains('pl-es')){const n=+t.dataset.n,raw=String(t.value).trim().replace(/\s/g,''),raw2=raw.includes(',')?raw.replace(/\./g,'').replace(',','.'):raw,es=PL.cfg[PS.prod].es||(PL.cfg[PS.prod].es={});if(raw2===''||isNaN(+raw2))delete es[n];else es[n]=+raw2;plPersist();const all=[...document.querySelectorAll('.pl-es')],ix=all.indexOf(t);drawPl();const nx=document.querySelectorAll('.pl-es')[ix+1];if(nx)nx.focus()}
   else if(t.id==='pl-si'){const V=plBuild();PL.cfg[PS.prod].si[V.C.key]=+t.value||0;plPersist();drawPl()}});
 document.addEventListener('submit',e=>{if(e.target.id!=='pl-f')return;e.preventDefault();
@@ -3061,13 +3059,14 @@ function drawLog(r,lb,nm,pl){
   {const Pl=(()=>{let L=-1e9;if(P)P.forEach((o,n)=>{if(o.tot>0&&n>L)L=n});return L})(),pb=Math.min(r.ce,Pl),len=pb-r.s,pg=(a,b)=>{let t=0,k=0;if(P)for(let n=a;n<=b;n++){const o=P.get(n);if(o&&o.tot>0){t+=o.tot;k++}}return k?t:null},
       pc=Pl>-1e8&&len>=0?pg(r.s,pb):null,pp=Pl>-1e8&&len>=0?pg(r.ps,Math.min(r.pe,r.ps+len)):null,
       cg=CO2M?co2Agg(r.s,r.ce):null,cgp=CO2M?co2Agg(r.ps,r.cpe):null,dm=n=>pad(new Date(n*D).getUTCDate())+'/'+pad(new Date(n*D).getUTCMonth()+1),
+      M6=v=>v==null?null:v/1e6,
       Q=(t,v,u,pv,d)=>`<div class="q"><div class="qt">${t}</div><div class="qb">${v==null?'—':fmt(v,d||0)}${v==null?'':' <small>'+u+'</small>'}</div><div class="qd">${v==null?'<span class="dl neu">—</span>':delta(v,pv)}</div></div>`,
       pnote=pc!=null&&pb<r.ce?'Produção de biometano lançada até '+dm(pb)+' (comparada ao mesmo nº de dias do período anterior).':'',
       N=(t)=>t?`<div class="kn" style="font-size:.72rem;margin-top:8px;opacity:.8;text-align:center">${esc(t)}</div>`:'';
     let qa=null,qp=null,qL=null;if(LKPD&&LKCA){let L=-1e9;LKPD.forEach((v,n)=>{if(n>L)L=n});const qb=Math.min(r.ce,L);if(qb>=r.s){qa=plCar(r.s,qb);qp=plCar(r.ps,Math.min(r.pe,r.ps+(qb-r.s)));qL=qb<r.ce?qb:null}}
     $('#kl').className='kpis k2 n2';
     $('#kl').innerHTML=
-     `<div class="card kpi2"><div class="kl">Biometano</div><div class="k4">${Q('Produção',pc,'m³',pp)}${Q('Carregamento',c.tot,'m³',p.n?(c.mo&&p.dias?p.tot*c.dias/p.dias:p.tot):null)}${Q('Qtd Carreta',qa,'carretas',qp)}${Q('Volume médio diário',c.media,'m³/dia',p.media)}</div>${N([pnote,nota,(!LKPD?'Qtd Carreta: recarregue a Planilha KPI’s de Logística (Upload) para contar as carretas da aba Base.':'Qtd Carreta = pedidos distintos da aba Base (linha sem pedido e com placa conta como uma carreta)'+(qL?' até '+dm(qL):'')+'.')].filter(Boolean).join(' '))}</div>`+
+     `<div class="card kpi2"><div class="kl">Biometano</div><div class="k4">${Q('Produção',M6(pc),'Mm³',M6(pp),2)}${Q('Carregamento',M6(c.tot),'Mm³',M6(p.n?(c.mo&&p.dias?p.tot*c.dias/p.dias:p.tot):null),2)}${Q('Qtd Carreta',qa,'carretas',qp)}${Q('Volume médio diário',c.media,'m³/dia',p.media)}</div>${N([pnote,nota,(!LKPD?'Qtd Carreta: recarregue a Planilha KPI’s de Logística (Upload) para contar as carretas da aba Base.':'Qtd Carreta = pedidos distintos da aba Base (linha sem pedido e com placa conta como uma carreta)'+(qL?' até '+dm(qL):'')+'.')].filter(Boolean).join(' '))}</div>`+
      `<div class="card kpi2"><div class="kl">CO₂</div><div class="k4">${Q('Produção',cg&&cg.prv!=null?cg.prv:null,'Ton',cgp?cgp.prv:null,1)}${Q('Carregamento',hc?cc.tot/1000:null,'Ton',hc&&cp.n?cp.tot/1000:null,1)}${Q('Qtd Carreta',hc?cc.qt:null,'carretas',hc&&cp.n?cp.qt:null)}${Q('Volume médio diário',hc?cc.media/1000:null,'Ton/dia',hc?cp.media/1000:null,1)}</div>${N(hc?'':'Sem lançamentos de carregamento de CO₂ ainda.')}</div>`;
     document.querySelectorAll('#kl .q .dl').forEach(e=>{});}
   let LL=null;Lg.forEach((o,n)=>{if(o.t>0&&n<=r.ce&&(LL==null||n>LL))LL=n});const dm0=n=>pad(new Date(n*D).getUTCDate())+'/'+pad(new Date(n*D).getUTCMonth()+1)+'/'+new Date(n*D).getUTCFullYear();
