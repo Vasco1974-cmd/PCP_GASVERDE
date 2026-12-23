@@ -1256,7 +1256,29 @@ function drawPl(){
   if(a)a.innerHTML=plHtml('v');
   if(b)b.innerHTML=plHtml('e');
   const dd=$('#pl-d');if(dd&&!dd.value){const V=plBuild();dd.value=n2i(Math.max(V.a,Math.min(V.b,Date.now()/D|0)))}
+  const ed=$('#pl-esd');if(ed&&!ed.value){const t=new Date();ed.value=t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate())}
 }
+/* Estoque Sistema: lançado por data em Dados Operativos; a Planificação só exibe */
+function plEsList(p){const es=PL.cfg[p].es||{},k=Object.keys(es).map(Number).sort((a,b)=>b-a);
+  if(!k.length)return '<p class="muted">Nenhum Estoque Sistema lançado.</p>';
+  return `<div class="tw pjtw" style="max-height:260px;max-width:460px"><table><thead><tr><th>Data</th><th style="text-align:right">Estoque Sistema (${plUn(p)})</th><th></th></tr></thead><tbody>${k.map(n=>`<tr><td>${isoBR(n2i(n))}</td><td style="text-align:right">${plF(es[n],p)}</td><td style="text-align:right"><button class="btn" type="button" data-esdel="${n}" aria-label="Excluir Estoque Sistema de ${isoBR(n2i(n))}" style="padding:2px 8px">✕</button></td></tr>`).join('')}</tbody></table></div>`}
+function plEsNum(s,p){s=String(s).trim().replace(/\s/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(p==='bio'&&/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return /^\d+(\.\d+)?$/.test(s)?+s:null}
+function plEsDisarm(){const f=$('#pl-esf'),b=$('#pl-esb');if(f&&f.dataset.arm){delete f.dataset.arm;b.textContent='Lançar';b.style.background='';b.style.color='';$('#pl-esm').textContent=''}}
+async function plEsSet(p,n,v){const c=PL.cfg[p],es=c.es||(c.es={}),old=es[n],dt=isoBR(n2i(n));let m;
+  if(v==null)delete es[n];else es[n]=v;
+  try{const r=await plPersist();m=(v==null?'✓ Excluído: '+dt:'✓ Lançado: '+dt+' · '+plF(v,p)+' '+plUn(p))+(r==='db'?'':' (salvo apenas neste navegador)')}
+  catch(e){const e2=PL.cfg[p].es||(PL.cfg[p].es={});if(old==null)delete e2[n];else e2[n]=old;m='Não foi possível salvar: '+(e&&e.message||e)}
+  drawPl();const d=$('#pl-esd'),s=$('#pl-esm');if(d)d.value=n2i(n);if(s)s.textContent=m}
+document.addEventListener('input',e=>{if(e.target.id==='pl-esd'||e.target.id==='pl-esv')plEsDisarm()});
+document.addEventListener('submit',e=>{if(e.target.id!=='pl-esf')return;e.preventDefault();
+  const f=e.target,p=PS.prod,d=$('#pl-esd').value,v=plEsNum($('#pl-esv').value,p),s=$('#pl-esm'),b=$('#pl-esb');
+  if(!d||v==null){s.textContent='Preencha a data e um volume válido (ex.: 91,5).';return}
+  const n=i2n(d),old=(PL.cfg[p].es||{})[n];
+  if(old!=null&&old!==v&&!f.dataset.arm){f.dataset.arm='1';b.textContent='Confirmar substituição';b.style.background='#e5192c';b.style.color='#fff';s.textContent=isoBR(d)+' já tem '+plF(old,p)+' '+plUn(p)+'. Confirme para trocar por '+plF(v,p)+'.';return}
+  b.disabled=true;plEsSet(p,n,v)});
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#pl-ed button[data-esdel]');if(!t)return;
+  if(!t.dataset.arm){t.dataset.arm='1';t.textContent='Confirmar exclusão';t.style.background='#e5192c';t.style.color='#fff';return}
+  t.disabled=true;plEsSet(PS.prod,+t.dataset.esdel,null)});
 function plHtml(mode){
   const E=mode==='e',X=E?'pe-':'pl-';
   const V=plBuild(),p=V.p,u=V.u,cf=PL.cfg[p];
@@ -1275,6 +1297,16 @@ function plHtml(mode){
     <button type="submit" class="btn" id="pl-add">Adicionar</button>
     <span class="muted" id="pl-msg" style="font-size:.8rem"></span>
    </form>
+</div>
+<div class="card"><h2>Lançar Estoque Sistema</h2>
+   <form id="pl-esf" class="pjbar" autocomplete="off" style="gap:10px">
+    <label>Data <input type="date" id="pl-esd" required></label>
+    <label>Estoque Sistema (${u}) <input id="pl-esv" inputmode="decimal" placeholder="0" required style="width:130px"></label>
+    <button type="submit" class="btn" id="pl-esb">Lançar</button>
+    <span class="muted" id="pl-esm" role="status" style="font-size:.8rem"></span>
+   </form>
+   <p class="muted" style="margin:2px 0 6px;font-size:.78rem">O valor de ${plNm(p)} aparece na tabela Planificação da página Planejamento, que é somente leitura. Para corrigir, lance de novo a mesma data.</p>
+   ${plEsList(p)}
 </div>`:''}
   <div class="card"><h2>${E?'Período e Ordem de Serviço':'Visão para o Comercial'}</h2>
    ${E?'':`<div class="pjbar"><div class="seg" role="radiogroup" aria-label="Produto"><label><input type="radio" name="${E?'plpe':'plp'}" value="bio"${p==='bio'?' checked':''}> Biometano</label> <label style="margin-left:14px"><input type="radio" name="${E?'plpe':'plp'}" value="co2"${p==='co2'?' checked':''}> CO₂</label></div></div>`}
@@ -1300,7 +1332,7 @@ function plHtml(mode){
    <div class="card kpi2"><div class="kl">Demanda a carregar</div><div class="pleq">${QI('Demanda programada',VU(V.tot.prg),'Gerência Comercial · '+V.lst.length+' lançamento(s)')}${SY('−')}${QI('Real carregado',VU(V.tot.ld),'arquivos de logística')}${SY('=')}${QI('A carregar',VU(V.tot.prg-V.tot.ld),'programado − carregado')}</div></div>
    <div class="card kpi2 pley"><div class="kl">Estoque</div><div class="pleq">${(()=>{const ed=plEstDia(V);return QI('Estoque dia',ed.r?VU(ed.r.sal):'—',ed.t||'saldo do dia na tabela')})()}</div></div></div>`;
    if(!E){let i0=0;while(i0<V.R.length-1&&V.R[i0].none&&!V.R[i0].prg&&!V.R[i0].ld)i0++;const RR=V.R.slice(i0),DS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],R2='text-align:right';
-    h+=`<div class="card"><h2>Planificação</h2><div class="tw pjtw"><table><thead><tr><th style="text-align:center">Data</th><th style="text-align:center">Dia</th><th style="${R2}">Produção (${u})</th><th style="${R2}">Liberado</th><th style="${R2}">Previsão carreg.</th><th style="${R2}">Demanda comercial</th><th style="${R2}">Real carregado</th><th style="${R2}">Estoque Controle</th><th style="${R2}">Estoque Sistema</th><th style="${R2}">Margem</th></tr></thead><tbody>${RR.map(r=>{const dt=new Date(r.n*D);return `<tr${r.real?'':' style="background:#f5f5f5"'}><td style="text-align:center">${pad(dt.getUTCDate())}/${pad(dt.getUTCMonth()+1)}</td><td style="text-align:center">${DS[dt.getUTCDay()]}</td><td style="${R2}">${r.none?'-':plF(r.prod,p)+(r.real?'':' (proj.)')}</td><td style="${R2}">${plF(r.lib,p)}</td><td style="${R2}">${plF(r.disp,p)}</td><td style="${R2}${r.prg?';background:#fff4cc':''}">${r.prg?plF(r.prg,p):'-'}</td><td style="${R2}">${r.ld?plF(r.ld,p):'-'}</td><td style="${R2};font-weight:700${r.sal<0?';color:#e5192c':''}">${plF(r.sal,p)}</td>${(()=>{const es=(PL.cfg[p].es||{})[r.n],mg=es==null?null:r.sal-es;return `<td style="${R2}"><input class="pl-es" data-n="${r.n}" inputmode="decimal" autocomplete="off" value="${es==null?'':String(es).replace('.',',')}" placeholder="-" aria-label="Estoque Sistema ${pad(dt.getUTCDate())}/${pad(dt.getUTCMonth()+1)}" style="width:90px;text-align:right;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:#fff4cc;font:inherit"></td><td style="${R2};font-weight:700${mg!=null&&mg<0?';color:#e5192c':''}">${mg==null?'-':plF(mg,p)}</td>`})()}</tr>`}).join('')}</tbody><tfoot><tr style="background:#e6f2ee;font-weight:800"><td>Total</td><td></td><td style="${R2}">${plF(V.tot.prod,p)}</td><td style="${R2}">${plF(V.tot.lib,p)}</td><td></td><td style="${R2}">${plF(V.tot.prg,p)}</td><td style="${R2}">${plF(V.tot.ld,p)}</td><td style="${R2}">${V.last?plF(V.last.sal,p):'-'}</td>${(()=>{const es=V.last?(PL.cfg[p].es||{})[V.last.n]:null;return es==null?'<td></td><td></td>':`<td style="${R2}">${plF(es,p)}</td><td style="${R2}">${plF(V.last.sal-es,p)}</td>`})()}</tr></tfoot></table></div></div>`}
+    h+=`<div class="card"><h2>Planificação</h2><div class="tw pjtw"><table><thead><tr><th style="text-align:center">Data</th><th style="text-align:center">Dia</th><th style="${R2}">Produção Liberada (${u})</th><th style="${R2}">Previsão carreg.</th><th style="${R2}">Demanda comercial</th><th style="${R2}">Real carregado</th><th style="${R2}">Estoque Controle</th><th style="${R2}">Estoque Sistema</th><th style="${R2}">Margem</th></tr></thead><tbody>${RR.map(r=>{const dt=new Date(r.n*D);return `<tr${r.real?'':' style="background:#f5f5f5"'}><td style="text-align:center">${pad(dt.getUTCDate())}/${pad(dt.getUTCMonth()+1)}</td><td style="text-align:center">${DS[dt.getUTCDay()]}</td><td style="${R2}">${r.none?'-':plF(r.prod,p)+(r.real?'':' (proj.)')}</td><td style="${R2}">${plF(r.disp,p)}</td><td style="${R2}${r.prg?';background:#fff4cc':''}">${r.prg?plF(r.prg,p):'-'}</td><td style="${R2}">${r.ld?plF(r.ld,p):'-'}</td><td style="${R2};font-weight:700${r.sal<0?';color:#e5192c':''}">${plF(r.sal,p)}</td>${(()=>{const es=(PL.cfg[p].es||{})[r.n],mg=es==null?null:r.sal-es;return `<td style="${R2}">${es==null?'-':plF(es,p)}</td><td style="${R2};font-weight:700${mg!=null&&mg<0?';color:#e5192c':''}">${mg==null?'-':plF(mg,p)}</td>`})()}</tr>`}).join('')}</tbody><tfoot><tr style="background:#e6f2ee;font-weight:800"><td>Total</td><td></td><td style="${R2}">${plF(V.tot.prod,p)}</td><td></td><td style="${R2}">${plF(V.tot.prg,p)}</td><td style="${R2}">${plF(V.tot.ld,p)}</td><td style="${R2}">${V.last?plF(V.last.sal,p):'-'}</td>${(()=>{const es=V.last?(PL.cfg[p].es||{})[V.last.n]:null;return es==null?'<td></td><td></td>':`<td style="${R2}">${plF(es,p)}</td><td style="${R2}">${plF(V.last.sal-es,p)}</td>`})()}</tr></tfoot></table></div></div>`}
    h+=`<div class="card"><h2>Programação por cliente</h2>`;
    if(!V.cli.size)h+=`<p class="muted">Nenhum volume programado no período.</p>`;
    else{
@@ -1349,12 +1381,12 @@ async function plPdf(){
       if(i<n-1){doc.setFontSize(12);doc.setTextColor(120);doc.text(bi===0?(i<n-2?'+':'='):(i===0?'-':'='),cx+cw+og/2,y0+bh-5,{align:'center'})}})});
   doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.setTextColor(...DG);doc.text('1. Produção disponível e saldo por dia',M,cy2+bh+8);
   let i0=0;while(i0<V.R.length-1&&V.R[i0].none&&!V.R[i0].prg&&!V.R[i0].ld)i0++;const RR=V.R.slice(i0);
-  const rows=RR.map(r=>{const dt=new Date(r.n*D);return[pad(dt.getUTCDate())+'/'+pad(dt.getUTCMonth()+1),DSEM[dt.getUTCDay()],r.none?'-':N(r.prod)+(r.real?'':' (proj.)'),N(r.lib),N(r.disp),r.prg?N(r.prg):'-',r.ld?N(r.ld):'-',N(r.sal)]}),sals=RR.map(r=>r.sal);
-  doc.autoTable({startY:cy2+bh+10,head:[['Data','Dia','Produção ('+u+')','Liberado','Previsão carreg.','Demanda comercial','Real carregado','Saldo']],body:rows,foot:[['Total','',N(V.tot.prod),N(V.tot.lib),'',N(V.tot.prg),N(V.tot.ld),V.last?N(V.last.sal):'-']],theme:'grid',margin:{left:M,right:M,top:36,bottom:14},
+  const rows=RR.map(r=>{const dt=new Date(r.n*D);return[pad(dt.getUTCDate())+'/'+pad(dt.getUTCMonth()+1),DSEM[dt.getUTCDay()],r.none?'-':N(r.prod)+(r.real?'':' (proj.)'),N(r.disp),r.prg?N(r.prg):'-',r.ld?N(r.ld):'-',N(r.sal)]}),sals=RR.map(r=>r.sal);
+  doc.autoTable({startY:cy2+bh+10,head:[['Data','Dia','Produção Liberada ('+u+')','Previsão carreg.','Demanda comercial','Real carregado','Saldo']],body:rows,foot:[['Total','',N(V.tot.prod),'',N(V.tot.prg),N(V.tot.ld),V.last?N(V.last.sal):'-']],theme:'grid',margin:{left:M,right:M,top:36,bottom:14},
     styles:{fontSize:7.6,cellPadding:1.3,lineColor:[191,214,206],lineWidth:.15,textColor:30},headStyles:{fillColor:G,textColor:255,halign:'center',fontStyle:'bold'},footStyles:{fillColor:[230,242,238],textColor:20,fontStyle:'bold'},
-    columnStyles:{0:{halign:'center',cellWidth:16},1:{halign:'center',cellWidth:12},2:{halign:'right'},3:{halign:'right'},4:{halign:'right'},5:{halign:'right'},6:{halign:'right'},7:{halign:'right',fontStyle:'bold'}},
+    columnStyles:{0:{halign:'center',cellWidth:16},1:{halign:'center',cellWidth:12},2:{halign:'right'},3:{halign:'right'},4:{halign:'right'},5:{halign:'right'},6:{halign:'right',fontStyle:'bold'}},
     didDrawPage:d=>{if(d.pageNumber>1)head()},
-    didParseCell:d=>{if(d.section==='foot'&&d.column.index>=2)d.cell.styles.halign='right';if(d.section==='body'){const r=RR[d.row.index];if(r&&!r.real)d.cell.styles.fillColor=[245,245,245];if(r&&d.column.index===5&&r.prg)d.cell.styles.fillColor=[255,244,204];if(d.column.index===7&&sals[d.row.index]<0)d.cell.styles.textColor=[229,25,44]}}});
+    didParseCell:d=>{if(d.section==='foot'&&d.column.index>=2)d.cell.styles.halign='right';if(d.section==='body'){const r=RR[d.row.index];if(r&&!r.real)d.cell.styles.fillColor=[245,245,245];if(r&&d.column.index===4&&r.prg)d.cell.styles.fillColor=[255,244,204];if(d.column.index===6&&sals[d.row.index]<0)d.cell.styles.textColor=[229,25,44]}}});
   let y=doc.lastAutoTable.finalY+9;if(y+16+(cs.length+1)*7.5>H-14){doc.addPage();y=42}
   doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.setTextColor(...DG);doc.text('2. Programação por cliente',M,y);
   if(!cs.length){doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(90);doc.text('Nenhum volume programado no período.',M,y+6)}
@@ -1374,7 +1406,6 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closes
   if(t.name==='plp'||t.name==='plpe'){PS.prod=t.value;PS.a=null;PS.os=null;PS.arm=false;PS.edit=false;drawPl()}
   else if(tid==='pl-os'){PS.os=t.value||null;PS.arm=false;PS.edit=false;const o=PL.os.find(x=>x.i===PS.os);if(o){PS.a=o.a;PS.b=o.b}drawPl()}
   else if(tid==='pl-a'||tid==='pl-b'){if(t.value){PS[tid==='pl-a'?'a':'b']=i2n(t.value);if(PS.b<PS.a){if(tid==='pl-a')PS.b=PS.a;else PS.a=PS.b}drawPl()}}
-  else if(t.classList.contains('pl-es')){const n=+t.dataset.n,raw=String(t.value).trim().replace(/\s/g,''),raw2=raw.includes(',')?raw.replace(/\./g,'').replace(',','.'):raw,es=PL.cfg[PS.prod].es||(PL.cfg[PS.prod].es={});if(raw2===''||isNaN(+raw2))delete es[n];else es[n]=+raw2;plPersist();const all=[...document.querySelectorAll('.pl-es')],ix=all.indexOf(t);drawPl();const nx=document.querySelectorAll('.pl-es')[ix+1];if(nx)nx.focus()}
   else if(t.id==='pl-si'){const V=plBuild();PL.cfg[PS.prod].si[V.C.key]=+t.value||0;plPersist();drawPl()}});
 document.addEventListener('submit',e=>{if(e.target.id!=='pl-f')return;e.preventDefault();
   const d=$('#pl-d').value,c=$('#pl-c').value.trim(),v=parseFloat($('#pl-v').value);
