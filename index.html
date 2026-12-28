@@ -76,7 +76,7 @@ main{max-width:1240px;margin:0 auto;padding:18px 16px 40px}
 .bar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
 .bar label{display:flex;gap:6px;align-items:center;color:var(--muted)}
 select,input,textarea{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:7px 9px}
-.gpbar{display:flex;gap:10px;margin:4px 0 14px;flex-wrap:wrap}.gpb{background:#fff;color:var(--g1);border:2px solid var(--g1);border-radius:8px;padding:9px 22px;font:inherit;font-weight:700;cursor:pointer}.gpb[aria-pressed=true]{background:var(--g1);color:#fff}#rel-fr{width:100%;aspect-ratio:16/9;border:1px solid var(--g1);border-radius:10px;background:#0c3d31;display:block}
+.relmax{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;max-height:none!important;z-index:9999!important;background:#0d2b22;border:0!important;border-radius:0!important}.gpbar{display:flex;gap:10px;margin:4px 0 14px;flex-wrap:wrap}.gpb{background:#fff;color:var(--g1);border:2px solid var(--g1);border-radius:8px;padding:9px 22px;font:inherit;font-weight:700;cursor:pointer}.gpb[aria-pressed=true]{background:var(--g1);color:#fff}#rel-fr{width:100%;aspect-ratio:16/9;border:1px solid var(--g1);border-radius:10px;background:#0c3d31;display:block}
 .btn{background:var(--g1);color:#fff;border:0;border-radius:6px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
 :root[data-theme="dark"] .btn{color:#06241a}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#06241a}}
@@ -440,6 +440,7 @@ summary{cursor:pointer;font-weight:600}
         <li><a href="#co2" data-p="co2">CO₂</a></li>
         <li><a href="#energia" data-p="energia">Energia gerada</a></li>
         <li><a href="#producao-ocorrencias" data-p="producao-oc">Fatos Relevantes</a></li>
+        <li><a href="#logistica" data-p="logistica">Logística</a></li>
       </ul>
     </li>
     <li class="g"><span class="tj">Planejamento</span>
@@ -453,7 +454,6 @@ summary{cursor:pointer;font-weight:600}
         <li><a href="#pcp-ov" data-p="pcp-ov">Orçamento Verticalizado</a></li>
       </ul>
     </li>
-    <li><a href="#logistica" data-p="logistica">Logística</a></li>
     <li class="g"><span class="tj">Upload dos arquivos</span>
       <ul>
         <li><a href="#upload" data-p="inicio">Uploads</a></li>
@@ -531,7 +531,7 @@ summary{cursor:pointer;font-weight:600}
     <div class="gpbar" role="tablist"><button type="button" class="gpb" id="gpb-prog" data-gp="gerar-programacao">Gerar Programação</button><button type="button" class="gpb" id="gpb-rel" data-gp="gerar-relatorio">Gerar Relatório</button><button type="button" class="gpb" id="gpb-lan" data-gp="gerar-lancamentos">Lançamentos PCP</button></div>
     <div id="gp-prog"><div id="pl-ed" class="pled"></div></div>
     <div id="gp-lan" hidden><div id="lan-root"></div></div>
-    <div id="gp-rel" hidden><div id="rel-msg" class="muted" hidden></div><iframe id="rel-fr" title="Relatório de Desempenho" allow="fullscreen" allowfullscreen></iframe></div>
+    <div id="gp-rel" hidden><div class="pjbar" style="margin:0 0 8px"><button class="btn" type="button" id="rel-ppt">Gerar Power Point</button><button class="btn" type="button" id="rel-pdf">Gerar PDF</button><span class="muted" id="rel-ppt-st" style="font-size:.82rem"></span></div><div id="rel-msg" class="muted" hidden></div><iframe id="rel-fr" title="Relatório de Desempenho" allow="fullscreen" allowfullscreen></iframe></div>
     </div>
   </section>
 
@@ -2225,6 +2225,24 @@ async function rpBuild(d){
     sl.addChart(pptx.charts.BAR,[{name:'m³',labels:tc.map(x=>x[0].length>26?x[0].slice(0,25)+'…':x[0]),values:tc.map(x=>Math.round(x[1]))}],chartOpt(6.9,4.1,6.0,2.85,{barDir:'bar',chartColors:[RC.blue],showLegend:false,catAxisLabelFontSize:9,valAxisLabelFormatCode:'#,##0',barGapWidthPct:40}));
   }
 
+  /* Orçamento */
+  if(d.orc){const O=d.orc,Y=O.Y,rf=O.rf,TD=O.TD,nf=(v,dd)=>v==null?'—':fmt(v,dd),sg=(x,dd)=>(x>=0?'+':'−')+fmt(Math.abs(x),dd);
+    const H=(t,al)=>({text:t,options:{bold:true,color:'FFFFFF',fill:{color:RC.g},fontFace:F,fontSize:10,align:al||'right',valign:'middle'}});
+    const so1=slide('Orçamento '+Y+' · mensal','Biometano orçado; Biogás, Metano, CO₂ e Energia calculados pelas razões do ano '+rf);
+    const MN=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+    const rows1=[[H('Item','left'),...MN.map(m=>H(m+'/'+String(Y).slice(2))),H('Total '+Y)],[{text:'Dias',options:{fontFace:F,fontSize:9,color:RC.mut}},...O.DM.map(x=>({text:String(x),options:{align:'right',fontFace:F,fontSize:9,color:RC.mut}})),{text:String(TD),options:{align:'right',fontFace:F,fontSize:9,color:RC.mut}}]];
+    O.it.forEach(it=>{const sub=it.k==='ch4';rows1.push([{text:(sub?'   ':'')+it.nm+(sub?'':' ('+it.u+')'),options:{bold:true,fontFace:F,fontSize:10,fill:{color:'D3EADF'}}},...it.v.map(x=>({text:nf(x,it.d),options:{align:'right',bold:true,fontFace:F,fontSize:8,fill:{color:'D3EADF'}}})),{text:nf(it.t,it.d),options:{align:'right',bold:true,fontFace:F,fontSize:8,fill:{color:'BFE0D0'}}}]);
+      rows1.push([{text:(sub?'      ':'   ')+'por dia',options:{fontFace:F,fontSize:8,color:RC.mut}},...it.v.map((x,m)=>({text:x==null?'—':fmt(x/O.DM[m],it.d),options:{align:'right',fontFace:F,fontSize:8,color:RC.mut}})),{text:it.t==null?'—':fmt(it.t/TD,it.d),options:{align:'right',fontFace:F,fontSize:8,color:RC.mut}}]);
+      if(sub){const ok=it.v.some(x=>x!=null);rows1.push([{text:'      % CH₄ do biogás',options:{fontFace:F,fontSize:8,bold:true,color:RC.red}},...it.v.map(x=>({text:x==null||O.pch4==null?'—':fmt(O.pch4,1)+'%',options:{align:'right',fontFace:F,fontSize:8,bold:true,color:RC.red}})),{text:ok&&O.pch4!=null?fmt(O.pch4,1)+'%':'—',options:{align:'right',fontFace:F,fontSize:8,bold:true,color:RC.red}}])}});
+    so1.addTable(rows1,{x:0.17,y:1.5,w:13.0,colW:[1.6,...Array(12).fill(0.85),1.2],rowH:0.36,border:{type:'solid',color:RC.ln,pt:0.5}});
+    const so2=slide('Orçamento '+Y+' · comparativo com o Real '+rf,'Diferença = Orçado − Real; % sobre o Real; verde = orçado acima do real');
+    const cmp=(ov,rv,dd)=>{if(ov==null||rv==null||!(rv>0))return{p:'—',v:'—',c:RC.mut};const df=ov-rv;return{p:sg(df/rv*100,1)+'%',v:sg(df,dd),c:df>=0?RC.good:RC.bad}};
+    const rows2=[[H('Item','left'),H('Orçado '+Y),H('Real '+rf),H('Diferença %'),H('Diferença'),H('Orçado por dia'),H('Real por dia'),H('Dif. por dia %')]];
+    O.it.forEach(it=>{const sub=it.k==='ch4',rd=it.rd||1,od=it.t==null?null:it.t/TD,rdd=it.r==null?null:it.r/rd,a=cmp(it.t,it.r,it.d),b=cmp(od,rdd,it.d),o=(t,x)=>({text:t,options:Object.assign({align:'right',fontFace:F,fontSize:13},x||{})});
+      rows2.push([{text:(sub?'   ':'')+it.nm+(sub?'':' ('+it.u+')'),options:{bold:true,fontFace:F,fontSize:13,fill:{color:'D3EADF'}}},o(nf(it.t,it.d),{bold:true}),o(nf(it.r,it.d)),o(a.p,{bold:true,color:a.c}),o(a.v,{bold:true,color:a.c}),o(od==null?'—':fmt(od,it.d),{color:RC.mut}),o(rdd==null?'—':fmt(rdd,it.d),{color:RC.mut}),o(b.p,{bold:true,color:b.c})]);
+      if(sub){const dp=O.pch4!=null&&O.rch4!=null?O.pch4-O.rch4:null,r=(t,x)=>({text:t,options:Object.assign({align:'right',fontFace:F,fontSize:12,bold:true,color:RC.red},x||{})});rows2.push([{text:'      % CH₄ do biogás',options:{fontFace:F,fontSize:12,bold:true,color:RC.red}},r(O.pch4==null?'—':fmt(O.pch4,1)+'%'),r(O.rch4==null?'—':fmt(O.rch4,1)+'%'),r('—'),r(dp==null?'—':sg(dp,1)+' p.p.'),r(''),r(''),r('')])}});
+    so2.addTable(rows2,{x:0.5,y:1.6,w:12.3,colW:[2.6,1.7,1.6,1.3,1.5,1.3,1.3,1.0],rowH:0.5,border:{type:'solid',color:RC.ln,pt:0.75}})}
+
   /* Fontes */
   const sf=slide('Fontes de dados e atualização','Última atualização de cada base carregada no painel');
   const rowsF=[['Produção',META.p],['Projeção Mensal',META.j],['Logística',META.l],['KPI’s',META.k],['Ocorrências',META.o]].map(([n,m])=>[{text:n,options:{bold:true,fontFace:F,fontSize:12}},{text:m?m.f:(n==='KPI’s'?'Base do modelo (referência)':n==='Ocorrências'?'Base do modelo':'não carregada'),options:{fontFace:F,fontSize:12}},{text:m?fd(m.t):'—',options:{fontFace:F,fontSize:12}}]);
@@ -2304,6 +2322,35 @@ async function gerarRelatorio(){
   }catch(e){st.textContent='Não foi possível gerar o relatório. '+(e&&e.message?e.message:'');console.error(e)}
   finally{btn.disabled=false}
 }
+
+async function relPptGerar(){
+  const st=$('#rel-ppt-st'),btn=$('#rel-ppt');if(!st)return;
+  if(typeof PptxGenJS==='undefined'){st.textContent='A biblioteca de PowerPoint não carregou. Verifique a conexão e tente de novo.';return}
+  if(!(P||Lg)){st.textContent='Carregue a planilha de Produção ou de Logística para gerar o PowerPoint.';return}
+  btn.disabled=true;st.textContent='Montando a apresentação…';
+  try{
+    const prod=P?rpWith('producao',r=>{const o=rpProd(r);o.oc=rpOcc();return o}):null;
+    const rd=relData();
+    const blob=await rpBuild({prod,log:Lg?rpWith('logistica',rpLog):null,kp:rpKpi(prod?prod.y:new Date().getFullYear()),oc:prod?prod.oc:null,orc:rd.orc});
+    const t=new Date(),name='Analise_Desempenho_Gas_Verde_'+t.getFullYear()+pad(t.getMonth()+1)+pad(t.getDate())+'.pptx';
+    let dl=null;try{dl=window.claude&&await window.claude.use('downloads')}catch(e){}
+    if(dl){try{await dl.save({filename:name,data:blob});st.textContent='PowerPoint pronto: '+name}catch(e){st.textContent=e&&e.code==='declined'?'Download cancelado.':'Não foi possível salvar o arquivo ('+((e&&e.code)||'erro')+').'}}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);st.textContent='PowerPoint gerado: '+name}
+  }catch(e){st.textContent='Não foi possível gerar o PowerPoint. '+(e&&e.message?e.message:'');console.error(e)}
+  finally{btn.disabled=false}
+}
+async function relExport(kind){
+  const st=$('#rel-ppt-st'),fr=$('#rel-fr'),bs=[$('#rel-ppt'),$('#rel-pdf')];if(!st||!fr||!fr.contentWindow||!fr.contentWindow.snap){if(st)st.textContent='Abra o relatório (carregue a Produção) para gerar.';return}
+  bs.forEach(b=>b&&(b.disabled=true));st.textContent='Gerando '+(kind==='pdf'?'PDF':'PowerPoint')+' (reproduz as telas do relatório)…';
+  try{
+    const imgs=await fr.contentWindow.snap(),t=new Date(),base='Analise_Desempenho_Gas_Verde_'+t.getFullYear()+pad(t.getMonth()+1)+pad(t.getDate());let blob,name;
+    if(kind==='ppt'){if(typeof PptxGenJS==='undefined')throw new Error('A biblioteca de PowerPoint não carregou.');const px=new PptxGenJS();px.layout='LAYOUT_WIDE';px.title='Análise de Desempenho e Performance da Produção';imgs.forEach(u=>{const sl=px.addSlide();sl.addImage({data:u,x:0,y:0,w:13.333,h:7.5})});blob=await px.write({outputType:'blob'});name=base+'.pptx'}
+    else{await loadLib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','jsPDF');const {jsPDF}=window.jspdf,doc=new jsPDF({orientation:'landscape',unit:'px',format:[1920,1080],compress:true});imgs.forEach((u,i)=>{if(i)doc.addPage([1920,1080],'landscape');doc.addImage(u,'JPEG',0,0,1920,1080)});blob=doc.output('blob');name=base+'.pdf'}
+    await saveFile(name,blob);st.textContent=(kind==='pdf'?'PDF':'PowerPoint')+' gerado: '+name;
+  }catch(e){st.textContent='Não foi possível gerar: '+(e&&e.message||e);console.error(e)}
+  finally{bs.forEach(b=>b&&(b.disabled=false))}
+}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#rel-ppt,#rel-pdf');if(t)relExport(t.id==='rel-pdf'?'pdf':'ppt')});
 
 function qddMap(){
   if(QDD&&QDD.size)return QDD;
@@ -3273,12 +3320,13 @@ function relData(){
   const lk=LKP&&LKP.find(q=>q.n==='Painel KPI');
   if(lk)lk.r.forEach(x=>{if(typeof x[0]!=='number')return;const i=ix(xd(x[0]));if(ok(i)){lg.vol[i]=x[5];lg.car[i]=x[9];lg.vpc[i]=x[19];lg.disp[i]=x[16];lg.esp[i]=x[21];lg.p4[i]=x[23];lg.perd[i]=x[20]}});
   let last=-1;for(let i=0;i<N;i++)if(bio[i])last=i;
-  return{S0,N,last,bio,pj,en,co2,plan,prog,op,kp,ev,lg};
+  let orc=null;try{const ys=PCPD.orc.filter(x=>x.p==='bio'&&x.med>0).map(x=>x.y);if(ys.length){const sv=pcpS.oy;pcpS.oy=Math.max(...ys);pcpOvHtml();orc=pcpOvHtml._D;pcpS.oy=sv}}catch(e){console.error(e)}
+  return{S0,N,last,bio,pj,en,co2,plan,prog,op,kp,ev,lg,orc};
 }
 let RELSTAMP='';
 function relBuild(){
   const fr=$('#rel-fr'),msg=$('#rel-msg');if(!fr)return;
-  const stamp=JSON.stringify(['p','j','pc','o','k','lk'].map(k=>META[k]&&META[k].t));
+  const stamp=JSON.stringify(['p','j','pc','o','k','lk'].map(k=>META[k]&&META[k].t))+pcpH(JSON.stringify([PCPD.orc,PCPD.ac]));
   if(!P||!P.size){msg.hidden=false;msg.textContent='Carregue a planilha de Produção (Uploads) para gerar o relatório.';fr.hidden=true;RELSTAMP='';return}
   msg.hidden=true;fr.hidden=false;
   if(stamp===RELSTAMP&&fr.srcdoc)return;
@@ -3431,20 +3479,21 @@ function pmpAdjFn(p,a){const L=PCPD.pm.filter(x=>x.p===p&&x.a===a).sort((x,y)=>x
 function pcpPmp(p){
   const S=pcpSeries(p);let last=null;S.forEach((v,n)=>{if(last==null||n>last)last=n});
   if(last==null)return{err:'Sem produção de '+pcpPn(p)+' carregada. Use <a href="#upload">Upload dos arquivos</a>.'};
-  const F=pcpFc(S,last,90,pcpStops());if(!F)return{err:'Histórico insuficiente para projetar a produção (precisa de pelo menos 60 dias e 10 dias operando).'};
+  const F=null;
   const cfg=pmpCfg(p),pf=pmpAdjFn(p,'p'),df=pmpAdjFn(p,'d'),start=last+1,W=90;
-  let hd=0;for(let n=last-55;n<=last;n++)hd+=plLoaded(p,n);const dd=hd/56;
+  let s3=0;for(let n=last-2;n<=last;n++)s3+=S.get(n)||0;const m3=s3/3;
+  let hd=0;for(let n=last-6;n<=last;n++)hd+=plLoaded(p,n);const dd=hd/7;
   const prg=new Map();PL.rows.filter(r=>r.p===p).forEach(r=>prg.set(r.d,(prg.get(r.d)||0)+r.v));
   let ei0,src;if(cfg.ei!=null){ei0=cfg.ei;src='lançado em Dados Operativos'}else{const c=plCalc(p,last,last).rows[0];ei0=c?Math.max(0,c.sal):0;src='saldo da Programação em '+pcpDL(last)}
   if(cfg.cap!=null&&ei0>cfg.cap){ei0=cfg.cap;src+=' (limitado à capacidade do tanque)'}
   let ei=ei0;const wk=[];
-  for(let w=0;w<W;w++){const a=start+w,b=a;const f=F.days[a-last-1];const Pb=f.v,P=f.v*(1+pf(a)),Dp=dd*(1+df(a)),Dg=prg.get(a)||0;
+  for(let w=0;w<W;w++){const a=start+w,b=a;const Pb=m3,P=m3*(1+pf(a)),Dp=dd*(1+df(a)),Dg=prg.get(a)||0;
     const Dc=Math.max(Dp,Dg),sc=cfg.dia!=null?cfg.dia:null,at0=sc!=null?Math.min(Dc,sc):Dc;
     const pmp=cfg.cap!=null?Math.min(P,Math.max(0,cfg.cap-ei+at0)):P;
     const disp=ei+pmp,at=Math.min(at0,disp),ep=disp-at,exc=P-pmp,nao=Dc-at;
     const st=nao>0.05?'Déficit':(exc>0.05?'Tanque cheio':'OK');
     wk.push({w,a,b,Pb,P,pmp,exc,Dp,Dg,Dc,sc,at,nao,ei,ep,st});ei=ep}
-  return{p,last,start,F,cfg,dd,hd,ei0,src,wk}}
+  return{p,last,start,F,m3,cfg,dd,hd,ei0,src,wk}}
 function pcpPmpHead(){const p=pcpS.pm;return`<span class="kq" role="radiogroup" aria-label="Produto" style="margin:0 18px 0 0;display:inline-flex">${['co2','bio'].map(x=>`<label><input type="radio" name="pmpp" value="${x}"${x===p?' checked':''}> ${pcpPn(x)}</label> `).join('')}</span>`}
 function pcpPmpHtml(){
   const p=pcpS.pm,U=pcpU(p),dg=plDg(p),f=v=>fmt(v,dg);
@@ -3457,7 +3506,7 @@ function pcpPmpHtml(){
   let h=head;
   const DS=['dom','seg','ter','qua','qui','sex','sáb'];const th='<tr><th>Dia</th>'+wk.map(x=>`<th class="r" style="white-space:normal;line-height:1.15">${pcpDL(x.a)}<br><span style="font-weight:400">${DS[new Date(x.a*D).getUTCDay()]}</span></th>`).join('')+'<th class="r">Total</th></tr>';
   const row=(n,k,o)=>{o=o||{};const t=o.tot===false?'':f(sum(k));return`<tr${o.bg?` style="background:${o.bg};font-weight:700"`:''}><td>${n}</td>${wk.map(x=>`<td class="r"${o.neg&&x[k]>0.05?' style="color:#c0392b;font-weight:700"':''}>${f(x[k])}</td>`).join('')}<td class="r">${o.tot===false?'—':t}</td></tr>`};
-  const rows=row('Demanda prevista','Dp')+row('Demanda programada (Programação)','Dg')+row('Demanda considerada (maior)','Dc',{bg:'#e1f0e9'})+row('Estoque inicial','ei',{tot:false})+row('Produção possível (forecast × %)','P')+row('PMP · a produzir','pmp',{bg:'#bfe0d0'})+row('Excedente não armazenável','exc',{neg:true})+row('Demanda atendida','at')+row('Demanda não atendida','nao',{neg:true})+row('Estoque projetado','ep',{bg:'#e1f0e9',tot:false})
+  const rows=row('Demanda prevista','Dp')+row('Demanda programada (Programação)','Dg')+row('Demanda considerada (maior)','Dc',{bg:'#e1f0e9'})+row('Estoque inicial','ei',{tot:false})+row('Produção possível (média móvel 3 dias × %)','P')+row('PMP · a produzir','pmp',{bg:'#bfe0d0'})+row('Excedente não armazenável','exc',{neg:true})+row('Demanda atendida','at')+row('Demanda não atendida','nao',{neg:true})+row('Estoque projetado','ep',{bg:'#e1f0e9',tot:false})
     +(cfg.cap!=null?`<tr><td>Capacidade do tanque</td>${wk.map(()=>`<td class="r">${f(cfg.cap)}</td>`).join('')}<td class="r">—</td></tr>`:'')
     +(cfg.dia!=null?`<tr><td>Limite de saída (${f(cfg.dia)}/dia)</td>${wk.map(x=>`<td class="r">${f(x.sc)}</td>`).join('')}<td class="r">—</td></tr>`:'')
     +`<tr><td>Situação</td>${wk.map(x=>`<td class="r" style="font-weight:700;color:${x.st==='OK'?'#0b7a5a':x.st==='Déficit'?'#c0392b':'#b8860b'}">${x.st}</td>`).join('')}<td class="r">—</td></tr>`;
@@ -3472,8 +3521,8 @@ function pcpPmpHtml(){
   <tr><td>Capacidade do tanque</td><td class="r">${cfg.cap!=null?f(cfg.cap)+' '+U:'sem limite'}</td><td>${cfg.capS?'Lançada em Dados Operativos':(p==='co2'?'Padrão: 180 t já descontadas as 10 t de congelamento':'Biometano sem limite de tanque')}</td></tr>
   <tr><td>Limite de saída por dia</td><td class="r">${cfg.dia!=null?f(cfg.dia)+' '+U:'sem limite'}</td><td>${cfg.diaS?'Lançado em Dados Operativos':(p==='co2'?'Padrão: 180 t/dia':'Sem limite')}</td></tr>
   <tr><td>Estoque inicial (1º dia)</td><td class="r">${f(R.ei0)} ${U}</td><td>${R.src}</td></tr>
-  <tr><td>Demanda prevista (base)</td><td class="r">${f(R.dd)} ${U}/dia</td><td>${R.hd>0?'Média diária carregada nas últimas 8 semanas (até '+pcpDL(R.last)+'), ajustada pelos % lançados':'Sem carregamentos no histórico carregado (últimas 8 semanas): a demanda prevista fica zerada e só vale a programada'}</td></tr>
-  <tr><td>Produção possível (base)</td><td class="r">${f(wk.reduce((t,x)=>t+x.P,0)/wk.length)} ${U}/dia</td><td>Forecast (base diária × sazonalidade × disponibilidade × paradas programadas), ajustado pelos % lançados</td></tr></tbody></table></div>
+  <tr><td>Demanda prevista (base)</td><td class="r">${f(R.dd)} ${U}/dia</td><td>${R.hd>0?'Média móvel dos últimos 7 dias carregados (de '+pcpDL(R.last-6)+' a '+pcpDL(R.last)+'), ajustada pelos % lançados':'Sem carregamentos nos últimos 7 dias do histórico carregado: a demanda prevista fica zerada e só vale a programada'}</td></tr>
+  <tr><td>Produção possível (base)</td><td class="r">${f(R.m3)} ${U}/dia</td><td>Média móvel dos últimos 3 dias produzidos (de ${pcpDL(R.last-2)} a ${pcpDL(R.last)}), ajustada pelos % lançados. Não considera sazonalidade nem paradas programadas.</td></tr></tbody></table></div>
   <p class="muted" style="font-size:.78rem;margin:8px 0 2px;line-height:1.5"><b>Fórmulas (dia t):</b> Demanda considerada = maior entre Demanda prevista e Demanda programada · PMP = menor entre Produção possível e (Capacidade do tanque − Estoque inicial + Demanda atendida) · Estoque projetado = Estoque inicial + PMP − Demanda atendida · Estoque inicial do dia seguinte = Estoque projetado do dia anterior · Demanda atendida = menor entre Demanda considerada, Limite de saída e Estoque disponível.</p>
   ${adj.length?`<p style="margin:8px 0 4px;font-weight:700;font-size:.8rem">Ajustes % lançados (valem a partir da data, até um novo lançamento do mesmo tipo)</p><div class="tw pjtw" style="max-width:560px"><table><thead><tr><th>A partir de</th><th>Ajuste sobre</th><th class="r">%</th><th>Obs.</th></tr></thead><tbody>${adj.map(x=>`<tr><td>${isoBR(n2i(x.d))}</td><td>${x.a==='d'?'Demanda prevista':'Produção'}</td><td class="r">${x.pct>0?'+':''}${fmt(x.pct,1)}%</td><td>${esc(x.o||'')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted" style="font-size:.78rem;margin:6px 0 0">Nenhum ajuste % lançado.</p>'}</div>`;
   pcpPmp._R=R;return h}
@@ -3518,7 +3567,7 @@ async function pmpPdf(){
   doc.setFillColor(10,122,90);doc.rect(0,0,W,16,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(13);doc.text('PMP - Plano Mestre de Producao | '+nm+' ('+U+')',M,10.5);
   doc.setTextColor(40);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text('Periodo: '+isoBR(n2i(R.pa))+' a '+isoBR(n2i(R.pb))+'   |   Controle diario   |   Gerado em '+new Date().toLocaleString('pt-BR'),M,22);
   const sum=k=>wk.reduce((t,x)=>t+x[k],0);
-  const defs=[['Demanda prevista','Dp',0,1],['Demanda programada (Programação)','Dg',0,1],['Demanda considerada (maior)','Dc',1,1],['Estoque inicial','ei',0,0],['Produção possível (forecast × %)','P',0,1],['PMP · a produzir','pmp',2,1],['Excedente não armazenável','exc',0,1],['Demanda atendida','at',0,1],['Demanda não atendida','nao',0,1],['Estoque projetado','ep',1,0]];
+  const defs=[['Demanda prevista','Dp',0,1],['Demanda programada (Programação)','Dg',0,1],['Demanda considerada (maior)','Dc',1,1],['Estoque inicial','ei',0,0],['Produção possível (média móvel 3 dias × %)','P',0,1],['PMP · a produzir','pmp',2,1],['Excedente não armazenável','exc',0,1],['Demanda atendida','at',0,1],['Demanda não atendida','nao',0,1],['Estoque projetado','ep',1,0]];
   const CH=16;let y=26;
   for(let i=0;i<wk.length;i+=CH){const ch=wk.slice(i,i+CH),last=i+CH>=wk.length;
     const head=[['Dia',...ch.map(x=>pcpDL(x.a)+' '+DS[new Date(x.a*D).getUTCDay()]),...(last?['Total']:[])]];
@@ -3620,6 +3669,7 @@ function pcpDerHtml(Y,vol){
   return`<div class="card"><h2>Derivados do orçamento de Biometano · ${Y}</h2><div class="pjkpi">${pcpKc('Biometano orçado',tv>0?fmt(tv/1e6,2)+' Mm³':'—','base do cálculo')}${pcpKc('Biogás necessário',bg==null?'—':fmt(bg/1e6,2)+' Mm³','quanto é preciso receber · razão '+(R.bg.v==null?'—':fmt(R.bg.v,2)+' m³/m³')+(R.bg.ov?' (ajustada)':' · '+R.w+' dias'))}${pcpKc('CO₂ possível',co==null?'—':fmt(co,0)+' Ton','quanto pode ser produzido · razão '+(R.co2.v==null?'—':fmt(R.co2.v*1000,3)+' t/mil m³')+(R.co2.ov?' (ajustada)':' · '+R.w+' dias'))}${pcpKc('Energia possível',en==null?'—':fmt(en,0)+' MWh','quanto pode ser gerado · razão '+(R.en.v==null?'—':fmt(R.en.v*1000,3)+' MWh/mil m³')+(R.en.ov?' (ajustada)':' · '+R.w+' dias'))}</div><p class="muted" style="font-size:.78rem;margin:6px 0 0">Calculados automaticamente a partir do Biometano orçado pela razão histórica de cada produto. Detalhe mês a mês em <a href="#pcp-ov">Orçamento Verticalizado</a>. As razões podem ser ajustadas em Upload dos arquivos › Dados Operativos › Lançamentos PCP.</p></div>`;
 }
 function pcpOvHtml(){
+  pcpOvHtml._D=null;
   const S=pcpSeries('bio');let ly=null;S.forEach((v,n)=>{const y=new Date(n*D).getUTCFullYear();if(ly==null||y>ly)ly=y});
   if(pcpS.oy==null)pcpS.oy=(ly||new Date().getFullYear())+1;const Y=pcpS.oy,rf=Y-1;
   const vol=Array.from({length:12},(_,m)=>{const o=PCPD.orc.find(x=>x.y===Y&&x.p==='bio'&&x.m===m),[a,b]=pcpMR(Y,m);return o&&o.med>0?(b-a+1)*o.med*(o.disp>0?o.disp:100)/100:0});
@@ -3636,6 +3686,7 @@ function pcpOvHtml(){
    [['bm','bio'],['bg','bg'],['co2','co2'],['en','en']].forEach(([k,sk])=>{const S=pcpSeries(sk);let t=0,dd=0;mdays.forEach(([a,b])=>{let mt=0;for(let n=a;n<=b;n++){const x=S.get(n);if(x>0)mt+=x}if(mt>0){t+=mt;dd+=b-a+1}});RL[k]=t>0?t:null;RDm[k]=dd})}
   const sg=x=>(x>=0?'+':'−')+fmt(Math.abs(x),0);
   const IT=[['bg','Biogás','m³',0],['ch4','Metano (CH₄)','m³',0],['bm','Biometano','m³',0],['co2','CO₂','Ton',1],['en','Energia','MWh',1]];
+  pcpOvHtml._D={Y,rf,DM,TD,pch4:R.ch4,rch4:RL.pch4,it:IT.map(([k,nm,u,d])=>({k,nm,u,d,v:vals[k],t:T[k],r:RL[k],rd:RDm[k]||0}))};
   const th='padding:3px 2px;text-align:right;white-space:nowrap',vt='font-weight:700;white-space:nowrap';
   const hd=`<tr><th style="text-align:left">Item</th>${DM.map((d,m)=>`<th style="${th}"><span style="${vt}">${MS[m]}/${String(Y).slice(2)}</span></th>`).join('')}<th style="${th}"><span style="${vt}">Total ${Y}</span></th><th style="${th}"><span style="${vt}">Real ${rf}</span></th><th style="${th}" colspan="2"><span style="${vt}">Diferença</span></th></tr><tr style="font-weight:400"><th style="text-align:left;font-weight:400;font-size:.74rem">Dias</th>${DM.map(d=>`<th style="${th};font-weight:400;font-size:.74rem">${d}</th>`).join('')}<th style="${th};font-weight:400;font-size:.74rem">${TD}</th><th style="${th};font-weight:400;font-size:.74rem">${RDm.bm||'—'}</th><th style="${th};font-weight:400;font-size:.7rem" colspan="2">Orç. − Real</th></tr>`;
   const sgn=(x,d)=>(x>=0?'+':'−')+fmt(Math.abs(x),d),
@@ -3784,9 +3835,9 @@ showMeta();route();initStore();
 <div id="stage">
 <div class="slide on" id="s1"><div class="hd"><img src="data:image/png;base64,__LOGO__" alt="Gás Verde"><h1>Análise de Desempenho e Performance da Produção<small id="sub1"></small></h1><div class="rt"><label class="msel">Ano <select class="ys"></select></label><label class="msel">Mês <select class="ms"></select></label><button class="fsb" onclick="fs()" title="Maximizar a tela (F)">⛶ Maximizar</button><div class="pg">1 / 3</div></div></div><div class="body" id="b1"></div><div class="ft" id="f1"></div></div>
 <div class="slide" id="s2"><div class="hd"><img src="data:image/png;base64,__LOGO__" alt="Gás Verde"><h1>Fatos Relevantes<small id="sub2"></small></h1><div class="rt"><label class="msel">Ano <select class="ys"></select></label><label class="msel">Mês <select class="ms"></select></label><button class="fsb" onclick="fs()" title="Maximizar a tela (F)">⛶ Maximizar</button><div class="pg">2 / 3</div></div></div><div class="body body2" id="b2"></div><div class="ft" id="f2"></div></div>
-<div class="slide" id="s3"><div class="hd"><img src="data:image/png;base64,__LOGO__" alt="Gás Verde"><h1>KPI’s · Produção e Logística<small id="sub3"></small></h1><div class="rt"><label class="msel">Ano <select class="ys"></select></label><label class="msel">Mês <select class="ms"></select></label><button class="fsb" onclick="fs()" title="Maximizar a tela (F)">⛶ Maximizar</button><div class="pg">3 / 3</div></div></div><div class="body" id="b3"></div><div class="ft" id="f3"></div></div>
+<div class="slide" id="s3"><div class="hd"><img src="data:image/png;base64,__LOGO__" alt="Gás Verde"><h1 id="t3">Orçamento<small id="sub3"></small></h1><div class="rt"><button class="fsb" onclick="fs()" title="Maximizar a tela (F)">⛶ Maximizar</button><div class="pg">3 / 3</div></div></div><div class="body" id="b3" style="flex-direction:column"></div><div class="ft" id="f3"></div></div>
 </div>
-<div class="nav"><button onclick="go(-1)">◀</button><button onclick="go(1)">▶</button><button onclick="fs()">Tela cheia (F)</button><button onclick="window.print()">PDF</button></div>
+<div class="nav"><button onclick="go(-1)">◀</button><button onclick="go(1)">▶</button><button onclick="fs()">Tela cheia (F)</button><button onclick="try{parent.relExport('pdf')}catch(e){alert(e.message)}">PDF</button><button onclick="try{parent.relExport('ppt')}catch(e){alert(e.message)}">Gerar Power Point</button></div>
 <script>
 __DATA__
 const MS=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'],MSL=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
@@ -3955,41 +4006,27 @@ function kcard3(t,arr,c,o){ // o:{u,dec,good,agg:'mean'|'sum'|'wmean',w,fmt,colo
  const v=cur==null?'—':(o.fmt?o.fmt(cur):nb(cur*(o.mul||1),o.dec||0));const pv=prev==null?null:(o.fmt?o.fmt(prev):nb(prev*(o.mul||1),o.dec||0));
  let dl;if(o.abs&&cur!=null&&prev!=null){const d=cur-prev,z=Math.abs(d*(o.mul||1))<Math.pow(10,-(o.dec||0))/2,ok=o.good==null?null:(o.good==='up'?d>=0:d<=0);dl=`<span class="dl ${z||ok==null?'nt':ok?'up':'dn'}">${d>=0?'▲ +':'▼ '}${nb(d*(o.mul||1),o.dec||0)} ${o.absu||''}</span>`}else dl=delta(cur,prev,o.good);
  return`<div class="kc3"><div class="kt">${t}</div><div class="kv">${v}<span>${o.u||''}</span></div><div class="cmp">${prev==null?'mês anterior: sem dados':`vs ${MS[c.pm]}${c.partial?' (01–'+dd(c.pe).slice(0,2)+')':''}: <b>${pv}</b> ${dl}`}</div><div class="sp">${spark(arr,c.ms,c.cut,o.color||GR)}</div></div>`}
-function page3(c){const K=D.kp,L=D.lg;
- const pcols=[
-  kcard3('Eficiência do processo',K.ef,c,{u:'%',dec:1,good:'up',abs:1,absu:'p.p.',color:GR}),
-  kcard3('Rendimento volumétrico',K.rdv,c,{mul:100,dec:1,good:'up',u:'%',abs:1,absu:'p.p.'}),
-  kcard3('Consumo específico',K.csv,c,{dec:2,good:'down',u:'m³ biogás/m³'}),
-  kcard3('Pureza CH₄ do GNV',K.cm,c,{dec:1,good:'up',u:'%',abs:1,absu:'p.p.'}),
-  kcard3('Perda de processo',K.pd,c,{dec:1,good:'down',u:'%',abs:1,absu:'p.p.'}),
-  kcard3('Teor de CH₄ no biogás',K.tc,c,{dec:1,good:'up',u:'%',abs:1,absu:'p.p.'})];
- // eficiência/perda/teor already in % scale (0-100); ok
- const E=evs(c),Ep=D.ev.filter(e=>e[0]>=c.pms&&e[0]<=c.pe),H=E.reduce((a,e)=>a+e[1],0),Hp=Ep.reduce((a,e)=>a+e[1],0),hd=Array(D.N).fill(null);D.ev.forEach(e=>{hd[e[0]]=(hd[e[0]]||0)+e[1]});for(let i=c.ms;i<=c.cut;i++)if(hd[i]==null)hd[i]=0;for(let i=c.pms;i<=c.pe;i++)if(hd[i]==null)hd[i]=0;
- const cnt=Array(D.N).fill(null);for(let i=Math.min(c.pms,c.ms);i<=c.cut;i++)cnt[i]=0;D.ev.forEach(e=>{if(cnt[e[0]]!=null)cnt[e[0]]++});
- const av=Array(D.N).fill(null);for(let i=0;i<D.N;i++)if(D.prog[i]&&D.op[i]!=null)av[i]=D.op[i]/D.prog[i]*100;const tr=Array(D.N).fill(null);for(let i=Math.min(c.pms,c.ms);i<=c.cut;i++)tr[i]=0;D.ev.forEach(e=>{if(tr[e[0]]!=null&&e[3]==='Trip total')tr[e[0]]++});
- const hasEv=D.ev.some(e=>e[0]>=c.ms&&e[0]<=c.cut)||c.ms>=idx(2025,5,1);
- const ca=causes(E),top=ca[0];
- const card=(t,vv,u,cur,prev,good,arr,col,abs)=>`<div class="kc3"><div class="kt">${t}</div><div class="kv">${vv}<span>${u}</span></div><div class="cmp">${prev==null?'mês anterior: sem dados':`vs ${MS[c.pm]}${c.partial?' (01–'+dd(c.pe).slice(0,2)+')':''}: <b>${abs(prev)}</b> ${delta(cur,prev,good)}`}</div><div class="sp">${arr?spark(arr,c.ms,c.cut,col):''}</div></div>`;
- const fcols=hasEv?[
-  card('Horas paradas',nb(H,1),'h',H,c.pms>=idx(2025,5,1)?Hp:null,'down',hd,RD,v=>nb(v,1)+' h'),
-  card('Eventos registrados',nb(E.length,0),'',E.length,c.pms>=idx(2025,5,1)?Ep.length:null,'down',cnt,RD,v=>nb(v,0)),
-  card('Horas por evento',E.length?nb(H/E.length,1):'—','h',E.length?H/E.length:null,Ep.length&&c.pms>=idx(2025,5,1)?Hp/Ep.length:null,'down',(()=>{const a=Array(D.N).fill(null);for(let i=c.ms;i<=c.cut;i++){const e=D.ev.filter(x=>x[0]===i);a[i]=e.length?e.reduce((s,x)=>s+x[1],0)/e.length:null}return a})(),RD,v=>nb(v,1)+' h'),
-  (()=>{const pr=ssum(D.prog,c.ms,c.cut),op=ssum(D.op,c.ms,c.cut),pp=ssum(D.prog,c.pms,c.pe),po=ssum(D.op,c.pms,c.pe);const cur=pr.s?op.s/pr.s*100:null,prev=pp.s?po.s/pp.s*100:null;return card('Disponibilidade da planta',cur==null?'—':nb(cur,1),'%',cur,prev,'up',av,GR,v=>nb(v,1)+'%')})(),
-  `<div class="kc3"><div class="kt">Principal causa de parada</div><div class="kv">${top?top[0]:'—'}<span>${top?pc(top[1].h/H*100)+' das horas':''}</span></div><div class="cmp">${top?`${top[1].n} evento${top[1].n>1?'s':''} · ${nb(top[1].h,1)} h`:'sem eventos'}</div><div class="sp" style="font-size:15px;color:#5d716b;line-height:1.35;overflow:hidden">${ca.slice(1,4).map(([n,x])=>`<div>${n}: <b>${nb(x.h,1)} h</b> (${x.n})</div>`).join('')}</div></div>`,
-  (()=>{const tl=E.filter(e=>e[3]==='Trip total').length,tp=Ep.filter(e=>e[3]==='Trip total').length;return card('Trips totais',nb(tl,0),'',tl,c.pms>=idx(2025,5,1)?tp:null,'down',tr,RD,v=>nb(v,0))})()]
-  :['<div class="kc3" style="grid-column:1/3;grid-row:1/4;justify-content:center;font-size:22px;color:#5d716b">Sem planilha de ocorrências para este mês (disponível a partir de Jun/2025).</div>'];
- const lcols=[
-  kcard3('Volume carregado',L.vol,c,{agg:'sum',dec:0,good:'up',u:'m³',color:GR}),
-  kcard3('Nº de cargas',L.car,c,{agg:'sum',dec:0,good:'up',u:'',color:GR}),
-  kcard3('Volume médio por carga',L.vpc,c,{agg:'wmean',w:L.car,dec:0,good:'up',u:'m³',color:GR}),
-  kcard3('Disponibilidade de carregamento',L.disp,c,{dec:1,mul:100,good:'up',u:'%',abs:1,absu:'p.p.',color:GR}),
-  kcard3('Tempo médio de espera',L.esp,c,{agg:'wmean',w:L.car,dec:2,good:'down',u:'h',color:RD}),
-  kcard3('Volume perdido estimado',L.perd,c,{agg:'sum',dec:0,good:'down',u:'m³',color:RD})];
- const hasL=ssum(L.vol,c.ms,c.cut).n>0;
- const col=(t,u,cards,extra)=>`<section class="col"><div class="tarja">${t} <small>${u}</small></div><div class="g3">${cards.join('')}</div></section>`;
- $('b3').innerHTML=col('KPI’s de Produção','média do mês',pcols)+(hasL?col('Logística','carregamento',lcols):`<section class="col"><div class="tarja">Logística <small>carregamento</small></div><div class="g3"><div class="kc3" style="grid-column:1/3;grid-row:1/4;justify-content:center;font-size:22px;color:#5d716b">Sem dados de KPI Logística para este mês (disponível a partir de Jun/2026).</div></div></section>`);
- $('sub3').textContent=`${MSL[c.m]}/${c.y} · dados até ${dd(c.cut)} · comparativo com o mês anterior (mesmo nº de dias)`;
- $('f3').innerHTML=`<span><b>Setas:</b> verde = melhora · vermelho = piora em relação ao mês anterior</span><span>Produção: Base KPI’s · Logística: KPI Logística (Painel KPI)</span><span style="margin-left:auto">Gás Verde · Grupo Urca Energia</span>`}
+function page3(c){const O=D.orc;
+ if(!O){$('t3').firstChild.textContent='Orçamento';$('sub3').textContent='';$('b3').innerHTML='<div class="kc3" style="justify-content:center;font-size:24px;color:#5d716b;flex:1">Ainda não há orçamento de Biometano lançado. Lance em Dados Operativos › Lançamentos PCP › Orçamento.</div>';$('f3').innerHTML='<span style="margin-left:auto">Gás Verde · Grupo Urca Energia</span>';return}
+ const Y=O.Y,rf=O.rf,TD=O.TD,sg=(x,d)=>(x>=0?'+':'−')+nb(Math.abs(x),d),dash='—',G='color:#0a7a52',R='color:#e5192c';
+ $('t3').firstChild.textContent='Orçamento '+Y;$('sub3').textContent='Biometano orçado · Biogás, Metano, CO₂ e Energia calculados pelas razões do ano '+rf;
+ const th='padding:5px 4px;text-align:right;white-space:nowrap;font-size:17px;font-weight:800',td='padding:5px 4px;text-align:right;white-space:nowrap';
+ let r1='';
+ O.it.forEach(it=>{const sub=it.k==='ch4';
+  r1+='<tr style="background:#d3eadf"><td style="padding:5px 10px;'+(sub?'padding-left:34px;':'')+'font-weight:800;white-space:nowrap;font-size:19px">'+it.nm+(sub?'':' ('+it.u+')')+'</td>'+it.v.map(x=>'<td style="'+td+';font-weight:700;font-size:18px">'+(x==null?dash:nb(x,it.d))+'</td>').join('')+'<td style="'+td+';font-weight:800;font-size:18px;background:#bfe0d0">'+(it.t==null?dash:nb(it.t,it.d))+'</td></tr>';
+  r1+='<tr><td style="padding:2px 10px 2px '+(sub?'50':'24')+'px;color:#5d716b;font-size:15px">por dia</td>'+it.v.map((x,m)=>'<td style="'+td+';color:#5d716b;font-size:16px">'+(x==null?dash:nb(x/O.DM[m],it.d))+'</td>').join('')+'<td style="'+td+';color:#5d716b;font-size:16px;background:#e1f0e9">'+(it.t==null?dash:nb(it.t/TD,it.d))+'</td></tr>';
+  if(sub){const ok=it.v.some(x=>x!=null),f=x=>x==null?dash:nb(x,1)+'%';
+   r1+='<tr><td style="padding:2px 10px 2px 50px;color:#e5192c;font-weight:700;font-size:15px;white-space:nowrap">% CH₄ do biogás</td>'+it.v.map(x=>'<td style="'+td+';color:#e5192c;font-weight:700;font-size:16px">'+(x==null?dash:f(O.pch4))+'</td>').join('')+'<td style="'+td+';color:#e5192c;font-weight:700;font-size:16px;background:#e1f0e9">'+(ok?f(O.pch4):dash)+'</td></tr>'}});
+ const h1='<tr><th style="'+th+';text-align:left;padding-left:10px">Item</th>'+O.DM.map((d,m)=>'<th style="'+th+'">'+MS[m]+'/'+String(Y).slice(2)+'</th>').join('')+'<th style="'+th+'">Total '+Y+'</th></tr><tr><th style="'+th+';text-align:left;padding-left:10px;font-weight:400;font-size:15px">Dias</th>'+O.DM.map(d=>'<th style="'+th+';font-weight:400;font-size:15px">'+d+'</th>').join('')+'<th style="'+th+';font-weight:400;font-size:15px">'+TD+'</th></tr>';
+ const cm=(ov,rv,d)=>{if(ov==null||rv==null||!(rv>0))return['','',dash,dash];const df=ov-rv,pc=df/rv*100,cl=df>=0?G:R;return[cl,'',sg(pc,1)+'%',sg(df,d)]};
+ let r2='';
+ O.it.forEach(it=>{const sub=it.k==='ch4',rd=it.rd||1,ov=it.t,rv=it.r,od=ov==null?null:ov/TD,rdd=rv==null?null:rv/rd,a=cm(ov,rv,it.d),b=cm(od,rdd,it.d);
+  r2+='<tr style="border-bottom:1px solid #d9e5df"><td style="padding:6px 10px;'+(sub?'padding-left:34px;':'')+'font-weight:800;white-space:nowrap;font-size:20px">'+it.nm+(sub?'':' ('+it.u+')')+'</td><td style="'+td+';font-weight:800;font-size:20px">'+(ov==null?dash:nb(ov,it.d))+'</td><td style="'+td+';font-size:20px">'+(rv==null?dash:nb(rv,it.d))+'</td><td style="'+td+';font-weight:800;font-size:20px;'+a[0]+'">'+a[2]+'</td><td style="'+td+';font-weight:800;font-size:20px;'+a[0]+'">'+a[3]+'</td><td style="'+td+';font-size:19px;color:#5d716b">'+(od==null?dash:nb(od,it.d))+'</td><td style="'+td+';font-size:19px;color:#5d716b">'+(rdd==null?dash:nb(rdd,it.d))+'</td><td style="'+td+';font-weight:700;font-size:19px;'+b[0]+'">'+b[2]+'</td></tr>';
+  if(sub){const dp=O.pch4!=null&&O.rch4!=null?O.pch4-O.rch4:null;r2+='<tr style="border-bottom:1px solid #d9e5df"><td style="padding:4px 10px 4px 50px;color:#e5192c;font-weight:700;font-size:17px">% CH₄ do biogás</td><td style="'+td+';color:#e5192c;font-weight:700;font-size:18px">'+(O.pch4==null?dash:nb(O.pch4,1)+'%')+'</td><td style="'+td+';color:#e5192c;font-weight:700;font-size:18px">'+(O.rch4==null?dash:nb(O.rch4,1)+'%')+'</td><td style="'+td+'">'+dash+'</td><td style="'+td+';font-weight:700;font-size:18px;'+(dp==null?'':dp>=0?G:R)+'">'+(dp==null?dash:sg(dp,1)+' p.p.')+'</td><td style="'+td+'"></td><td style="'+td+'"></td><td style="'+td+'"></td></tr>'}});
+ const h2='<tr><th style="'+th+';text-align:left;padding-left:10px">Item</th><th style="'+th+'">Orçado '+Y+'</th><th style="'+th+'">Real '+rf+'</th><th style="'+th+'">Diferença %</th><th style="'+th+'">Diferença</th><th style="'+th+';font-weight:600">Orçado por dia</th><th style="'+th+';font-weight:600">Real por dia</th><th style="'+th+';font-weight:600">Dif. por dia %</th></tr>';
+ const tb=(h,r)=>'<table style="width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums"><thead style="border-bottom:2px solid #0b7a5a;color:#0b7a5a">'+h+'</thead><tbody>'+r+'</tbody></table>';
+ $('b3').innerHTML='<div class="kc3" style="flex:none;padding:10px 12px">'+tb(h1,r1)+'</div><div class="kc3" style="flex:1;padding:10px 12px;overflow:hidden"><div class="kt" style="margin:0 0 4px 10px;font-size:20px">Comparativo com o Real '+rf+'</div>'+tb(h2,r2)+'</div>';
+ $('f3').innerHTML='<span><b>Diferença</b> = Orçado − Real '+rf+' (verde = orçado acima do real) · % sobre o Real · "por dia" = valor ÷ dias do mês</span><span style="margin-left:auto">Gás Verde · Grupo Urca Energia</span>'}
 /* ---- app ---- */
 const $=id=>document.getElementById(id);
 function months(){const o=[];for(let y=2025;y<=2026;y++)for(let m=1;m<=12;m++){const s=idx(y,m-1,1);if(s<=D.last)o.push(y+'-'+String(m).padStart(2,'0'))}return o}
@@ -4001,13 +4038,21 @@ function render(){const c=ctx(SEL);page1(c);page2(c);page3(c);if(window.syncSel)
  document.querySelectorAll('select.ys').forEach(s=>s.onchange=e=>{const y=e.target.value,mm=SEL.slice(5),l=ml.filter(k=>k.startsWith(y));SEL=l.includes(y+'-'+mm)?y+'-'+mm:l[l.length-1];try{history.replaceState(null,'','#m='+SEL)}catch(e){};syncSel();render()});
  document.querySelectorAll('select.ms').forEach(s=>s.onchange=e=>{SEL=e.target.value;try{history.replaceState(null,'','#m='+SEL)}catch(e){};render()});
  syncSel();render()})();
+async function snap(){
+ if(!window.html2canvas)await new Promise((res,rej)=>{const q=document.createElement('script');q.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';q.onload=res;q.onerror=()=>rej(new Error('Não foi possível carregar o gerador de imagem.'));document.head.appendChild(q)});
+ const st=$('stage'),k=[st.style.transform,st.style.left,st.style.top],was=cur,out=[];
+ st.style.transform='none';st.style.left='0px';st.style.top='0px';document.querySelectorAll('.fsb').forEach(b=>b.style.visibility='hidden');
+ try{for(let i=0;i<SL.length;i++){show(i);await new Promise(r=>setTimeout(r,150));const cv=await html2canvas(SL[i],{scale:1,width:1920,height:1080,backgroundColor:'#e9efec',useCORS:true,logging:false});out.push(cv.toDataURL('image/jpeg',0.92))}}
+ finally{document.querySelectorAll('.fsb').forEach(b=>b.style.visibility='');st.style.transform=k[0];st.style.left=k[1];st.style.top=k[2];show(was);fit()}
+ return out}
 let cur=0;const SL=[...document.querySelectorAll('.slide')];
 function show(i){cur=Math.max(0,Math.min(SL.length-1,i));SL.forEach((s,k)=>s.classList.toggle('on',k===cur))}
 function go(n){show(cur+n)}
-function fs(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+function fs(){const f=window.frameElement;if(f){const on=f.classList.toggle('relmax');document.querySelectorAll('.fsb').forEach(b=>b.textContent=on?'✕ Sair da tela cheia':'⛶ Maximizar');setTimeout(fit,60);setTimeout(fit,300);try{window.focus()}catch(e){}return}
+ if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
 function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080),st=$('stage');st.style.transform='scale('+k+')';st.style.left=((innerWidth-1920*k)/2)+'px';st.style.top=((innerHeight-1080*k)/2)+'px'}
 addEventListener('resize',fit);fit();
-addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.target.isContentEditable)return;if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(-1)}else if(e.key==='f'||e.key==='F')fs();else if(['1','2','3'].includes(e.key))show(+e.key-1)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&window.frameElement&&window.frameElement.classList.contains('relmax')){fs();return}if(e.target.tagName==='SELECT'||e.target.isContentEditable)return;if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(-1)}else if(e.key==='f'||e.key==='F')fs();else if(['1','2','3'].includes(e.key))show(+e.key-1)});
 addEventListener('click',e=>{if(e.target.closest('.nav,.msel,.dec,.fsb'))return;go(e.clientX>innerWidth/2?1:-1)});
 <\/script></body></html>
 </script>
