@@ -491,11 +491,10 @@ summary{cursor:pointer;font-weight:600}
     <div class="card"><h2>Biogás · qualidade, balanço de massa e perdas</h2>
       <div class="pjbar"><label>Ano <select id="bg-y"></select></label><label>Mês <select id="bg-m"></select></label><span class="muted" id="bg-note" style="font-size:.8rem"></span></div></div>
     <div class="pjkpi" id="bg-k"></div>
-    <div class="card"><h2>Qualidade do biogás por dia</h2><div class="ch"><canvas id="bg1"></canvas></div></div>
-    <div class="card"><h2>Perda de metano por dia</h2><div class="ch"><canvas id="bg2"></canvas></div></div>
     <div class="card"><h2>Balanço de massa do metano · 12 meses</h2><div class="tw pjtw" id="bg-t"></div><p class="muted" id="bg-f" style="font-size:.78rem;margin:6px 0 0"></p></div>
     <div class="card"><h2>Dias com maior perda de metano</h2><div class="tw pjtw" id="bg-w"></div></div>
-    <div class="card"><h2>Análise do período</h2><div id="bg-s"></div></div>
+    <div class="card"><h2>Qualidade do biogás por dia</h2><div class="ch"><canvas id="bg1"></canvas></div></div>
+    <div class="card"><h2>Perda de metano por dia</h2><div class="ch"><canvas id="bg2"></canvas></div></div>
   </section>
 
   <section id="pg-pcp" hidden>
@@ -3438,7 +3437,7 @@ function bgAgg(a,b){
 }
 function bgDraw(){
   const{mm,last}=bgMonths(),k=$('#bg-k'),note=$('#bg-note');
-  if(!mm.length){note.innerHTML='Sem dados de biogás. Carregue a planilha de Produção (aba Real) e a Base de KPIs em <a href="#upload">Upload dos arquivos</a>.';k.innerHTML='';['#bg-t','#bg-w','#bg-s'].forEach(s=>$(s).innerHTML='');['bg1','bg2'].forEach(id=>{if(CH[id])CH[id].destroy()});return}
+  if(!mm.length){note.innerHTML='Sem dados de biogás. Carregue a planilha de Produção (aba Real) e a Base de KPIs em <a href="#upload">Upload dos arquivos</a>.';k.innerHTML='';['#bg-t','#bg-w'].forEach(s=>$(s).innerHTML='');['bg1','bg2'].forEach(id=>{if(CH[id])CH[id].destroy()});return}
   const ys=[...new Set(mm.map(x=>+x.slice(0,4)))];
   if(BGS.y==null||!ys.includes(BGS.y)){const l=mm[mm.length-1];BGS.y=+l.slice(0,4);BGS.m=+l.slice(5,7)-1}
   const mo=mm.filter(x=>+x.slice(0,4)===BGS.y).map(x=>+x.slice(5,7)-1);if(!mo.includes(BGS.m))BGS.m=mo[mo.length-1];
@@ -3466,7 +3465,6 @@ function bgDraw(){
   if(r.ch4!=null&&has&&pr.ch4!=null)pts.push(`CH₄ médio do biogás em <b>${fmt(r.ch4,1)}%</b> (${r.ch4>=pr.ch4?'+':''}${fmt(r.ch4-pr.ch4,1)} pp vs mês anterior).`);
   if(r.np&&r.nc<r.np)pts.push(`<b>${r.np-r.nc}</b> dia(s) com pureza do biometano abaixo de 95% (limite da planilha de KPIs).`);
   if(wd.length)pts.push('Dias com maior perda: '+wd.slice(0,3).map(d=>pcpDL(d.n)+' ('+fmt(d.pp,1)+'%)').join(', ')+'.');
-  $('#bg-s').innerHTML=pts.length?'<ul style="margin:6px 0 0 18px;line-height:1.6">'+pts.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'<p class="muted">Sem dados suficientes.</p>';
 }
 /* ---------- Gestão PCP ---------- */
 function pcpSeries(p){const m=new Map();if(p==='bg'){const r=bgRange();if(r)for(let n=r[0];n<=r[1];n++){const g=bgDay(n).gv;if(g>0)m.set(n,g)}}else if(p==='bio'){if(P)P.forEach((o,n)=>{if(o.tot>0)m.set(n,o.tot)})}else if(p==='co2'){if(CO2M)CO2M.forEach((o,n)=>{if(o.pr>0)m.set(n,o.pr)})}else{if(P)P.forEach((o,n)=>{if(o.en>0)m.set(n,o.en)})}return m}
