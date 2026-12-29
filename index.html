@@ -1026,16 +1026,17 @@ function carregarLk(file,K){
   };
   rd.readAsArrayBuffer(file);
 }
-function carregar(file,alvo){
+function carregar(file,alvo,mrg){
   if(!file)return;
-  if(alvo==='lk'||alvo==='vd'||alvo==='pc'||alvo==='kc')return carregarLk(file,alvo);
+  if(alvo==='lk'){carregarLk(file,alvo);setTimeout(()=>carregar(file,'l',true),60);return}
+  if(alvo==='vd'||alvo==='pc'||alvo==='kc')return carregarLk(file,alvo);
   const st=$({p:'#stp',l:'#stl',j:'#stj',k:'#stk',o:'#sto'}[alvo]);
   st.textContent='Lendo '+file.name+'…';
   const r=new FileReader();
   r.onerror=()=>{st.textContent='Não foi possível ler o arquivo.'};
   r.onload=e=>{
     try{
-      const wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'}),found=[],acc=new Map();let occ=null,kpiMap=null,qd=null,cgm=null;
+      const wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'}),found=[],acc=new Map(),lgA=new Map(),cgA=new Map();let occ=null,kpiMap=null,qd=null,cgm=null;
       (alvo==='k'?[...wb.SheetNames].sort((a,b)=>(/base.?kpis/.test(norm(b))?1:0)-(/base.?kpis/.test(norm(a))?1:0)):wb.SheetNames).forEach(nm=>{
         if(alvo==='p'&&!cgm){try{const cg=parseCarg(wb.Sheets[nm],nm);if(cg){cgm=cg;found.push('Carregamento '+cg.size+' dias')}}catch(e){}}
         if(alvo==='p'){const q=parseQdd(wb.Sheets[nm],nm);if(q){if(!qd)qd=new Map();q.forEach((o,n)=>{const e=qd.get(n);if(!e)qd.set(n,Object.assign({},o));else{if(!(e.rg>0)&&o.rg>0)e.rg=o.rg;if(!(e.gv>0)&&o.gv>0)e.gv=o.gv;if(e.ch4==null&&o.ch4!=null)e.ch4=o.ch4}})}}
@@ -1046,8 +1047,9 @@ function carregar(file,alvo){
         if(!res||(!res.m.size&&!(res.co&&res.co.size)))return;
         if(alvo==='p'&&res.k==='p'){P=res.m;found.push('Produção');if(res.b&&res.b.size){B=res.b;found.push('Biogás')}}
         else if(alvo==='p'&&res.k==='b'){B=res.m;found.push('Biogás')}
-        else if(alvo==='l'&&res.k==='l'){Lg=res.m;CGO=res.co||new Map();found.push('Logística'+(CGO.size?' + CO₂':''))}
+        else if(alvo==='l'&&res.k==='l'){res.m.forEach((v,n)=>lgA.set(n,v));if(res.co)res.co.forEach((v,n)=>cgA.set(n,v))}
       });
+      if(alvo==='l'&&(lgA.size||cgA.size)){if(lgA.size){if(mrg&&Lg&&Lg.size)lgA.forEach((v,n)=>Lg.set(n,v));else Lg=lgA;found.push('Logística'+(mrg?' (a partir da Planilha KPI’s, '+lgA.size+' dias)':''))}if(cgA.size){if(mrg&&CGO&&CGO.size)cgA.forEach((v,n)=>CGO.set(n,v));else CGO=cgA;found.push('CO₂ '+cgA.size+' dias')}if(!CGO)CGO=new Map()}
       if(alvo==='j'&&acc.size)PJ=acc;
       if(alvo==='o'&&occ)OCU=occ.sort(ocCmp);
       if(alvo==='k'&&kpiMap){let ap=null;wb.SheetNames.forEach(nm=>{if(!ap){try{ap=parseAporte(wb.Sheets[nm])}catch(e){}}});
@@ -1064,6 +1066,7 @@ function carregar(file,alvo){
       Promise.all(jobs).then(r=>sset(r[0]==='db'?'salvo para todos os usuários':'salvo apenas neste navegador')).catch(()=>sset('não foi possível salvar para os demais usuários (sem permissão de escrita)'));
       S.y=0; render();
     }catch(err){
+      if(mrg)return;
       st.textContent='Não encontrei '+(alvo==='p'?'a aba de Produção':alvo==='j'?'uma aba de projeção (com Data e Projeção_biometano)':alvo==='o'?'colunas de Data e Duração (ou Hora início e Hora fim)':alvo==='k'?'as colunas esperadas (Data, volumes de biogás e biometano, %CH₄ e %N₂)':'a aba de Logística')+' neste arquivo. Confira se é o arquivo certo e se as colunas têm os nomes esperados.';
     }
   };
@@ -1555,7 +1558,7 @@ function render(){
   $('#pg-inicio').hidden=S.page!=='inicio';$('#pg-hub').hidden=!hub;$('#pg-projecao').hidden=!pj;$('#pg-planejamento').hidden=!pln;if(pln||S.page==='inicio')drawPl();if(pj)drawPj();$('#pg-biogas').hidden=!bgp;$('#pg-pcp').hidden=!pcp;{const bz=q=>{const a=document.activeElement;return!!(a&&a.closest&&a.closest(q))};if(bgp&&!bz('#pg-biogas textarea'))bgDraw();if(pcp){const t=location.hash.slice(5);if(pcpTabs[t])pcpS.t=t}if(pcp&&!bz('#pg-pcp input,#pg-pcp textarea,#pg-pcp select'))pcpDraw();if(S.page==='inicio'&&S.gp==='lan'&&AUTH&&!bz('#lan-root input,#lan-root textarea,#lan-root select'))lanDraw()}
   $('#tema').hidden=S.page==='inicio';
   if(home){['#empty','#pg-producao','#pg-co2','#pg-energia','#pg-logistica'].forEach(s=>{$(s).hidden=true});syncDiary();return}
-  const has=!!cur()&&cur().size>0,lkmsg=S.page==='logistica'&&S.lsec!=='carregamento'&&!has;
+  const has=!!cur()&&cur().size>0,lkmsg=S.page==='logistica'&&!has;
   $('#pg-producao').hidden=!(has&&S.page==='producao');
   $('#pg-co2').hidden=!(has&&S.page==='co2');
   $('#pg-energia').hidden=!(has&&S.page==='energia');
@@ -1565,7 +1568,7 @@ function render(){
   document.querySelectorAll('.bar label').forEach(l=>{l.hidden=!has});
   if(!has){
     $('#info').textContent='';
-    $('#empty').hidden=!lkmsg;if(lkmsg)$('#empty').textContent='Carregue a Planilha KPI’s de Logística na página de Upload para ver esta seção.';
+    $('#empty').hidden=!lkmsg;if(lkmsg)$('#empty').textContent=S.lsec==='carregamento'?'Sem dados de carregamento neste navegador. Carregue a planilha de Logística (volume carregado por cliente) na página Uploads e confira se a mensagem de leitura aparece em verde (✓).':'Carregue a Planilha KPI’s de Logística na página de Upload para ver esta seção.';
     syncDiary();return;
   }
   fillSel();
