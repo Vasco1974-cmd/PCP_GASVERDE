@@ -403,6 +403,7 @@ summary{cursor:pointer;font-weight:600}
 #info{display:none!important}
 .kcd .mm.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}#kEf .kcd .mm.three b{font-size:.82rem}
 .seg{display:inline-flex;margin:8px 0 2px;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{border:0;background:transparent;color:var(--ink);padding:6px 14px;font:600 .78rem Sora,sans-serif;cursor:pointer}.seg button.on{background:#0f7a55;color:#fff}
+.ovk{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}.ovk .kpi2{padding:0 12px 10px;overflow:hidden;border-top:4px solid var(--g1);text-align:center;background:var(--card)}.ovk .kpi2 .kl{background:var(--g1)!important;color:#fff!important;width:calc(100% + 24px);margin:0 -12px 8px;padding:7px 6px;font-family:Sora,"Source Sans 3",system-ui,sans-serif;font-size:.86rem;font-weight:700;letter-spacing:.05em;line-height:1.25;text-transform:uppercase;box-sizing:border-box}.ovk .kpi2 .kb{font-size:clamp(1.3rem,2vw,1.7rem);color:inherit}.ovk .kpi2 .kp{color:inherit}.ovk .kc{width:100%}
 .kupd{font-size:.68rem;font-weight:500;color:#e5192c;text-align:center;margin-top:8px}html:not([data-theme="light"]) .kupd{color:#ff6b7a}
 .cgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:8px}.cgc{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.cgc>b{display:block;font-size:.72rem;text-transform:uppercase;margin-bottom:6px;letter-spacing:.01em}.cgv{border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:right;font:600 .86rem ui-monospace,SFMono-Regular,Menlo,monospace}.cgv.z{opacity:.45;font-weight:400}.cgv small{font-size:.65rem;margin-left:6px;opacity:.7}.cgc.tt{border-color:var(--g1,#0b7a5c)}@media(max-width:1000px){.cgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cgc{padding:0 0 10px;overflow:hidden}.cgc>b{margin:0 0 8px;border-radius:0}.cgc .cgv{margin:0 12px}#cgRes>h2{margin:0 0 10px!important}
@@ -2372,6 +2373,37 @@ async function relPptGerar(){
   }catch(e){st.textContent='Não foi possível gerar o PowerPoint. '+(e&&e.message?e.message:'');console.error(e)}
   finally{btn.disabled=false}
 }
+async function ovPpt(){
+  if(typeof PptxGenJS==='undefined')throw new Error('A biblioteca de PowerPoint não carregou.');
+  pcpOvHtml();const C=pcpOvHtml._C;if(!C)throw new Error('Sem dados de orçamento.');
+  const pptx=new PptxGenJS();pptx.layout='LAYOUT_WIDE';pptx.title='Orçamento Verticalizado '+C.Y;pptx.company='Gás Verde · Grupo Urca Energia';
+  const img=document.querySelector('.logo img'),logo=img.src,ar=(img.naturalWidth||3)/(img.naturalHeight||1),fit=(w,h)=>ar>=w/h?{w,h:w/ar}:{w:h*ar,h},lg=fit(1.8,0.62),F='Calibri';
+  pptx.defineSlideMaster({title:'BASE',background:{color:'FFFFFF'},objects:[
+    {rect:{x:0,y:0,w:13.33,h:0.95,fill:{color:RC.g}}},{rect:{x:11.05,y:0.13,w:2.0,h:0.69,fill:{color:'FFFFFF'}}},
+    {image:{x:11.05+(2.0-lg.w)/2,y:0.13+(0.69-lg.h)/2,w:lg.w,h:lg.h,data:logo}},
+    {line:{x:0.5,y:7.0,w:12.33,h:0,line:{color:RC.ln,width:0.75}}},
+    {text:{text:'Gás Verde · Grupo Urca Energia — Orçamento Verticalizado',options:{x:0.5,y:7.05,w:9,h:0.3,fontSize:10,color:RC.mut,fontFace:F}}}]});
+  const sl=pptx.addSlide({masterName:'BASE'}),fm=(v,d)=>v>0?fmt(v,d):'—',dv=(a,b)=>a>0&&b>0?(a-b)/b*100:null;
+  sl.addText('Orçamento Verticalizado · '+C.Y,{x:0.5,y:0.1,w:10.3,h:0.75,fontSize:26,bold:true,color:'FFFFFF',fontFace:F,valign:'middle'});
+  sl.addText('Orçado '+C.Y+' comparado ao Real '+C.rf+' e ao Real '+(C.rf-1),{x:0.5,y:1.1,w:12.3,h:0.35,fontSize:14,color:RC.mut,fontFace:F});
+  C.items.forEach((it,i)=>{const w=3.95,x=0.5+i*(w+0.24),y=1.7,h=4.2,rd=v=>Math.round(v*1e6)/1e6;
+    sl.addShape(pptx.shapes.ROUNDED_RECTANGLE,{x,y,w,h,fill:{color:'FFFFFF'},line:{color:RC.ln,width:1},rectRadius:0.08});
+    sl.addShape(pptx.shapes.RECTANGLE,{x,y,w,h:0.55,fill:{color:RC.g2},line:{color:RC.g2,width:0}});
+    sl.addText(it.nm.toUpperCase(),{x,y,w,h:0.55,fontSize:16,bold:true,color:'FFFFFF',fontFace:F,align:'center',valign:'middle'});
+    sl.addText([{text:fm(it.o,it.d),options:{fontSize:38,bold:true,color:RC.ink,fontFace:F}},{text:'  '+it.u,options:{fontSize:14,color:RC.mut,fontFace:F}}],{x:x+0.15,y:y+0.7,w:w-0.3,h:0.95,align:'center',valign:'middle'});
+    sl.addText('Orçado '+C.Y,{x:x+0.15,y:y+1.65,w:w-0.3,h:0.4,fontSize:16,bold:true,color:RC.ink,fontFace:F,align:'center'});
+    sl.addShape(pptx.shapes.LINE,{x:x+0.2,y:y+2.25,w:w-0.4,h:0,line:{color:RC.ln,width:1}});
+    const col=(cx,lab,val,d)=>{const cw=(w-0.4)/2,xx=x+0.2+cx*cw;
+      sl.addText(lab,{x:xx,y:y+2.4,w:cw,h:0.3,fontSize:13,color:RC.mut,fontFace:F,align:'center'});
+      sl.addText(fm(val,it.d),{x:xx,y:y+2.7,w:cw,h:0.5,fontSize:22,bold:true,color:RC.ink,fontFace:F,align:'center',valign:'middle'});
+      if(it.o>0&&val>0){const dd=dv(rd(it.o),rd(val)),z=Math.abs(dd)<.05,up=dd>0,cc=z?RC.mut:(up?RC.good:RC.bad);
+        sl.addShape(pptx.shapes.ROUNDED_RECTANGLE,{x:xx+cw/2-0.62,y:y+3.28,w:1.24,h:0.32,fill:{color:z?'EEF3F0':(up?'E2F3EA':'FBE4E2')},line:{color:'FFFFFF',width:0},rectRadius:0.16});
+        sl.addText((z?'■ ':(up?'▲ +':'▼ −'))+fmt(Math.abs(dd),1)+'%',{x:xx+cw/2-0.62,y:y+3.28,w:1.24,h:0.32,fontSize:12,bold:true,color:cc,fontFace:F,align:'center',valign:'middle'})}};
+    col(0,'Real '+C.rf,it.r1);col(1,'Real '+(C.rf-1),it.r0);
+    if(!(it.o>0))sl.addText('Orçamento não lançado',{x:x+0.15,y:y+3.75,w:w-0.3,h:0.3,fontSize:11,color:RC.red,fontFace:F,align:'center'})});
+  const nm='Orcamento_Verticalizado_'+C.Y+'.pptx',blob=await pptx.write({outputType:'blob'});await saveFile(nm,blob);return nm;
+}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#ov-ppt');if(!t)return;const m=document.getElementById('ov-m');if(m)m.textContent='Gerando…';ovPpt().then(n=>{if(m)m.textContent='PowerPoint gerado: '+n}).catch(er=>{if(m)m.textContent='Não foi possível gerar o PowerPoint: '+(er&&er.message||er)})});
 async function relExport(kind){
   const st=$('#rel-ppt-st'),fr=$('#rel-fr'),bs=[$('#rel-ppt'),$('#rel-pdf')];if(!st||!fr||!fr.contentWindow||!fr.contentWindow.snap){if(st)st.textContent='Abra o relatório (carregue a Produção) para gerar.';return}
   bs.forEach(b=>b&&(b.disabled=true));st.textContent='Gerando '+(kind==='pdf'?'PDF':'PowerPoint')+' (reproduz as telas do relatório)…';
@@ -3671,17 +3703,28 @@ function pcpMeHtml(ed){
   return h+'</div>';
 }
 /* Orçamento */
+/* ---------- Orçamento Verticalizado · formulário (Dados Operativos) ---------- */
+const ORP=[['bio','Biometano','m³',0],['co2','CO₂','Ton',1],['en','Energia gerada','MWh',1]];
+function orcVols(Y,p){return Array.from({length:12},(_,m)=>{const o=PCPD.orc.find(x=>x.y===Y&&x.p===p&&x.m===m);if(!o||!(o.med>0))return null;const[a,b]=pcpMR(Y,m);return(b-a+1)*o.med*(o.disp>0?o.disp:100)/100})}
+function orcYear(p,y){const S=pcpSeries(p);let t=0,c=0;for(let m=0;m<12;m++){const[a,b]=pcpMR(y,m);for(let n=a;n<=b;n++){const v=S.get(n);if(v>0){t+=v;c++}}}return c?t:null}
+function orcRead(Y){const cur={};ORP.forEach(([p])=>{const els=document.querySelectorAll('#lan-root input[data-pc=orv][data-p='+p+']');if(els.length){cur[p]=Array(12).fill(null);els.forEach(i=>{const v=pcpNum(i.value);cur[p][+i.dataset.m]=v>0?v:null})}else cur[p]=orcVols(Y,p)});return cur}
+function orcWrite(Y,cur){ORP.forEach(([p])=>{PCPD.orc=PCPD.orc.filter(o=>!(o.y===Y&&o.p===p));(cur[p]||[]).forEach((v,m)=>{if(v>0){const[a,b]=pcpMR(Y,m),dz=b-a+1;PCPD.orc.push({y:Y,p,m,dias:dz,med:v/dz,disp:100})}})})}
+function orcOrig(Y){try{const t=PCPD.ac['orco:'+Y];return t?JSON.parse(t):null}catch(e){return null}}
+function orcSnap(Y,cur){if(!pcpS.orepl||orcOrig(Y))return;const sv={};let any=false,diff=false;ORP.forEach(([p])=>{sv[p]=orcVols(Y,p);if(sv[p].some(v=>v>0))any=true;sv[p].forEach((v,m)=>{if(Math.abs((v||0)-((cur&&cur[p]&&cur[p][m])||0))>1e-6)diff=true})});if(any&&diff)PCPD.ac['orco:'+Y]=JSON.stringify(sv)}
 function pcpOrHtml(ed){
-  pcpS.op='bio';const p='bio',U=pcpU(p),dec=0,S=pcpSeries(p);let ly=null;S.forEach((v,n)=>{const y=new Date(n*D).getUTCFullYear();if(ly==null||y>ly)ly=y});
+  const SB=pcpSeries('bio');let ly=null;SB.forEach((v,n)=>{const y=new Date(n*D).getUTCFullYear();if(ly==null||y>ly)ly=y});
   if(pcpS.oy==null)pcpS.oy=(ly||new Date().getFullYear())+1;const Y=pcpS.oy,rf=Y-1;
-  const hist=m=>{const[a,b]=pcpMR(rf,m);let s=0,c=0,hp=0,kc=0;for(let n=a;n<=b;n++){const v=S.get(n);if(v>0){s+=v;c++}const k=KP&&KP.get(n);if(k&&k.hp!=null){hp+=k.hp;kc++}}return{s,c,avg:c?s/c:null,disp:kc?Math.max(0,100-hp/(24*kc)*100):null,dias:b-a+1}};
-  const get=m=>PCPD.orc.find(x=>x.y===Y&&x.p===p&&x.m===m);
-  const lk=ed&&!pcpS.oedit&&PCPD.orc.some(x=>x.y===Y&&x.p===p&&x.med>0),inp=ed&&!lk;
-  const rows=Array.from({length:12},(_,m)=>{const o=get(m),hh=hist(m),dias=pcpMR(Y,m)[1]-pcpMR(Y,m)[0]+1,vol=o&&o.med>0?dias*o.med*(o.disp>0?o.disp:100)/100:null;return{m,o,hh,dias,vol}});
-  const tv=rows.reduce((a,r)=>a+(r.vol||0),0),th=rows.reduce((a,r)=>a+r.hh.s,0);
-  let h=`<div class="card"><h2>Orçamento de produção · premissas de volume</h2><div class="pjbar"><span class="muted" style="margin:0 18px 0 0;font-weight:700">Biometano (m³)</span><label>Ano do orçamento <select id="pcp-oy">${[rf+1,rf,rf+2].sort().map(y=>`<option${y===Y?' selected':''}>${y}</option>`).join('')}</select></label>${ed?`<button class="btn" type="button" data-pa="fill-orc"${lk?' disabled':''}>Preencher com o histórico de ${rf}</button><button class="btn" type="button" data-pa="save-orc"${lk?' disabled':''}>Salvar</button><button class="btn" type="button" data-pa="alt-orc"${lk?'':' disabled'}>Alterar</button>`:pcpLock()}<span class="muted" id="pcp-m"></span></div><div class="pjkpi">${pcpKc('Orçado '+Y,tv>0?fmt(tv,dec)+' '+U:'—','Σ dias × média diária × disponibilidade')}${pcpKc('Real '+rf,th>0?fmt(th,dec)+' '+U:'—','soma dos meses com produção')}${pcpKc('Variação vs real '+rf,tv>0&&th>0?((tv-th)/th*100>=0?'+':'')+fmt((tv-th)/th*100,1)+'%':'—','orçado ÷ real − 1')}</div>`;
-  h+=`<div class="tw pjtw"><table><thead><tr><th>Mês</th><th class="r">Dias</th><th class="r">Média diária (${U}/dia)</th><th class="r">Disponibilidade (%)</th><th class="r">Orçado (${U})</th><th class="r">Real ${rf} (${U})</th><th class="r">Média diária ${rf}</th><th class="r">Disp. ${rf}</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${MS[r.m]}/${String(Y).slice(2)}</td><td class="r">${r.dias}</td><td class="r">${inp?`<input data-pc="orm" data-m="${r.m}" value="${r.o&&r.o.med>0?fmt(r.o.med,dec):''}" inputmode="decimal" style="width:110px;text-align:right">`:(r.o&&r.o.med>0?fmt(r.o.med,dec):'—')}</td><td class="r">${inp?`<input data-pc="ord" data-m="${r.m}" value="${r.o&&r.o.disp>0?fmt(r.o.disp,1):''}" inputmode="decimal" style="width:80px;text-align:right">`:(r.o&&r.o.disp>0?fmt(r.o.disp,1):'—')}</td><td class="r" style="font-weight:700">${r.vol!=null?fmt(r.vol,dec):'—'}</td><td class="r">${r.hh.c?fmt(r.hh.s,dec):'—'}</td><td class="r">${r.hh.avg==null?'—':fmt(r.hh.avg,dec)}</td><td class="r">${r.hh.disp==null?'—':fmt(r.hh.disp,1)+'%'}</td></tr>`).join('')}</tbody><tfoot><tr style="background:#e6f2ee;font-weight:800"><td>Total</td><td class="r">${rows.reduce((a,r)=>a+r.dias,0)}</td><td></td><td></td><td class="r">${tv>0?fmt(tv,dec):'—'}</td><td class="r">${th>0?fmt(th,dec):'—'}</td><td></td><td></td></tr></tfoot></table></div><p class="muted" style="font-size:.78rem;margin:6px 0 0">Orçado = dias do mês × média diária em operação × disponibilidade. A disponibilidade histórica vem das horas paradas da Base de KPIs. Disponibilidade vazia conta como 100%.</p></div>`;
-  h+=pcpDerHtml(Y,rows.map(r=>r.vol||0));
+  const vols={},hist={};ORP.forEach(([p])=>{vols[p]=orcVols(Y,p);hist[p]=orcYear(p,rf)});
+  const saved=ORP.some(([p])=>vols[p].some(v=>v>0)),lk=ed&&!pcpS.oedit&&!pcpS.orepl&&saved,inp=ed&&!lk;
+  const dias=m=>{const[a,b]=pcpMR(Y,m);return b-a+1},tot=p=>vols[p].reduce((a,v)=>a+(v||0),0),orig=orcOrig(Y);
+  const rows=Array.from({length:12},(_,m)=>`<tr><td>${MS[m]}/${String(Y).slice(2)}</td><td class="r">${dias(m)}</td>${ORP.map(([p,nm,u,d])=>{const v=vols[p][m];return`<td class="r">${inp?`<input data-pc="orv" data-p="${p}" data-m="${m}" value="${v>0?fmt(v,d):''}" inputmode="decimal" style="width:${p==='bio'?120:100}px;text-align:right" aria-label="${nm} ${MS[m]}">`:(v>0?fmt(v,d):'—')}</td>`}).join('')}</tr>`).join('');
+  const mo=sel=>MS.map((n,m)=>`<option value="${m}"${m===sel?' selected':''}>${n}/${String(Y).slice(2)}</option>`).join('');
+  let h=`<div class="card"><h2>Orçamento Verticalizado · ${Y}</h2><div class="pjbar"><label>Ano do orçamento <select id="pcp-oy">${[rf+1,rf,rf+2].sort().map(y=>`<option${y===Y?' selected':''}>${y}</option>`).join('')}</select></label>${ed?`<button class="btn" type="button" data-pa="fill-orc"${lk?' disabled':''}>Preencher com o real de ${rf}</button><button class="btn" type="button" data-pa="save-orc"${lk?' disabled':''}>Salvar</button><button class="btn" type="button" data-pa="alt-orc"${lk?'':' disabled'}>Alterar</button><button class="btn" type="button" data-pa="repl-orc"${saved&&!pcpS.orepl?'':' disabled'}>Replanejar</button>`:pcpLock()}<span class="muted" id="pcp-m"></span></div>`;
+  h+=`<div class="tw pjtw"><table><thead><tr><th>Mês</th><th class="r">Dias</th>${ORP.map(([p,nm,u])=>`<th class="r">${nm} (${u})</th>`).join('')}</tr></thead><tbody>${rows}</tbody><tfoot><tr style="background:#e6f2ee;font-weight:800"><td>Total ${Y}</td><td class="r">${Array.from({length:12},(_,m)=>dias(m)).reduce((a,b)=>a+b,0)}</td>${ORP.map(([p,nm,u,d])=>`<td class="r">${tot(p)>0?fmt(tot(p),d):'—'}</td>`).join('')}</tr><tr class="muted"><td>Real ${rf}</td><td></td>${ORP.map(([p,nm,u,d])=>`<td class="r">${hist[p]>0?fmt(hist[p],d):'—'}</td>`).join('')}</tr></tfoot></table></div>`;
+  h+=`<p class="muted" style="font-size:.78rem;margin:6px 0 0">Informe o volume mensal de cada produto. Biogás e metano (CH₄) são calculados a partir do Biometano pelas razões; CO₂ e Energia gerada usam os volumes lançados aqui (se nenhum mês de um produto for lançado, ele é calculado pela razão).${pcpS.orepl?' <b>Modo Replanejar:</b> edite os meses na tabela e clique em Salvar, ou use a movimentação abaixo.':''}</p>`;
+  if(orig)h+=`<p class="muted" style="font-size:.78rem;margin:6px 0 0">Orçamento original (antes de replanejar): ${ORP.map(([p,nm,u,d])=>nm+' '+fmt(orig[p].reduce((a,v)=>a+(v||0),0),d)+' '+u).join(' · ')}. ${ed?'<button class="btn" type="button" data-pa="rs-orc" style="padding:2px 10px">Restaurar original</button>':''}</p>`;
+  h+='</div>';
+  if(ed&&pcpS.orepl)h+=`<div class="card"><h2>Replanejar · mover volume entre meses</h2><div class="pjbar"><label>Produto <select id="mv-p"><option value="bio">Biometano (m³)</option><option value="co2">CO₂ (Ton)</option><option value="en">Energia gerada (MWh)</option><option value="all">Todos os produtos</option></select></label><label>De <select id="mv-a">${mo(0)}</select></label><label>Para <select id="mv-b">${mo(1)}</select></label><label>Volume <input id="mv-v" inputmode="decimal" placeholder="0" style="width:130px;text-align:right"></label><button class="btn" type="button" data-pa="mv-orc">Aplicar</button></div><p class="muted" style="font-size:.78rem;margin:6px 0 0">Move o volume do mês de origem para o de destino; o total anual não muda. Em “Todos os produtos”, informe o volume de Biometano (m³): CO₂ e Energia gerada acompanham o mesmo percentual do mês de origem. Na primeira alteração, o orçamento original fica guardado.</p></div>`;
   return h;
 }
 /* ---------- Orçamento derivado do Biometano ---------- */
@@ -3709,13 +3752,17 @@ function pcpOvHtml(){
   const S=pcpSeries('bio');let ly=null;S.forEach((v,n)=>{const y=new Date(n*D).getUTCFullYear();if(ly==null||y>ly)ly=y});
   if(pcpS.oy==null)pcpS.oy=(ly||new Date().getFullYear())+1;const Y=pcpS.oy,rf=Y-1;
   const vol=Array.from({length:12},(_,m)=>{const o=PCPD.orc.find(x=>x.y===Y&&x.p==='bio'&&x.m===m),[a,b]=pcpMR(Y,m);return o&&o.med>0?(b-a+1)*o.med*(o.disp>0?o.disp:100)/100:0});
-  const R=pcpRz(),tv=vol.reduce((a,b)=>a+b,0);
-  const head=`<div class="card"><h2>Orçamento Verticalizado · ${Y}</h2><div class="pjbar"><label>Ano do orçamento <select id="pcp-oy">${[rf+1,rf,rf+2].sort().map(y=>`<option${y===Y?' selected':''}>${y}</option>`).join('')}</select></label><span class="muted" style="font-size:.8rem">Biometano orçado em Upload dos arquivos › Dados Operativos › Lançamentos PCP › Orçamento; Biogás, CO₂ e Energia calculados a partir dele.</span></div></div>`;
-  if(!(tv>0))return head+'<div class="card"><p class="muted">Ainda não há orçamento de Biometano para '+Y+'. Lance as médias diárias em Upload dos arquivos › Dados Operativos › Lançamentos PCP › Orçamento.</p></div>'+pcpDerHtml(Y,vol);
-  const v=(m,k)=>R[k].v==null?null:vol[m]*R[k].v,tot={bg:0,co2:0,en:0},DM=vol.map((x,m)=>{const[a,b]=pcpMR(Y,m);return b-a+1}),TD=DM.reduce((a,b)=>a+b,0);
+  const R=pcpRz(),tv=vol.reduce((a,b)=>a+b,0),TV={co2:orcVols(Y,'co2'),en:orcVols(Y,'en')},tsum=k=>TV[k].reduce((a,x)=>a+(x||0),0);
+  const cardsH=(oc,oe)=>{const it=[['bio','Biometano','m³',0,tv],['co2','CO₂','Ton',1,oc],['en','Energia gerada','MWh',1,oe]].map(([p,nm,u,d,o])=>({p,nm,u,d,o:o>0?o:null,r1:orcYear(p,rf),r0:orcYear(p,rf-1)}));pcpOvHtml._C={Y,rf,items:it};
+    const dv=(a,b)=>a>0&&b>0?(a-b)/b*100:null,sg=x=>x==null?'':(x>=0?'+':'−')+fmt(Math.abs(x),1)+'%';
+    const rd=v=>Math.round(v*1e6)/1e6;
+    return'<div class="ovk">'+it.map(x=>`<div class="card kpi2 qdd qsp"><div class="kl">${x.nm}</div><div class="kb">${x.o>0?fmt(x.o,x.d):'—'} <small>${x.u}</small></div><div class="kp">Orçado ${Y}</div><div class="kc"><div><div class="kh">Real ${rf}</div><div class="kr"><span>${x.r1>0?fmt(x.r1,x.d):'—'}</span>${x.o>0&&x.r1>0?delta(rd(x.o),rd(x.r1)):''}</div></div><div><div class="kh">Real ${rf-1}</div><div class="kr"><span>${x.r0>0?fmt(x.r0,x.d):'—'}</span>${x.o>0&&x.r0>0?delta(rd(x.o),rd(x.r0)):''}</div></div></div>${x.o>0?'':'<div class="kupd">Orçamento não lançado</div>'}</div>`).join('')+'</div>'};
+  const head=`<div class="card"><h2>Orçamento Verticalizado · ${Y}</h2><div class="pjbar"><label>Ano do orçamento <select id="pcp-oy">${[rf+1,rf,rf+2].sort().map(y=>`<option${y===Y?' selected':''}>${y}</option>`).join('')}</select></label><button class="btn" id="ov-ppt" type="button">Apresentação PPT</button><span class="muted" id="ov-m" style="font-size:.8rem"></span></div><p class="muted" style="font-size:.8rem;margin:6px 0 0">Biometano, CO₂ e Energia gerada são lançados em Dados Operativos › Lançamentos PCP › Orçamento Verticalizado; Biogás e CH₄ são calculados a partir do Biometano.</p></div>`;
+  if(!(tv>0))return head+cardsH(tsum('co2'),tsum('en'))+'<div class="card"><p class="muted">Ainda não há orçamento de Biometano para '+Y+'. Lance os volumes mensais em Dados Operativos › Lançamentos PCP › Orçamento Verticalizado.</p></div>';
+  const v=(m,k)=>{const t=TV[k];if(t&&t.some(z=>z>0))return t[m]>0?t[m]:null;return R[k].v==null?null:vol[m]*R[k].v},tot={bg:0,co2:0,en:0},DM=vol.map((x,m)=>{const[a,b]=pcpMR(Y,m);return b-a+1}),TD=DM.reduce((a,b)=>a+b,0);
   const on=vol.map(x=>x>0),vals={bm:vol.map(x=>x>0?x:null),ch4:vol.map((x,m)=>x>0&&R.ch4!=null&&R.bg.v!=null?v(m,'bg')*R.ch4/100:null),bg:vol.map((x,m)=>x>0?v(m,'bg'):null),co2:vol.map((x,m)=>x>0?v(m,'co2'):null),en:vol.map((x,m)=>x>0?v(m,'en'):null)};
   vol.forEach((x,m)=>{tot.bg+=v(m,'bg')||0;tot.co2+=v(m,'co2')||0;tot.en+=v(m,'en')||0});
-  const T={bm:tv,ch4:R.ch4==null||R.bg.v==null?null:tot.bg*R.ch4/100,bg:R.bg.v==null?null:tot.bg,co2:R.co2.v==null?null:tot.co2,en:R.en.v==null?null:tot.en};
+  const T={bm:tv,ch4:R.ch4==null||R.bg.v==null?null:tot.bg*R.ch4/100,bg:R.bg.v==null?null:tot.bg,co2:tot.co2>0?tot.co2:null,en:tot.en>0?tot.en:null};
   const RL={},RDm={};
   {const mdays=[];for(let m=0;m<12;m++){const[a,b]=pcpMR(rf,m);mdays.push([a,b])}
    let rg=0,rc=0;mdays.forEach(([a,b])=>{let mt=0,mc=0;for(let n=a;n<=b;n++){const o=bgDay(n);if(o.gv>0&&o.ch4>0){mt+=o.gv*o.ch4/100;mc+=o.gv}}if(mt>0){rg+=mt;rc+=mc;RDm.ch4=(RDm.ch4||0)+b-a+1}});RL.ch4=rg>0?rg:null;RL.pch4=rc>0?rg/rc*100:null;
@@ -3733,7 +3780,7 @@ function pcpOvHtml(){
   const body=IT.map(([k,nm,u,d])=>`<tr style="background:#d3eadf"><td style="font-weight:800;white-space:nowrap;background:#d3eadf${k==='ch4'?';padding-left:26px!important':''}">${nm}${k==='ch4'?'':' ('+u+')'}</td>${vals[k].map(x=>`<td class="r" style="font-weight:700">${x==null?'—':fmt(x,d)}</td>`).join('')}<td class="r" style="font-weight:800;background:#bfe0d0">${T[k]==null?'—':fmt(T[k],d)}</td>${rc(k,d,0)}</tr><tr><td class="muted" style="font-size:.72rem;padding-left:${k==='ch4'?38:12}px!important;white-space:nowrap">por dia</td>${vals[k].map((x,m)=>`<td class="r muted" style="font-size:.68rem">${x==null?'—':fmt(x/DM[m],d)}</td>`).join('')}<td class="r muted" style="font-size:.78rem;background:#e1f0e9">${T[k]==null?'—':fmt(T[k]/TD,d)}</td>${rc(k,d,1)}</tr>${k==='ch4'?pcr():''}`).join('');
   const t=`<div class="card"><h2>Mensal · itens calculados</h2><div class="tw pjtw" style="overflow-x:auto"><table class="ovt" style="font-size:.68rem"><thead>${hd}</thead><tbody>${body}</tbody></table></div><p class="muted" style="font-size:.78rem;margin:6px 0 0">Produção por dia = valor do mês ÷ dias do mês. Real ${rf} soma só os meses com produção; na linha por dia divide pelos dias desses meses. Diferença = Orçado − Real (verde = orçado acima do real); % sobre o Real. Meses sem orçamento de Biometano ficam em branco.</p></div>`;
   const rz=`<div class="card"><h2>Razões usadas</h2><div class="tw pjtw" style="max-width:760px"><table><thead><tr><th>Produto</th><th>Razão</th><th class="r">Histórico (${R.lbl})</th><th class="r">Ajustada</th><th class="r">Em uso</th></tr></thead><tbody>${['bg','co2','en'].map(k=>{const o=R[k],f=x=>x==null?'—':fmt(x*o.k1,k==='bg'?3:3);return`<tr><td>${o.nm}</td><td>${o.d}</td><td class="r">${f(o.auto)}</td><td class="r">${f(o.ov)}</td><td class="r"><b>${f(o.v)}</b></td></tr>`}).join('')}<tr><td>Metano (CH₄)</td><td>% CH₄ no biogás (média ponderada pelo volume)</td><td class="r">${R.ch4==null?'—':fmt(R.ch4,2)+'%'}</td><td class="r">—</td><td class="r"><b>${R.ch4==null?'—':fmt(R.ch4,2)+'%'}</b></td></tr></tbody></table></div><p class="muted" style="font-size:.78rem;margin:6px 0 0">Razão histórica = soma do produto ÷ soma do Biometano nos dias em que ambos tiveram produção, na janela indicada. Biogás necessário = Biometano orçado × razão; CO₂ e Energia são o que pode ser produzido com esse Biometano.</p></div>`;
-  return head+pcpDerHtml(Y,vol)+t+rz;
+  return head+cardsH(T.co2,T.en)+pcpDerHtml(Y,vol)+t+rz;
 }
 const pcpTabs={fc:()=>pcpFcHtml(),pm:()=>pcpFcHtml(),dv:()=>pcpDvHtml(false),in:()=>pcpInHtml(false),me:()=>pcpMeHtml(false),ov:()=>pcpOvHtml()};
 function pcpDraw(){
@@ -3743,7 +3790,7 @@ function pcpDraw(){
 }
 /* ---------- Dados Operativos › Lançamentos PCP ---------- */
 const lanS={t:'par',m:null};
-const LAN_T=[['par','Paradas programadas'],['in','Insumos'],['me','Medição de contratos'],['or','Orçamento'],['rz','Razões do orçamento'],['fc','Forecast'],['pm','PMP'],['cu','Custo por cliente']];
+const LAN_T=[['par','Paradas programadas'],['in','Insumos'],['me','Medição de contratos'],['or','Orçamento Verticalizado'],['rz','Razões do orçamento'],['fc','Forecast'],['pm','PMP'],['cu','Custo por cliente']];
 function lanBgHtml(){
   const{mm}=bgMonths();if(!lanS.m)lanS.m=mm.length?mm[mm.length-1]:new Date().toISOString().slice(0,7);
   const tx=PCPD.ac[lanS.m]||'';
@@ -3802,12 +3849,18 @@ function lanDraw(){
     else if(k==='del-ins')PCPD.ins=PCPD.ins.filter(x=>x.i!==a.dataset.i);
     else if(k==='del-med')PCPD.med=PCPD.med.filter(x=>x.i!==a.dataset.i);
     else if(k==='del-pmp')PCPD.pm=PCPD.pm.filter(x=>x.i!==a.dataset.i);
-    else if(k==='fill-orc'){const p=pcpS.op,S=pcpSeries(p),Y=pcpS.oy,rf=Y-1;for(let m=0;m<12;m++){const[x,y]=pcpMR(rf,m);let s=0,c=0,hp=0,kc=0;for(let n=x;n<=y;n++){const v=S.get(n);if(v>0){s+=v;c++}const kk=KP&&KP.get(n);if(kk&&kk.hp!=null){hp+=kk.hp;kc++}}
-      if(c){PCPD.orc=PCPD.orc.filter(o=>!(o.y===Y&&o.p===p&&o.m===m));PCPD.orc.push({y:Y,p,m,dias:y-x+1,med:+(s/c).toFixed(p==='bio'||p==='bg'?0:2),disp:kc?+Math.max(0,100-hp/(24*kc)*100).toFixed(1):100})}}}
+    else if(k==='fill-orc'){const Y=pcpS.oy,rf=Y-1;ORP.forEach(([p])=>{const S=pcpSeries(p);for(let m=0;m<12;m++){const[x,y]=pcpMR(rf,m);let q=0,c=0;for(let n=x;n<=y;n++){const v=S.get(n);if(v>0){q+=v;c++}}const[a0,b0]=pcpMR(Y,m),dz=b0-a0+1;PCPD.orc=PCPD.orc.filter(o=>!(o.y===Y&&o.p===p&&o.m===m));if(c)PCPD.orc.push({y:Y,p,m,dias:dz,med:q/dz,disp:100})}})}
     else if(k==='alt-orc'){pcpS.oedit=true;pcpRedraw();return}
-    else if(k==='save-orc'){const p='bio',Y=pcpS.oy;const [dd,mm]=[{},{}];document.querySelectorAll('#lan-root input[data-pc=orm]').forEach(i=>{dd[+i.dataset.m]=pcpNum(i.value)});document.querySelectorAll('#lan-root input[data-pc=ord]').forEach(i=>{mm[+i.dataset.m]=pcpNum(i.value)});
-      PCPD.orc=PCPD.orc.filter(o=>!(o.y===Y&&o.p===p));for(let m=0;m<12;m++){const v=dd[m];if(v>0){const[a,b]=pcpMR(Y,m);PCPD.orc.push({y:Y,p,m,dias:b-a+1,med:v,disp:mm[m]==null?100:Math.min(100,Math.max(0,mm[m]))})}}
-      pcpS.oedit=false;const t=await pcpSave('✓ Orçamento salvo');pcpRedraw();flash(t);return}
+    else if(k==='repl-orc'){pcpS.orepl=true;pcpRedraw();return}
+    else if(k==='save-orc'){const Y=pcpS.oy,cur=orcRead(Y);orcSnap(Y,cur);orcWrite(Y,cur);pcpS.oedit=false;pcpS.orepl=false;const t=await pcpSave('✓ Orçamento salvo');pcpRedraw();flash(t);return}
+    else if(k==='mv-orc'){const Y=pcpS.oy,cur=orcRead(Y),p=$('#mv-p').value,fa=+$('#mv-a').value,fb=+$('#mv-b').value,vol=pcpNum($('#mv-v').value);
+      if(fa===fb||!(vol>0)){flash('Escolha meses diferentes e informe um volume maior que zero.');return}
+      const ps=p==='all'?ORP.map(x=>x[0]):[p];let fr=1;
+      if(p==='all'){const b0=cur.bio[fa];if(!(b0>0)||vol>b0+1e-6){flash('O volume excede o Biometano do mês de origem.');return}fr=vol/b0}
+      else if(!(cur[p][fa]>0)||vol>cur[p][fa]+1e-6){flash('O volume excede o valor do mês de origem.');return}
+      ps.forEach(q=>{const a0=cur[q][fa]||0;if(!(a0>0))return;const d=p==='all'?a0*fr:vol;cur[q][fa]=a0-d>1e-9?a0-d:null;cur[q][fb]=(cur[q][fb]||0)+d});
+      orcSnap(Y,cur);orcWrite(Y,cur);const t=await pcpSave('✓ Orçamento replanejado');pcpRedraw();flash(t);return}
+    else if(k==='rs-orc'){const Y=pcpS.oy,o=orcOrig(Y);if(!o)return;orcWrite(Y,o);delete PCPD.ac['orco:'+Y];pcpS.orepl=false;pcpS.oedit=false;const t=await pcpSave('✓ Orçamento original restaurado');pcpRedraw();flash(t);return}
     else if(k==='save-rz'){const R=pcpRz();PCPD.ac['rz:w']=$('#rz-w').value;['bg','co2','en'].forEach(q=>{const v=pcpNum($('#rz-'+q).value);if(v>0)PCPD.ac['rz:'+q]=String(v/R[q].k1);else delete PCPD.ac['rz:'+q]});const t=await pcpSave('✓ Razões salvas');pcpRedraw();flash(t);return}
     else if(k==='save-ac'){const ym=$('#lan-bgm').value||lanS.m,v=$('#lan-ac').value.trim();if(v)PCPD.ac[ym]=v;else delete PCPD.ac[ym];const t=await pcpSave('✓ Propostas salvas');$('#lan-acm').textContent=t;return}
     else return;
