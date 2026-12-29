@@ -540,7 +540,7 @@ summary{cursor:pointer;font-weight:600}
     <div class="grid">
       <div class="card w3"><h2>BIOMETANO (<span style="text-transform:none">Mm³</span>): Real x Média móvel (<span style="text-transform:none">Mm³</span>)</h2><div class="seg" id="c1Sel" hidden></div><div class="ch" style="height:340px"><canvas id="c1"></canvas></div><p class="muted" id="c1Nt" style="margin:6px 0 0;font-size:.78rem"></p></div>
       <div class="stk w3">
-        <div class="card"><h2>GNV x Industrial</h2><p class="muted" style="margin:0 0 6px;font-size:.85rem"><span class="lgd" style="background:#f5b800"></span> Planejado acumulado &nbsp; <span class="lgd" style="background:#12a66b"></span> Real acumulado</p><div id="gg"></div></div>
+        <div class="card"><h2>Veicular x Industrial</h2><p class="muted" style="margin:0 0 6px;font-size:.85rem"><span class="lgd" style="background:#f5b800"></span> Planejado acumulado &nbsp; <span class="lgd" style="background:#12a66b"></span> Real acumulado</p><div id="gg"></div></div>
       </div>
     </div>
     </div>
@@ -2887,7 +2887,7 @@ function drawGauges(r){
     const d=pct-100,lab=(d>=0?'+':'−')+fmt(Math.abs(d),1)+'%',[lx,ly]=pt(gth,118),lf=gth<90;
     g+=txt(lf?lx-4:lx+4,Math.max(ly,12)+1,lab,12,'var(--ink)',lf?'end':'start',700);
     return`<div><p class="gtt">${ti}</p><svg class="gsv" viewBox="-72 0 364 128" role="img" aria-label="Velocímetro ${ti}: ${f1(real)} Mm³ de ${f1(bud)} Mm³ orçados ${mo?'no mês':'no ano'} (${fmt(pct,1)}%)"><title>${ti}: real acumulado ${fmt(real)} m³ · orçamento ${mo?'do mês':'anual'} ${fmt(bud)} m³ · ${fmt(pct,2)}%</title>${g}</svg></div>`};
-  el.innerHTML=one('GNV','vei')+one('Industrial','ind')+one('Total (GNV + Industrial)','vi');
+  el.innerHTML=one('Veicular','vei')+one('Industrial','ind')+one('Total (Veicular + Industrial)','vi');
 }
 function xd(v){
   if(typeof v==='number')return Math.floor(v)-25569;
