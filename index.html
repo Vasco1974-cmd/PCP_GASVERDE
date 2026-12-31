@@ -225,7 +225,7 @@ summary{cursor:pointer;font-weight:600}
 .okc.am .ov>span:first-child{color:var(--warn)}
 .okc .of{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:7px;color:var(--muted);font-size:.82rem}
 .okc .of b{color:var(--ink)}
-.och2{display:inline-block;border-radius:6px;padding:1px 9px;font-size:.8rem;font-weight:700;background:color-mix(in srgb,var(--ocr) 14%,var(--card));color:var(--ocr);border:1px solid color-mix(in srgb,var(--ocr) 35%,var(--card))}
+html .okc .ol{min-height:calc(2.5em + 14px)!important;flex:none}.oy{border-top:1px solid var(--line);margin-top:8px;padding-top:7px;text-align:center;font-size:.8rem;color:var(--muted);line-height:1.35}.oy span,.oy b,.oy small{display:block}.oy i{font-style:normal}.oy b{font-size:1.05rem;color:var(--ink);font-weight:700}.oy small{font-size:.76rem}.och2{display:inline-block;border-radius:6px;padding:1px 9px;font-size:.8rem;font-weight:700;background:color-mix(in srgb,var(--ocr) 14%,var(--card));color:var(--ocr);border:1px solid color-mix(in srgb,var(--ocr) 35%,var(--card))}
 .ocsec{margin-bottom:12px}.octr{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}.octt{font-size:.9rem;margin-bottom:8px}.ocrw{display:grid;grid-template-columns:minmax(150px,260px) 1fr 170px;gap:10px;align-items:center;margin-bottom:6px;font-size:.85rem}.ocbr{height:10px;background:var(--chip);border-radius:5px;overflow:hidden;display:block}.ocbr i{display:block;height:100%;background:#f08a00}.ocn{text-align:right;color:var(--muted)}@media (max-width:700px){.ocrw{grid-template-columns:1fr}.ocn{text-align:left}}
 .och{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
 .och h3{margin:0;font-family:Sora,"Source Sans 3",system-ui,sans-serif;font-size:1.02rem}
@@ -1647,16 +1647,21 @@ function drawOc(){
 function ocKpis(){
   const dr=OCS.dr,or=OCS.or,h=or.reduce((a,r)=>a+r[1],0),pr=dr.filter(r=>r[1]!=null),prod=pr.reduce((a,r)=>a+r[1],0);
   const avgD=pr.length?prod/pr.length:0,avgH=avgD/24,lost=h*avgH;
-  const card=(l,v,cls,chip,f1,f2)=>`<div class="card okc ${cls}"><div class="ol">${l}</div><div class="ov"><span>${v}</span>${chip}</div><div class="of"><span>${f1}</span><b>${f2}</b></div></div>`;
-  $('#ocK').innerHTML=card('Horas Paradas por Ocorrência',fmt(h,2)+' h','rs','<span class="och2">'+hhmm(h)+'</span>','Total de eventos registrados:',fmt(or.length)+' ocorrências')
+/* Ano anterior: mesmo período, até o mesmo dia, só a partir do início dos registros de ocorrência */
+  const y0=S.y-1,pp1=(v,t)=>t>0?fmt(v/t*100,1)+'%':'—',Y=(()=>{const last=pr.length?pr[pr.length-1][0].slice(5):'12-31',st=ocStart(),ok=x=>x[0].slice(0,4)===String(y0)&&x[0]>=st&&x[0].slice(5)<=last&&(S.per==='ano'||+x[0].slice(5,7)===+S.m);
+    const all=ocAll(),o=all.filter(ok),d=ocDays(all).filter(x=>ok(x)&&x[1]!=null);if(!d.length)return null;const hh=o.reduce((a,x)=>a+x[1],0),by=k=>{const f=o.filter(x=>ocO(x)===k);return{h:f.reduce((a,x)=>a+x[1],0),n:f.length}},m0=+d[0][0].slice(5,7),m1=+d[d.length-1][0].slice(5,7);
+    return{o,h:hh,hp:d.length*24,by,per:S.per==='ano'&&m0>1?MS[m0-1]+(m1>m0?'–'+MS[m1-1]:''):''}})();
+  const oy=(v,t)=>'<div class="oy"><span>Ano '+y0+(Y&&Y.per?' <i>('+Y.per+')</i>':'')+'</span><b>'+(Y?v():'—')+'</b><small>'+(Y?t():'sem registro')+'</small></div>';
+  const card=(l,v,cls,chip,f1,f2,yr)=>`<div class="card okc ${cls}"><div class="ol">${l}</div><div class="ov"><span>${v}</span>${chip}</div><div class="of"><span>${f1}</span><b>${f2}</b></div>${yr}</div>`;
+  $('#ocK').innerHTML=card('Horas Paradas por Ocorrência',fmt(h,2)+' h','rs','<span class="och2">'+hhmm(h)+'</span>','Total de eventos registrados:',fmt(or.length)+' ocorrências',oy(()=>fmt(Y.h,2)+' h',()=>fmt(Y.o.length)+' ocorrências'))
     +(()=>{
       const sm=o=>or.filter(r=>ocO(r)===o).reduce((a,r)=>a+r[1],0),ct=o=>or.filter(r=>ocO(r)===o).length,pp=v=>h>0?fmt(v/h*100,1)+'%':'—',hl=sm('Light'),hb=sm('Biogás'),ho=h-hl-hb;
       const key=S.per==='ano'?r=>r[0].slice(0,7):r=>r[0],g=new Map();or.forEach(r=>{const x=g.get(key(r))||{h:0,o:{}};x.h+=r[1];x.o[ocO(r)]=(x.o[ocO(r)]||0)+r[1];g.set(key(r),x)});
       const top=[...g.entries()].sort((a,b)=>b[1].h-a[1].h)[0],tl=top?(S.per==='ano'?mlab(top[0]):isoBR(top[0])):'—',to=top?Object.entries(top[1].o).sort((a,b)=>b[1]-a[1])[0]:null;
-      return card('Light: Energia da Concessionária',pp(hl),'rs','','Horas · ocorrências:',fmt(hl,1)+' h · '+fmt(ct('Light')))
-        +card('Biogás: Baixa Pressão na Entrada',pp(hb),'am','','Horas · ocorrências:',fmt(hb,1)+' h · '+fmt(ct('Biogás')))
-        +card('Outros Agentes<br>Ativos',pp(ho),'gr','','UPB '+pp(sm('UPB'))+' · Prog. '+pp(sm('Programada'))+' · Regenera '+pp(sm('Regenera')),fmt(ho,1)+' h')})()
-    +(()=>{const hp=pr.length*24,av=hp>0?(1-h/hp)*100:null;return card('Disponibilidade da Planta',av==null?'n/d':fmt(av,1)+'%','gr','','Horas disponíveis ÷ horas do período:',av==null?'—':fmt(hp-h,1)+' h de '+fmt(hp)+' h')})();
+      return card('Light: Energia da Concessionária',pp(hl),'rs','','Horas · ocorrências:',fmt(hl,1)+' h · '+fmt(ct('Light')),oy(()=>pp1(Y.by('Light').h,Y.h),()=>fmt(Y.by('Light').h,1)+' h · '+fmt(Y.by('Light').n)))
+        +card('Biogás: Baixa Pressão na Entrada',pp(hb),'am','','Horas · ocorrências:',fmt(hb,1)+' h · '+fmt(ct('Biogás')),oy(()=>pp1(Y.by('Biogás').h,Y.h),()=>fmt(Y.by('Biogás').h,1)+' h · '+fmt(Y.by('Biogás').n)))
+        +card('Outros Agentes<br>Ativos',pp(ho),'gr','','UPB '+pp(sm('UPB'))+' · Prog. '+pp(sm('Programada'))+' · Regenera '+pp(sm('Regenera')),fmt(ho,1)+' h',oy(()=>pp1(Y.h-Y.by('Light').h-Y.by('Biogás').h,Y.h),()=>fmt(Y.h-Y.by('Light').h-Y.by('Biogás').h,1)+' h'))})()
+    +(()=>{const hp=pr.length*24,av=hp>0?(1-h/hp)*100:null;return card('Disponibilidade da Planta',av==null?'n/d':fmt(av,1)+'%','gr','','Horas disponíveis ÷ horas do período:',av==null?'—':fmt(hp-h,1)+' h de '+fmt(hp)+' h',oy(()=>fmt((1-Y.h/Y.hp)*100,1)+'%',()=>fmt(Y.hp-Y.h,1)+' h de '+fmt(Y.hp)+' h'))})();
   if($('#ocCtx'))$('#ocCtx').innerHTML=dr.length?`Exibindo janela: <b>${isoBR(dr[0][0])} a ${isoBR(dr[dr.length-1][0])}</b> · ${fmt(pr.length)} dias analisados · Volume total produzido: <b>${fmt(prod)} m³</b>`:'Sem dados no período.';
 }
 const ocLbl={id:'ocLbl',afterDatasetsDraw(c){
