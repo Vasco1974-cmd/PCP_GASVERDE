@@ -1187,7 +1187,7 @@ function kpis2(el,list){
   $(el).className='kpis k2 n'+list.length;
   $(el).innerHTML=list.map(([l,u,c,p,o,y,j])=>{
     o=o||{};
-    if(o.mm){const q=v=>v==null?null:v/1e6;c=q(c);p=q(p);y=q(y);if(j)j=Object.assign({},j,{v:q(j.v),full:q(j.full)});o=Object.assign({},o,{d:2});u='Mm³'}
+    if(o.mm){const q=v=>v==null?null:v/1e6;c=q(c);p=q(p);y=q(y);if(j)j=Object.assign({},j,{v:q(j.v),full:q(j.full)});o=Object.assign({},o,{d:o.d!=null?o.d:2});u='Mm³'}
     const ft=o.foot?`<div class="kh kfull"${o.fm?' style="font-size:.68rem;font-weight:400;opacity:.65"':''}>${o.foot}</div>`:'';
     const big=o.txt!=null?esc(o.txt):fmt(c,o.d||0);
     const one=ano&&!o.two,cols=[];
@@ -1653,7 +1653,7 @@ function ocKpis(){
     return{o,h:hh,hp:d.length*24,by,per:S.per==='ano'&&m0>1?MS[m0-1]+(m1>m0?'–'+MS[m1-1]:''):''}})();
   const oy=(v,t)=>'<div class="oy"><span>Ano '+y0+(Y&&Y.per?' <i>('+Y.per+')</i>':'')+'</span><b>'+(Y?v():'—')+'</b><small>'+(Y?t():'sem registro')+'</small></div>';
   const card=(l,v,cls,chip,f1,f2,yr)=>`<div class="card okc ${cls}"><div class="ol">${l}</div><div class="ov"><span>${v}</span>${chip}</div><div class="of"><span>${f1}</span><b>${f2}</b></div>${yr}</div>`;
-  $('#ocK').innerHTML=card('Horas Paradas por Ocorrência',fmt(h,2)+' h','rs','<span class="och2">'+hhmm(h)+'</span>','Total de eventos registrados:',fmt(or.length)+' ocorrências',oy(()=>fmt(Y.h,2)+' h',()=>fmt(Y.o.length)+' ocorrências'))
+  $('#ocK').innerHTML=card('Horas Paradas por Ocorrência',fmt(h,1)+' h','rs','<span class="och2">'+hhmm(h)+'</span>','Total de eventos registrados:',fmt(or.length)+' ocorrências',oy(()=>fmt(Y.h,1)+' h',()=>fmt(Y.o.length)+' ocorrências'))
     +(()=>{
       const sm=o=>or.filter(r=>ocO(r)===o).reduce((a,r)=>a+r[1],0),ct=o=>or.filter(r=>ocO(r)===o).length,pp=v=>h>0?fmt(v/h*100,1)+'%':'—',hl=sm('Light'),hb=sm('Biogás'),ho=h-hl-hb;
       const key=S.per==='ano'?r=>r[0].slice(0,7):r=>r[0],g=new Map();or.forEach(r=>{const x=g.get(key(r))||{h:0,o:{}};x.h+=r[1];x.o[ocO(r)]=(x.o[ocO(r)]||0)+r[1];g.set(key(r),x)});
@@ -2597,8 +2597,8 @@ function drawProd(r,lb,nm,pl){
   const c=pst(r.s,r.ce),p=pst(r.ps,r.cpe),yy=r.ys!=null?pst(r.ys,r.cye):null,Y=k=>yy&&yy.n?yy[k]:null;
   const ma=realMA(r.ce),ba=bacum(r),jd=PJ?(v=>v==null?null:{v:v/(r.ce-r.s+1)})(psum(r.s,r.ce,'tot')):null;
   const mo=S.per!=='ano',mm=mo?ma.m:ma.a,mj=mo?ma.jm:ma.ja;
-  kpis2('#kp',[['BIOMETANO','m³',mm.c,mm.p,{two:1,pn:mm.l,mm:1},mm.y,mj]]);
-  {const qa=qddAcc(r,mo),kpEl=$('#kp');if(qa){const pm=prMA(r.ce,mo);let sp=0;if(pm&&pm.c!=null){sp=1;const dl=(a,b)=>a>0?`<span class="dl ${b>=a?'pos':'neg'}">${b>=a?'▲':'▼'} ${fmt((b/a-1)*100,1)}%</span>`:'';kpEl.insertAdjacentHTML('afterbegin',`<div class="card kpi2 bio qdd qsp"><div class="kl">METANO</div><div class="kb">${fmt(pm.c/1e6,2)} <small>Mm³</small></div><div class="kp">${pm.l}</div><div class="kc"><div><div class="kh">Ano ${S.y-1}</div><div class="kr"><span>${pm.y==null?'—':fmt(pm.y/1e6,2)}</span>${delta(pm.c,pm.y)}</div></div><div><div class="kh">Anterior</div><div class="kr"><span>${pm.p==null?'—':fmt(pm.p/1e6,2)}</span>${delta(pm.c,pm.p)}</div></div></div></div>`)}kpEl.className='kpis k2 n'+kpEl.children.length+(sp?' wsp':'')}}
+  kpis2('#kp',[['BIOMETANO','m³',mm.c,mm.p,{two:1,pn:mm.l,mm:1,d:1},mm.y,mj]]);
+  {const qa=qddAcc(r,mo),kpEl=$('#kp');if(qa){const pm=prMA(r.ce,mo);let sp=0;if(pm&&pm.c!=null){sp=1;const dl=(a,b)=>a>0?`<span class="dl ${b>=a?'pos':'neg'}">${b>=a?'▲':'▼'} ${fmt((b/a-1)*100,1)}%</span>`:'';kpEl.insertAdjacentHTML('afterbegin',`<div class="card kpi2 bio qdd qsp"><div class="kl">METANO</div><div class="kb">${fmt(pm.c/1e6,1)} <small>Mm³</small></div><div class="kp">${pm.l}</div><div class="kc"><div><div class="kh">Ano ${S.y-1}</div><div class="kr"><span>${pm.y==null?'—':fmt(pm.y/1e6,1)}</span>${delta(pm.c,pm.y)}</div></div><div><div class="kh">Anterior</div><div class="kr"><span>${pm.p==null?'—':fmt(pm.p/1e6,1)}</span>${delta(pm.c,pm.p)}</div></div></div></div>`)}kpEl.className='kpis k2 n'+kpEl.children.length+(sp?' wsp':'')}}
   try{const h=bqProd(),el=$('#kp'),bm=[...el.children].find(c=>{const t=c.querySelector('.kl');return t&&t.textContent.trim()==='BIOMETANO'});if(bm)bm.classList.add('bmy');if(h){if(bm)bm.insertAdjacentHTML('beforebegin',h);else el.insertAdjacentHTML('beforeend',h);el.className='kpis k2 n'+el.children.length+' wsp'}}catch(e){console.error(e)}
   try{updFoot()}catch(e){console.error(e)}
   try{drawPjSec()}catch(e){console.error(e)}
@@ -3342,7 +3342,7 @@ function drawLog(r,lb,nm,pl){
     let qa=null,qp=null,qL=null;if(LKPD&&LKCA){let L=-1e9;LKPD.forEach((v,n)=>{if(n>L)L=n});const qb=Math.min(r.ce,L);if(qb>=r.s){qa=plCar(r.s,qb);qp=plCar(r.ps,Math.min(r.pe,r.ps+(qb-r.s)));qL=qb<r.ce?qb:null}}
     $('#kl').className='kpis k2 n2';
     $('#kl').innerHTML=
-     `<div class="card kpi2"><div class="kl">Biometano</div><div class="k4">${Q('Produção',M6(pc),'Mm³',M6(pp),2)}${Q('Carregamento',M6(c.tot),'Mm³',M6(p.n?(c.mo&&p.dias?p.tot*c.dias/p.dias:p.tot):null),2)}${Q('Qtd Carreta',qa,'carretas',qp)}${Q('Volume médio diário',c.media,'m³/dia',p.media)}</div>${N([pnote,nota,(!LKPD?'Qtd Carreta: recarregue a Planilha KPI’s de Logística (Upload) para contar as carretas da aba Base.':'Qtd Carreta = pedidos distintos da aba Base (linha sem pedido e com placa conta como uma carreta)'+(qL?' até '+dm(qL):'')+'.')].filter(Boolean).join(' '))}</div>`+
+     `<div class="card kpi2"><div class="kl">Biometano</div><div class="k4">${Q('Produção',M6(pc),'Mm³',M6(pp),1)}${Q('Carregamento',M6(c.tot),'Mm³',M6(p.n?(c.mo&&p.dias?p.tot*c.dias/p.dias:p.tot):null),1)}${Q('Qtd Carreta',qa,'carretas',qp)}${Q('Volume médio diário',c.media,'m³/dia',p.media)}</div>${N([pnote,nota,(!LKPD?'Qtd Carreta: recarregue a Planilha KPI’s de Logística (Upload) para contar as carretas da aba Base.':'Qtd Carreta = pedidos distintos da aba Base (linha sem pedido e com placa conta como uma carreta)'+(qL?' até '+dm(qL):'')+'.')].filter(Boolean).join(' '))}</div>`+
      `<div class="card kpi2"><div class="kl">CO₂</div><div class="k4">${Q('Produção',cg&&cg.prv!=null?cg.prv:null,'Ton',cgp?cgp.prv:null,1)}${Q('Carregamento',hc?cc.tot/1000:null,'Ton',hc&&cp.n?cp.tot/1000:null,1)}${Q('Qtd Carreta',hc?cc.qt:null,'carretas',hc&&cp.n?cp.qt:null)}${Q('Volume médio diário',hc?cc.media/1000:null,'Ton/dia',hc?cp.media/1000:null,1)}</div>${N(hc?'':'Sem lançamentos de carregamento de CO₂ ainda.')}</div>`;
     document.querySelectorAll('#kl .q .dl').forEach(e=>{});}
   let LL=null;Lg.forEach((o,n)=>{if(o.t>0&&n<=r.ce&&(LL==null||n>LL))LL=n});const dm0=n=>pad(new Date(n*D).getUTCDate())+'/'+pad(new Date(n*D).getUTCMonth()+1)+'/'+new Date(n*D).getUTCFullYear();
@@ -3615,7 +3615,7 @@ function bqAgg(a,b){
 /* Cartões: Real Mês, Real Acum. e Real do ano de referência, com a fórmula */
 function bqCards(a,b,pa,pb,st=BGS,only=false){
   const y=st.y,y0=y>2025?y-1:y,U=(q,m,d)=>Date.UTC(q,m,d)/D,an=st.per==='ano',mr=[a,b],ar=[U(y,0,1),b],R=[an?ar:mr,an?mr:ar,[U(y0,0,1),U(y0,11,31)]],G=R.map(x=>bgAgg(...x)),Q=R.map(x=>bqAgg(...x)),gp=an?(y0===y?bgAgg(1,0):G[2]):bgAgg(pa,pb),qp=an?(y0===y?bqAgg(1,0):Q[2]):bqAgg(pa,pb),vs=an?' pp vs '+y0:' pp vs mês ant.',L=an?['Real Acum. · '+(st.m?'Jan–'+MS[st.m]:'Jan')+'/'+y,'Real Mês · '+MS[st.m]]:['Real Mês','Real Acum.'];
-  const pc=(v,d)=>v==null?'—':fmt(v,d)+'%',mm=v=>v>0?fmt(v/1e6,2)+' Mm³':'—',ml=v=>fmt(v/1e6,2)+' Mm³';
+  const pc=(v,d)=>v==null?'—':fmt(v,d)+'%',mm=v=>v>0?fmt(v/1e6,1)+' Mm³':'—',ml=v=>fmt(v/1e6,2)+' Mm³';
   const dl=(c,p,d,ok)=>ok&&c!=null&&p!=null?(c-p>=0?'+':'−')+fmt(Math.abs(c-p),d)+vs:'';
   const fr=(n,d,l,p)=>`<span class="fx">${l?`<span>${l}</span>`:''}<span class="fr"><i>${n}</i><i>${d}</i></span>${p?`<span>${p}</span>`:''}</span>`;
   const card=(t,v,sub,s0,f)=>`<div class="card kcd bqc"><div class="kl">${t}</div><div class="ml">${L[0]}</div><div class="kv">${v[0]}</div><div class="kp">${s0||'&nbsp;'}</div><div class="mm"><div><span class="ml">${L[1]}</span><b>${v[1]}</b><small>${sub[1]||''}</small></div><div><span class="ml">Real ${y0}</span><b>${v[2]}</b><small>${sub[2]||''}</small></div></div><div class="bqf"><span class="ml">Fórmula</span>${f}</div></div>`;
@@ -3627,7 +3627,7 @@ function bqCards(a,b,pa,pb,st=BGS,only=false){
    $('#bga-k').innerHTML=card('Biogás utilizado',G.map(x=>mm(x.gv)),[],dv(A0.gv,gv0.gv),'Σ biogás diário utilizado')
     +card('Biogás do Regenera',G.map(x=>mm(x.rg)),[],dv(A0.rg,gv0.rg),'Σ biogás diário do Regenera')
     +card('Aproveitamento do biogás',G.map(x=>pc(ap(x),1)),[],dl(ap(A0),ap(gv0),1,gv0.rg>0),fr('Biogás utilizado','Biogás do Regenera','','× 100'))
-    +card('Média diária',G.map(x=>md(x)==null?'—':fmt(md(x)/1e3,0)+' mil m³'),G.map(x=>x.dias?x.dias+' dias':''),dv(md(A0),md(gv0)),fr('Σ biogás utilizado','dias com biogás'));}
+    +card('Média diária',G.map(x=>md(x)==null?'—':fmt(md(x)/1e6,3)+' Mm³'),G.map(x=>x.dias?x.dias+' dias':''),dv(md(A0),md(gv0)),fr('Σ biogás utilizado','dias com biogás'));}
   $('#bg-k').innerHTML=card('Biogás utilizado',G.map(r=>mm(r.gv)),G.map(r=>r.rg>0?fmt(r.gv/r.rg*100,1)+'% do Regenera':''),G[0].rg>0?fmt(G[0].gv/G[0].rg*100,1)+'% dos '+mm(G[0].rg)+' do Regenera':'','Σ biogás diário')
    +card('% CH₄ do biogás',g('ch4',1),[],gd('ch4',1),fr('Σ (biogás × % CH₄)','Σ biogás'))
    +card('% N₂ do biogás',g('n2',2),[],gd('n2',2),fr('Σ % N₂ diário','dias medidos'))
